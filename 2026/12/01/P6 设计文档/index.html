@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>P6 设计文档 | czyyy_nlw</title><meta name="author" content="czyyy"><meta name="copyright" content="czyyy"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="P6 设计文档 基于P5的修改新增指令 增加了基础指令：and or slt sltu andi addi bne 增加了访存指令：lb lh sb sh 增加了乘除指令：mult multu div divu mfhi mflo mthi mtlo  模块变更 删除了IM DM 模块，实现IM DM的外置 新增DE 模块（M级）为支持lb lh指令；根据addr 和 type 选择data的特定">
+<meta property="og:type" content="article">
+<meta property="og:title" content="P6 设计文档">
+<meta property="og:url" content="https://czyyy2611.github.io/czyyy_nlw/2026/12/01/P6%20%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/index.html">
+<meta property="og:site_name" content="czyyy_nlw">
+<meta property="og:description" content="P6 设计文档 基于P5的修改新增指令 增加了基础指令：and or slt sltu andi addi bne 增加了访存指令：lb lh sb sh 增加了乘除指令：mult multu div divu mfhi mflo mthi mtlo  模块变更 删除了IM DM 模块，实现IM DM的外置 新增DE 模块（M级）为支持lb lh指令；根据addr 和 type 选择data的特定">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://czyyy2611.github.io/czyyy_nlw/img/zy%E5%A4%B4%E5%83%8F.jpg">
+<meta property="article:published_time" content="2026-11-30T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T06:48:25.607Z">
+<meta property="article:author" content="czyyy">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://czyyy2611.github.io/czyyy_nlw/img/zy%E5%A4%B4%E5%83%8F.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "P6 设计文档",
+  "url": "https://czyyy2611.github.io/czyyy_nlw/2026/12/01/P6%20%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/",
+  "image": "https://czyyy2611.github.io/czyyy_nlw/img/zy%E5%A4%B4%E5%83%8F.jpg",
+  "datePublished": "2026-11-30T16:00:00.000Z",
+  "dateModified": "2026-12-06T06:48:25.607Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "czyyy",
+      "url": "https://czyyy2611.github.io/czyyy_nlw"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/czyyy_nlw/img/favicon.png"><link rel="canonical" href="https://czyyy2611.github.io/czyyy_nlw/2026/12/01/P6%20%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/czyyy_nlw/css/index.css?v=5.7.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/czyyy_nlw/',
+  algolia: undefined,
+  localSearch: {"path":"/czyyy_nlw/search.xml","preload":true,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'P6 设计文档',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="robots" content="noindex, nofollow"><style>
+  #page-header.post-bg,
+  #page-header.not-home-page {
+    background-attachment: fixed;
+    background-position: center center;
+    background-size: cover;
+  }
+  #page-header.post-bg::before,
+  #page-header.not-home-page::before {
+    background-color: transparent !important;
+  }
+</style>
+<meta name="generator" content="Hexo 7.3.0"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/czyyy_nlw/img/%E9%9B%B7%E8%B5%9B.jpg);"></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/czyyy_nlw/img/%E9%9B%B7%E8%B5%9B.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/czyyy_nlw/"><span class="site-name">czyyy_nlw</span></a><a class="nav-page-title" href="/czyyy_nlw/"><span class="site-name">P6 设计文档</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div></div></nav><div id="post-info"><h1 class="post-title">P6 设计文档</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-11-30T16:00:00.000Z" title="发表于 2026-12-01 00:00:00">2026-12-01</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-06T06:48:25.607Z" title="更新于 2026-12-06 14:48:25">2026-12-06</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="P6-设计文档"><a href="#P6-设计文档" class="headerlink" title="P6 设计文档"></a>P6 设计文档</h1><hr>
+<h1 id="基于P5的修改"><a href="#基于P5的修改" class="headerlink" title="基于P5的修改"></a>基于P5的修改</h1><h2 id="新增指令"><a href="#新增指令" class="headerlink" title="新增指令"></a>新增指令</h2><ol>
+<li>增加了基础指令：and or slt sltu andi addi bne</li>
+<li>增加了访存指令：lb lh sb sh</li>
+<li>增加了乘除指令：mult multu div divu mfhi mflo mthi mtlo</li>
+</ol>
+<h2 id="模块变更"><a href="#模块变更" class="headerlink" title="模块变更"></a>模块变更</h2><ol>
+<li>删除了IM DM 模块，实现IM DM的外置</li>
+<li>新增DE 模块（M级）<br>为支持lb lh指令；根据addr 和 type 选择data的特定半字、字节，输出为fixed_data;</li>
+<li>将DM 模块的写使能改为字节写使能</li>
+<li>新增BE 模块（M级）<br>为支持sb sh指令；根据addr 和 type 输出MemByteWrite、fixed_data；</li>
+<li>新增MDU 模块（E级）<br>为支持乘除指令；模块输出为outputB;start和busy阻塞逻辑</li>
+<li>修改Controller 模块，将loadSel storeSel去掉（先前设计问题）；新增miffix，用于选择ALU输出outputA 还是 DMU输出outputB ，选择结果为fixedoutputA；增加start信号，控制乘除指令开始</li>
+</ol>
+<h2 id="细节修改"><a href="#细节修改" class="headerlink" title="细节修改"></a>细节修改</h2><ol>
+<li>去掉了GRF DM 内部的display语句</li>
+<li>对乘除指令，如果D级指令是乘除指令且start或busy信号为1，则阻塞</li>
+</ol>
+<hr>
+<h1 id="思考题"><a href="#思考题" class="headerlink" title="思考题"></a>思考题</h1><p>1、为什么需要有单独的乘除法部件而不是整合进 ALU？为何需要有独立的 HI、LO 寄存器？<br>    ALU 执行加减、逻辑、移位等简单运算，延迟极短而乘除法电路复杂、硬件延迟大，往往需要 多个时钟周期；如果整合进 ALU，会极大地拉长 ALU 的关键路径；将 MDU 独立并与 ALU 并列放置在 E 级后，当 MDU 在后台进行多周期乘除运算时，后续不涉及 MDU 的普通指令可以继续使用 ALU 正常流水执行，无需停顿等待，显著提升了流水线吞吐率。通用寄存器（GRF）单次只能写入一个 32 位寄存器，无法一次性容纳 64 位结果；独立的 HI和 LO正好天然承接 64 位输出。<br>2、真实的流水线 CPU 是如何使用实现乘除法的？请查阅相关资料进行简单说明。<br>    真实的流水线处理器里，乘法器一般用 Booth 编码来减少部分积的数量，再通过华莱士树之类的进位保留加法器把部分积并行压缩求和，而且通常会把乘法阵列切分成多级流水线，这样每个时钟周期都能发射一条新的乘法指令；除法因为每一步都依赖上一步的余数，没法像乘法那样完全展开，一般还是靠迭代除法器（比如不恢复余数法或 SRT 除法）花好几个周期一位一位算出来。在调度上，现代 CPU 通常会用计分板或 Tomasulo 算法在硬件上盯住各个运算单元和寄存器的状态，只有真正依赖乘除结果的指令才会被拦下来等，其他无关指令照样可以乱序往后执行。<br>3、请结合自己的实现分析，你是如何处理 Busy 信号带来的周期阻塞的？<br>    当E级Controller译码出乘除法指令后，会输出一个周期的start信号送入DMU模块，DMU模块内部维护一个计数器count，在检测到start有效后根据指令类别为count赋初始值，之后递减；busy &#x3D; (count !&#x3D; 4’h0)；以此模拟<br>4、请问采用字节使能信号的方式处理写指令有什么好处？（提示：从清晰性、统一性等角度考虑）<br>    清晰性：CPU 在 M 级通过专门的 BE 模块根据地址低 2 位统一完成字节掩码生成与待写数据移位对齐，外部 DM 无需理解任何 MIPS 指令语义，只需机械地按字节使能位刷新对应字节槽位即可，职责边界极其干净；<br>    统一性：存储器外置后 CPU 只需向外统一暴露 32 位写数据总线 m_data_wdata 与 4 位写使能 m_data_byteen，无论面对 sw、sh 还是 sb 都采用同一套标准总线接口<br>5、请思考，我们在按字节读和按字节写时，实际从 DM 获得的数据和向 DM 写入的数据是否是一字节？在什么情况下我们按字节读和按字节写的效率会高于按字读和按字写呢？<br>    在执行按字节读和按字节写时，CPU 与外部 DM 之间实际传输的数据并不是一字节，而依然是完整的 32 位字<br>6、为了对抗复杂性你采取了哪些抽象和规范手段？这些手段在译码和处理数据冲突的时候有什么样的特点与帮助？<br>    通过 constants.v 集中定义统一的 6 位语义宏来消除各模块间散落的魔数硬编码；采用“分布式译码 + 集中式冒险控制”的架构规范；引入 AT 法数学模型来抽象指令间的数据依赖时序；将字节使能对齐封装为 BE、加载扩展封装为 DE、乘除运算封装为 MDU<br>7、在本实验中你遇到了哪些不同指令类型组合产生的冲突？你又是如何解决的？相应的测试样例是什么样的？<br>    首先是 Load 类紧跟分支跳转指令（如 <code>lw $t0, 0($0); beq $t0, $t1, label</code>），由于 Load 到 W 级才出数据（<code>t_new_D = 3</code>）而分支指令在 D 级就要读取（<code>t_use = 0</code>），我通过 AT 法判定 <code>t_use &lt; t_new</code> 触发 <code>D_stall</code> 阻塞 2 个周期，再经由 <code>W-&gt;D</code> 转发解决；其次是 Load 或计算指令紧跟 Store 类写数据（如 <code>lw $t0, 0($0); sb $t0, 4($0)</code>），我通过准确设置 Store 的 <code>t_use_rt = 2</code>，在 M 级将经 <code>W-&gt;M</code> 转发修正的 <code>M_fixedRD2</code> 送入 BE 模块来避免写入脏数据；第三类是乘除运算指令后紧跟访问 HI&#x2F;LO 的指令（如 <code>div $t0, $t1; add $t2, $t3, $t4; mflo $t5</code>），利用 <code>D_ismdu &amp;&amp; (E_start || E_busy)</code> 在 D 级阻塞 <code>mflo</code> 直至 <code>busy</code> 归零，同时让中间的 <code>add</code> 自由流水；第四类是 <code>jal</code> 延迟槽紧跟读取 <code>$31</code>（如 <code>jal func; add $t0, $31, $0</code>），通过设置 <code>jal</code> 的 <code>t_new = 0</code> 并识别 <code>isPCplus8</code> 将 <code>PC+8</code> 从 E&#x2F;M 级提前转发给后续指令解决。<br>8、如果你是手动构造的样例，请说明构造策略，说明你的测试程序如何保证覆盖了所有需要测试的情况；如果你是完全随机生成的测试样例，请思考完全随机的测试程序有何不足之处；如果你在生成测试样例时采用了特殊的策略，比如构造连续数据冒险序列，请你描述一下你使用的策略如何结合了随机性达到强测的效果。<br>    首先在无冒险（适当插入 nop）的条件下对 24 条基础指令逐一测试，并填入全 0、全 1、最高位为 1 的负数极值（如 0x80000000）以及除数为 0 等边界输入，保证每条指令的译码、符号&#x2F;零扩展及基本运算逻辑无误；其次针对字节与半字访存模块（BE 与 DE），对同一对齐字地址依次按 00、01、10、11 四种低位地址偏置执行 sw&#x2F;sh&#x2F;sb 写入并交叉用 lw&#x2F;lh&#x2F;lb 读出，重点验证局部字节写入不破坏同字其他字节以及负字节、负半字的符号扩展是否正确；接着围绕转发与阻塞，定向构造相邻指令（0 间隔、1 间隔、2 间隔）读写相同寄存器的序列，系统覆盖全部转发路径并专门构造 lw 紧跟 beq&#x2F;jr（触发连续 2 拍阻塞）、lw 紧跟 sb（验证 W 级向 M 级写数据转发）、jal 延迟槽立即读取 $31 以及对 $0 寄存器的伪依赖写入等经典场景；最后针对 MDU 多周期特性，在 mult&#x2F;div 后分别紧跟 mfhi&#x2F;mflo（验证 start 拍与 busy 期间的 D 级强制阻塞），以及穿插数量不等的普通 add&#x2F;lw 指令后再跟 mfhi&#x2F;mflo；</p>
+<hr>
+<h1 id="测试方案"><a href="#测试方案" class="headerlink" title="测试方案"></a>测试方案</h1><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br></pre></td><td class="code"><pre><span class="line">// 基础数据初始化</span><br><span class="line">ori $1, $0, 0x00ff</span><br><span class="line">lui $2, 0x8000          // $2 = 0x80000000 (最小负数)</span><br><span class="line">addi $3, $0, -5         // 测试 addi 符号扩展: $3 = 0xfffffffb</span><br><span class="line">andi $4, $3, 0x00ff     // 测试 andi 零扩展: $4 = 0x000000fb</span><br><span class="line"></span><br><span class="line">// 1. 测试基础算术逻辑与有符号/无符号比较 (距离1, 距离2前推)</span><br><span class="line">and $5, $3, $1          // $5 = 0x000000fb</span><br><span class="line">or  $6, $5, $2          // 紧跟读$5, 距离1转发(M-&gt;E)</span><br><span class="line">slt $7, $2, $1          // 有符号比较: -2^31 &lt; 255 -&gt; $7 = 1</span><br><span class="line">sltu $8, $2, $1         // 无符号比较: 0x80000000 &gt; 255 -&gt; $8 = 0</span><br><span class="line"></span><br><span class="line">// 2. 测试字节/半字访存(BE/DE)与数据转发</span><br><span class="line">lui $10, 0x8765</span><br><span class="line">ori $10, $10, 0x4321</span><br><span class="line">sw  $10, 0($0)          // DM[0] = 0x87654321</span><br><span class="line"></span><br><span class="line">lb  $11, 0($0)          // 0x00000021 (正)</span><br><span class="line">lb  $12, 1($0)          // 0x00000043 (正)</span><br><span class="line">lb  $13, 2($0)          // 0x00000065 (正)</span><br><span class="line">lb  $14, 3($0)          // 0xffffff87 (负, 测试符号扩展)</span><br><span class="line">lh  $15, 0($0)          // 0x00004321 (正)</span><br><span class="line">lh  $16, 2($0)          // 0xffff8765 (负, 测试符号扩展)</span><br><span class="line"></span><br><span class="line">ori $17, $0, 0x00aa</span><br><span class="line">sb  $17, 1($0)          // DM[0] -&gt; 0x8765aa21 (测试局部写不破坏相邻字节)</span><br><span class="line">sh  $17, 2($0)          // DM[0] -&gt; 0x00aaaa21</span><br><span class="line">lw  $18, 0($0)          // 读回整字验证: 0x00aaaa21</span><br><span class="line">sb  $18, 4($0)          // lw 后紧跟 sb, 测试 W-&gt;M 写数据前推</span><br><span class="line"></span><br><span class="line">// 3. 测试MDU乘除、start/busy阻塞与普通指令并发流水</span><br><span class="line">ori $20, $0, 7</span><br><span class="line">addi $21, $0, -3        // $21 = -3</span><br><span class="line"></span><br><span class="line">mult $20, $21           // 7 * (-3) = -21</span><br><span class="line">mfhi $22                // 紧跟读取, 必须阻塞5拍 ($22 = 0xffffffff)</span><br><span class="line">mflo $23                // $23 = 0xffffffeb</span><br><span class="line"></span><br><span class="line">multu $20, $21          // 无符号乘法</span><br><span class="line">mflo $24</span><br><span class="line"></span><br><span class="line">div $20, $21            // 7 / (-3) -&gt; LO = -2, HI = 1 (耗时10拍)</span><br><span class="line">add $25, $20, $1        // 普通指令: busy期间必须不被阻塞, 自由流水</span><br><span class="line">sub $26, $20, $1        // 普通指令: 自由流水</span><br><span class="line">mflo $27                // 遇到MDU指令, 阻塞直到除法完成 ($27 = -2)</span><br><span class="line">mfhi $28                // $28 = 1</span><br><span class="line"></span><br><span class="line">div $20, $0             // 除0保护测试, HI/LO保持不变</span><br><span class="line">mthi $20                // HI = 7</span><br><span class="line">mtlo $21                // LO = -3</span><br><span class="line">mfhi $29                // $29 = 7</span><br><span class="line">mflo $30                // $30 = -3</span><br><span class="line"></span><br><span class="line">// 4. 测试bne/beq冒险、jal/jr与延迟槽</span><br><span class="line">lw  $1, 0($0)</span><br><span class="line">bne $1, $0, branch_ok   // lw紧跟bne, 必须连续stall 2拍再判断</span><br><span class="line">ori $2, $0, 0x1111      // 延迟槽指令, 必须执行</span><br><span class="line"></span><br><span class="line">fail1:</span><br><span class="line">beq $0, $0, fail1</span><br><span class="line">nop</span><br><span class="line"></span><br><span class="line">branch_ok:</span><br><span class="line">jal func                // 链接写 $31 = PC + 8</span><br><span class="line">add $3, $31, $0         // 延迟槽立即读 $31, 测试 PCplus8 前推</span><br><span class="line"></span><br><span class="line">loop:</span><br><span class="line">beq $0, $0, loop</span><br><span class="line">nop</span><br><span class="line"></span><br><span class="line">func:</span><br><span class="line">jr  $31</span><br><span class="line">ori $4, $0, 0x2222      // jr 延迟槽, 返回前必须执行</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">// 加指令测试1: 清空延迟槽 + 条件链接 (如 blezalc / bgezalr)</span><br><span class="line">// 1. 测条件满足: 跳转 + 延迟槽执行 + 链接写$31</span><br><span class="line">ori $31, $0, 0x1111     // 初值</span><br><span class="line">new_branch $0, target1  // 假设满足跳转</span><br><span class="line">ori $1, $0, 0x2222      // 延迟槽: 执行后$1应为0x2222</span><br><span class="line"></span><br><span class="line">fail1:</span><br><span class="line">beq $0, $0, fail1</span><br><span class="line">nop</span><br><span class="line"></span><br><span class="line">target1:</span><br><span class="line">// 看仿真: $31应为PC+8, $1应为0x2222</span><br><span class="line"></span><br><span class="line">// 2. 测条件不满足: 不跳 + 作废延迟槽 + 不链接</span><br><span class="line">ori $31, $0, 0x1111     // 重置初值</span><br><span class="line">ori $2, $0, 0x3333</span><br><span class="line">new_branch $4, fail2    // 假设不满足条件, 顺序往下走</span><br><span class="line">ori $2, $0, 0x4444      // 延迟槽: 若作废, $2绝不能变成0x4444!</span><br><span class="line">// 看仿真: $31应保持0x1111, $2应保持0x3333</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">// 加指令测试2: MDU乘除扩展 (如 madd / msub / fdiv / multc)</span><br><span class="line">ori $1, $0, 10</span><br><span class="line">ori $2, $0, 3</span><br><span class="line">mthi $0</span><br><span class="line">mtlo $1                 // 预置 &#123;HI, LO&#125; = 10</span><br><span class="line">new_mdu $1, $2          // 执行乘加/乘减或快速乘除</span><br><span class="line">add $3, $1, $2          // 测试busy期间普通指令是否正常流水</span><br><span class="line">mfhi $4                 // 测试busy阻塞后读出结果是否正确</span><br><span class="line">mflo $5</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">// 加指令测试3: 未定写使能 (如 lhsb 偶地址写/奇地址不写)</span><br><span class="line">ori $1, $0, 0x1234</span><br><span class="line">sw  $1, 0($0)</span><br><span class="line">ori $2, $0, 0xaaaa      // 预置初值</span><br><span class="line">new_load $2, 1($0)      // 奇地址不满足写入条件</span><br><span class="line">// 看仿真: $2是否依然保持0xaaaa原值</span><br><span class="line">new_load $2, 0($0)      // 偶地址满足写入条件</span><br><span class="line">// 看仿真: $2是否更新为目标字节/半字</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">// 加指令测试4: 未定写寄存器 (如 lwm 动态目的寄存器)</span><br><span class="line">ori $1, $0, 10</span><br><span class="line">sw  $1, 0($0)</span><br><span class="line">ori $2, $0, 0xaaaa      // 备选目标1</span><br><span class="line">ori $3, $0, 0xbbbb      // 备选目标2</span><br><span class="line"></span><br><span class="line">new_load $2, 0($0)      // 动态决定写入哪个寄存器</span><br><span class="line">add $4, $2, $3          // 紧跟读取候选寄存器, 测试是否保守阻塞防止脏读</span><br></pre></td></tr></table></figure>
+<hr>
+<h1 id="复用代码"><a href="#复用代码" class="headerlink" title="复用代码"></a>复用代码</h1><h2 id="质数板子"><a href="#质数板子" class="headerlink" title="质数板子"></a>质数板子</h2><p>返回不大于 x (0~31) 的最大质数（x &lt; 2 时返回 5’d0）<br>function [4:0] max_prime;<br>    input [4:0] x;<br>    begin<br>        max_prime &#x3D; 5’d0;<br>        if (x &gt;&#x3D; 5’d2)  max_prime &#x3D; 5’d2;<br>        if (x &gt;&#x3D; 5’d3)  max_prime &#x3D; 5’d3;<br>        if (x &gt;&#x3D; 5’d5)  max_prime &#x3D; 5’d5;<br>        if (x &gt;&#x3D; 5’d7)  max_prime &#x3D; 5’d7;<br>        if (x &gt;&#x3D; 5’d11) max_prime &#x3D; 5’d11;<br>        if (x &gt;&#x3D; 5’d13) max_prime &#x3D; 5’d13;<br>        if (x &gt;&#x3D; 5’d17) max_prime &#x3D; 5’d17;<br>        if (x &gt;&#x3D; 5’d19) max_prime &#x3D; 5’d19;<br>        if (x &gt;&#x3D; 5’d23) max_prime &#x3D; 5’d23;<br>        if (x &gt;&#x3D; 5’d29) max_prime &#x3D; 5’d29;<br>        if (x &gt;&#x3D; 5’d31) max_prime &#x3D; 5’d31;<br>    end<br>endfunction</p>
+<p>判断寄存器编号 r 是否在质数集合内（用于 E 级阻塞，0 号寄存器自动返回 0）<br>function is_prime;<br>    input [4:0] r;<br>    begin<br>        is_prime &#x3D; (r &#x3D;&#x3D; 5’d2  || r &#x3D;&#x3D; 5’d3  || r &#x3D;&#x3D; 5’d5  || r &#x3D;&#x3D; 5’d7  ||<br>                    r &#x3D;&#x3D; 5’d11 || r &#x3D;&#x3D; 5’d13 || r &#x3D;&#x3D; 5’d17 || r &#x3D;&#x3D; 5’d19 ||<br>                    r &#x3D;&#x3D; 5’d23 || r &#x3D;&#x3D; 5’d29 || r &#x3D;&#x3D; 5’d31);<br>    end<br>endfunction</p>
+<p>使用：max_prime(xx), is_prime(xx)</p>
+<h2 id="加指令"><a href="#加指令" class="headerlink" title="加指令"></a>加指令</h2><ol>
+<li>M级涉及data统一用M_fixeddata;</li>
+<li>关于乘除法指令，涉及的控制信号只有miffix, start；miffix：从HI LO 取出值写进GRF置1； start：多周期计算置1（1周期为0）；t_rs、t_rt：需要读寄存器进入MDU计算填4’h1，t:写GRF为4’h2，不写GRF为4’hf；设计乘除的要在mips中D_ismdu中加指令名称</li>
+<li>关于MDU的条件写入HI LO寄存器的，在E级生成修正启动信号E_fixedstart,送入DMU模块和D_stall阻塞判断</li>
+<li>MDU的新增指令中切记不要犯非阻塞赋值的错误！</li>
+<li>写内存：原料BE内部已有，在BE内部修改，外部mips不动；原料BE没有，在mips中修改，然后替换进BE .data()；条件写内存：在mips对外输出的m_data_byteen中修改，m_data_byteen &#x3D; (条件不满足) ？ 4’b0000 : M_MemByteWrite;</li>
+<li>字节的循环：可以这么写：<br>for (i &#x3D; 0; i &lt; 4; i &#x3D; i + 1) begin<br> inputA[i*8 +: 8]…<br>end</li>
+<li>贴一个掩码的写入改动：<br>wire [31:0] D_bel_mask &#x3D; 32’h0000_00FF &lt;&lt; {D_bel_idx, 3’b000};<br>wire [31:0] D_bel_data &#x3D; (D_fixedRD1 &amp; ~D_bel_mask)<br>                | ({24’b0, D_PCplus8[7:0]} &lt;&lt; {D_bel_idx, 3’b000});</li>
+</ol>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://czyyy2611.github.io/czyyy_nlw">czyyy</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://czyyy2611.github.io/czyyy_nlw/2026/12/01/P6%20%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/">https://czyyy2611.github.io/czyyy_nlw/2026/12/01/P6%20%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://czyyy2611.github.io/czyyy_nlw" target="_blank">czyyy_nlw</a>！</span></div></div><div class="tag_share"><div class="post-share"><div class="social-share" data-image="/czyyy_nlw/img/zy%E5%A4%B4%E5%83%8F.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/czyyy_nlw/2026/11/25/%E5%BD%92%E5%B9%B6%E5%88%86%E6%B2%BB/" title="归并分治"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">归并分治</div></div><div class="info-2"><div class="info-item-1">原理1.  </div></div></div></a></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/czyyy_nlw/img/zy%E5%A4%B4%E5%83%8F.jpg" onerror="this.onerror=null;this.src='/czyyy_nlw/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">czyyy</div><div class="author-info-description">岁月失语 惟石能言</div><div class="site-data"><a href="/czyyy_nlw/archives/"><div class="headline">文章</div><div class="length-num">17</div></a><a href="/czyyy_nlw/tags/"><div class="headline">标签</div><div class="length-num">0</div></a><a href="/czyyy_nlw/categories/"><div class="headline">分类</div><div class="length-num">0</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#P6-%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3"><span class="toc-number">1.</span> <span class="toc-text">P6 设计文档</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%9F%BA%E4%BA%8EP5%E7%9A%84%E4%BF%AE%E6%94%B9"><span class="toc-number">2.</span> <span class="toc-text">基于P5的修改</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B0%E5%A2%9E%E6%8C%87%E4%BB%A4"><span class="toc-number">2.1.</span> <span class="toc-text">新增指令</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A8%A1%E5%9D%97%E5%8F%98%E6%9B%B4"><span class="toc-number">2.2.</span> <span class="toc-text">模块变更</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%86%E8%8A%82%E4%BF%AE%E6%94%B9"><span class="toc-number">2.3.</span> <span class="toc-text">细节修改</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%80%9D%E8%80%83%E9%A2%98"><span class="toc-number">3.</span> <span class="toc-text">思考题</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%B5%8B%E8%AF%95%E6%96%B9%E6%A1%88"><span class="toc-number">4.</span> <span class="toc-text">测试方案</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%A4%8D%E7%94%A8%E4%BB%A3%E7%A0%81"><span class="toc-number">5.</span> <span class="toc-text">复用代码</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B4%A8%E6%95%B0%E6%9D%BF%E5%AD%90"><span class="toc-number">5.1.</span> <span class="toc-text">质数板子</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8A%A0%E6%8C%87%E4%BB%A4"><span class="toc-number">5.2.</span> <span class="toc-text">加指令</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/czyyy_nlw/2026/12/01/P6%20%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/" title="P6 设计文档">P6 设计文档</a><time datetime="2026-11-30T16:00:00.000Z" title="发表于 2026-12-01 00:00:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/czyyy_nlw/2026/11/25/%E5%BD%92%E5%B9%B6%E5%88%86%E6%B2%BB/" title="归并分治">归并分治</a><time datetime="2026-11-24T16:00:00.000Z" title="发表于 2026-11-25 00:00:00">2026-11-25</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/czyyy_nlw/2026/11/17/P5%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/" title="P5 设计文档">P5 设计文档</a><time datetime="2026-11-16T16:00:00.000Z" title="发表于 2026-11-17 00:00:00">2026-11-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/czyyy_nlw/2026/11/15/%E5%B9%B6%E6%9F%A5%E9%9B%86/" title="并查集">并查集</a><time datetime="2026-11-14T16:00:00.000Z" title="发表于 2026-11-15 00:00:00">2026-11-15</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/czyyy_nlw/2026/11/04/P4%20%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/" title="P4 设计文档">P4 设计文档</a><time datetime="2026-11-03T16:00:00.000Z" title="发表于 2026-11-04 00:00:00">2026-11-04</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By czyyy</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.0</a></span></div><div class="footer_custom_text">Good Bye</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/czyyy_nlw/js/utils.js?v=5.7.0"></script><script src="/czyyy_nlw/js/main.js?v=5.7.0"></script><div class="js-pjax"></div><script defer="defer" id="fluttering_ribbon" mobile="false" src="/czyyy_nlw/js/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章…" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/czyyy_nlw/js/search/local-search.js?v=5.7.0"></script></div></div></body></html>
