@@ -1,0 +1,430 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>P7 设计文档 | czyyy_nlw</title><meta name="author" content="czyyy"><meta name="copyright" content="czyyy"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="P7 设计文档 设计思路要做的事 完成CP0模块，确定CP0模块放在M级 在CPU外加入Bridge和两个计时器 顶层接口修改  顶层接口修改 顶层模块 mips 对 testbench 暴露的端口如下：   端口 方向 位宽 含义    clk in 1 时钟   reset in 1 复位，复位后 PC &#x3D; 0x3000   interrupt in 1 外部中断请求   i_ins">
+<meta property="og:type" content="article">
+<meta property="og:title" content="P7 设计文档">
+<meta property="og:url" content="https://czyyy2611.github.io/czyyy_nlw/2026/12/09/P7%20%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/index.html">
+<meta property="og:site_name" content="czyyy_nlw">
+<meta property="og:description" content="P7 设计文档 设计思路要做的事 完成CP0模块，确定CP0模块放在M级 在CPU外加入Bridge和两个计时器 顶层接口修改  顶层接口修改 顶层模块 mips 对 testbench 暴露的端口如下：   端口 方向 位宽 含义    clk in 1 时钟   reset in 1 复位，复位后 PC &#x3D; 0x3000   interrupt in 1 外部中断请求   i_ins">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://czyyy2611.github.io/czyyy_nlw/img/zy%E5%A4%B4%E5%83%8F.jpg">
+<meta property="article:published_time" content="2026-12-08T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T02:00:56.673Z">
+<meta property="article:author" content="czyyy">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://czyyy2611.github.io/czyyy_nlw/img/zy%E5%A4%B4%E5%83%8F.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "P7 设计文档",
+  "url": "https://czyyy2611.github.io/czyyy_nlw/2026/12/09/P7%20%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/",
+  "image": "https://czyyy2611.github.io/czyyy_nlw/img/zy%E5%A4%B4%E5%83%8F.jpg",
+  "datePublished": "2026-12-08T16:00:00.000Z",
+  "dateModified": "2026-12-11T02:00:56.673Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "czyyy",
+      "url": "https://czyyy2611.github.io/czyyy_nlw"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/czyyy_nlw/img/favicon.png"><link rel="canonical" href="https://czyyy2611.github.io/czyyy_nlw/2026/12/09/P7%20%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/czyyy_nlw/css/index.css?v=5.7.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/czyyy_nlw/',
+  algolia: undefined,
+  localSearch: {"path":"/czyyy_nlw/search.xml","preload":true,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'P7 设计文档',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="robots" content="noindex, nofollow"><style>
+  #page-header.post-bg,
+  #page-header.not-home-page {
+    background-attachment: fixed;
+    background-position: center center;
+    background-size: cover;
+  }
+  #page-header.post-bg::before,
+  #page-header.not-home-page::before {
+    background-color: transparent !important;
+  }
+</style>
+<meta name="generator" content="Hexo 7.3.0"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/czyyy_nlw/img/%E9%9B%B7%E8%B5%9B.jpg);"></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/czyyy_nlw/img/%E9%9B%B7%E8%B5%9B.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/czyyy_nlw/"><span class="site-name">czyyy_nlw</span></a><a class="nav-page-title" href="/czyyy_nlw/"><span class="site-name">P7 设计文档</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div></div></nav><div id="post-info"><h1 class="post-title">P7 设计文档</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-08T16:00:00.000Z" title="发表于 2026-12-09 00:00:00">2026-12-09</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-11T02:00:56.673Z" title="更新于 2026-12-11 10:00:56">2026-12-11</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="P7-设计文档"><a href="#P7-设计文档" class="headerlink" title="P7 设计文档"></a>P7 设计文档</h1><hr>
+<h1 id="设计思路"><a href="#设计思路" class="headerlink" title="设计思路"></a>设计思路</h1><h2 id="要做的事"><a href="#要做的事" class="headerlink" title="要做的事"></a>要做的事</h2><ol>
+<li>完成CP0模块，确定CP0模块放在M级</li>
+<li>在CPU外加入Bridge和两个计时器</li>
+<li>顶层接口修改</li>
+</ol>
+<h2 id="顶层接口修改"><a href="#顶层接口修改" class="headerlink" title="顶层接口修改"></a>顶层接口修改</h2><ol>
+<li>顶层模块 mips 对 testbench 暴露的端口如下：<table>
+<thead>
+<tr>
+<th>端口</th>
+<th>方向</th>
+<th>位宽</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>clk</td>
+<td>in</td>
+<td>1</td>
+<td>时钟</td>
+</tr>
+<tr>
+<td>reset</td>
+<td>in</td>
+<td>1</td>
+<td>复位，复位后 PC &#x3D; 0x3000</td>
+</tr>
+<tr>
+<td>interrupt</td>
+<td>in</td>
+<td>1</td>
+<td>外部中断请求</td>
+</tr>
+<tr>
+<td>i_inst_rdata</td>
+<td>in</td>
+<td>32</td>
+<td>取指数据，来自 TB 的 IM</td>
+</tr>
+<tr>
+<td>m_data_rdata</td>
+<td>in</td>
+<td>32</td>
+<td>读数据，来自 TB 的 DM</td>
+</tr>
+<tr>
+<td>i_inst_addr</td>
+<td>out</td>
+<td>32</td>
+<td>取指地址</td>
+</tr>
+<tr>
+<td>m_data_addr</td>
+<td>out</td>
+<td>32</td>
+<td>访存地址</td>
+</tr>
+<tr>
+<td>m_data_wdata</td>
+<td>out</td>
+<td>32</td>
+<td>访存写数据</td>
+</tr>
+<tr>
+<td>m_data_byteen</td>
+<td>out</td>
+<td>4</td>
+<td>访存写使能，按字节</td>
+</tr>
+<tr>
+<td>m_inst_addr</td>
+<td>out</td>
+<td>32</td>
+<td>M 级指令 PC（调试）</td>
+</tr>
+<tr>
+<td>macroscopic_pc</td>
+<td>out</td>
+<td>32</td>
+<td>宏观 PC</td>
+</tr>
+<tr>
+<td>m_int_addr</td>
+<td>out</td>
+<td>32</td>
+<td>中断发生器写地址</td>
+</tr>
+<tr>
+<td>m_int_byteen</td>
+<td>out</td>
+<td>4</td>
+<td>中断发生器写使能</td>
+</tr>
+<tr>
+<td>w_grf_we</td>
+<td>out</td>
+<td>1</td>
+<td>写回使能（调试）</td>
+</tr>
+<tr>
+<td>w_grf_addr</td>
+<td>out</td>
+<td>5</td>
+<td>写回寄存器号（调试）</td>
+</tr>
+<tr>
+<td>w_grf_wdata</td>
+<td>out</td>
+<td>32</td>
+<td>写回数据（调试）</td>
+</tr>
+<tr>
+<td>w_inst_addr</td>
+<td>out</td>
+<td>32</td>
+<td>W 级指令 PC（调试）</td>
+</tr>
+</tbody></table>
+</li>
+<li>i_inst_addr 由 F_PC 驱动，F_PC &#x3D; D_eret ? EPCout : F_oldPC，eret 时取指地址直接切到 EPC，跳过延迟槽</li>
+<li>IM、DM 移出 CPU，DM 的访存经 Bridge 转发到 m_data_*，只有 DM 段的 byteen 会被送出</li>
+<li>interrupt 为 1 位外部中断请求，与 timer0_irq、timer1_irq 拼成 HWInt &#x3D; {3’b000, interrupt, timer1_irq, timer0_irq} 送 CP0</li>
+<li>macroscopic_pc 取 M 级 PC，与 CP0 所在级一致；m_int_addr、m_int_byteen 为中断发生器的写接口，由 testbench 侧实现中断发生器</li>
+</ol>
+<h2 id="CP0-与-宏观PC"><a href="#CP0-与-宏观PC" class="headerlink" title="CP0 与 宏观PC"></a>CP0 与 宏观PC</h2><ol>
+<li>CP0 放在M级，好处是可以汇总F，D，E级的异常并且不会遗漏，若放在W级则较难在异常发生的时候清除受害指令之后的指令造成的影响；</li>
+<li>实现CP0 内部的四个寄存器：SR Cause EPC PRId</li>
+<li>宏观PC 的值为CP0所在的级的PC值，即M_pc</li>
+</ol>
+<h2 id="异常检测"><a href="#异常检测" class="headerlink" title="异常检测"></a>异常检测</h2><ol>
+<li>根据异常表在各级完成相应的异常检测，并输出各级的ExcCode；同一条指令有多个异常时取较小编号，用fixedExcCode合并</li>
+<li>BD：在F级判断是否是跳转指令并生成BD，随流水线传到CP0</li>
+</ol>
+<h2 id="异常中断的响应"><a href="#异常中断的响应" class="headerlink" title="异常中断的响应"></a>异常中断的响应</h2><ol>
+<li>Req &#x3D; ~EXL &amp; (IE &amp; (IM &amp; HWInt) | ExcCode)；语义为：非处理状态 +（中断开关 &amp; 中断 | 异常）</li>
+<li>在Req拉高的时候发生六件事：1.NPC -&gt; 0x4180 2. 四级流水线寄存器清空 3. SR.EXL &lt;- 1，表示正在处理中断异常 4. Cause &lt;- ExcCode 5. EPC &lt;- VPC 6. PC -&gt; 0x4180</li>
+<li>注意事项：<ol>
+<li>若阻塞和Req同时发生，需要解冻PC，即PC_en &#x3D; 1，否则PC无法转跳到0x4180</li>
+</ol>
+</li>
+<li>eret的返回路径:跳回到EPCout，跳过延迟槽，清空EXL</li>
+</ol>
+<h2 id="系统桥Bridge"><a href="#系统桥Bridge" class="headerlink" title="系统桥Bridge"></a>系统桥Bridge</h2><ol>
+<li>地址范围<table>
+<thead>
+<tr>
+<th>地址范围</th>
+<th>设备</th>
+<th>访问方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0x00000000 ~ 0x00002FFF</td>
+<td>DM</td>
+<td>经m_data_*送TB</td>
+</tr>
+<tr>
+<td>0x00007F00 ~ 0x00007F0B</td>
+<td>Timer0</td>
+<td>CPU内TC</td>
+</tr>
+<tr>
+<td>0x00007F10 ~ 0x00007F1B</td>
+<td>Timer1</td>
+<td>CPU内TC</td>
+</tr>
+<tr>
+<td>0x00007F20 ~ 0x00007F23</td>
+<td>中断发生器</td>
+<td>经m_int_*送TB</td>
+</tr>
+</tbody></table>
+</li>
+<li>译码<br> wire in_dm  &#x3D; (cpu_addr &lt;  32’h00003000);<br> wire in_t0  &#x3D; (cpu_addr &gt;&#x3D; 32’h00007f00 &amp;&amp; cpu_addr &lt; 32’h00007f0c);<br> wire in_t1  &#x3D; (cpu_addr &gt;&#x3D; 32’h00007f10 &amp;&amp; cpu_addr &lt; 32’h00007f1c);<br> wire in_int &#x3D; (cpu_addr &gt;&#x3D; 32’h00007f20 &amp;&amp; cpu_addr &lt; 32’h00007f24);</li>
+<li>写使能<br>wire xx_we &#x3D; (in_xx) ? cpu_byteen : 4’b0000;<br>复用官方TC，在mips中实例化</li>
+</ol>
+<hr>
+<h1 id="思考题"><a href="#思考题" class="headerlink" title="思考题"></a>思考题</h1><p>1、请查阅相关资料，说明鼠标和键盘的输入信号是如何被 CPU 知晓的？</p>
+<p>有两条路径，现代机器以中断为主、轮询为辅：键盘&#x2F;鼠标先经控制器把数据放进数据端口并在状态端口置“就绪”位，再由控制器拉中断线，经中断控制器汇总后向 CPU 发中断请求；CPU 在指令边界采样，进入中断处理程序后读数据端口取数据、写 EOI 清除，最后返回。轮询则是 CPU 周期性查询状态位。其本质是“外设→控制器→中断控制器→CPU”的逐级通知。</p>
+<p>2、请思考为什么我们的 CPU 处理中断异常必须是已经指定好的地址？如果你的 CPU 支持用户自定义入口地址，即处理中断异常的程序由用户提供，其还能提供我们所希望的功能吗？如果可以，请说明这样可能会出现什么问题？否则举例说明。（假设用户提供的中断处理程序合法）</p>
+<p>固定入口使硬件简单、软件可预期、且用户无法篡改，避免异常发生时执行流被劫持到不可信代码。若允许用户自定义入口，则需要入口寄存器只允许内核态写、对入口地址做对齐与范围检查、并提供双重异常兜底；否则会出现提权、异常套异常死循环、以及 handler 无特权而无法真正处理异常等问题。</p>
+<p>3、为何与外设通信需要 Bridge？</p>
+<p>Bridge 负责地址译码与访问路由（DM、Timer0&#x2F;1、中断发生器的地址空间不同）、把 CPU 的字节使能转换为外设的写使能、把各外设的读数据多路选择后送回 CPU，并隔离 CPU 与外设细节、便于扩展。</p>
+<p>4、请阅读官方提供的定时器源代码，阐述两种中断模式的异同，并分别针对每一种模式绘制状态移图。</p>
+<p>官方TC用ctrl[2:1]区分，00是单次模式，其他是循环模式，两者的计数过程完全相同：IDLE – ctrl[0] &#x3D;&#x3D; 1 – LOAD(count &lt;&#x3D; preset) –&gt; CNT(count递减)<br>CNT:count &gt; 1 时减一，count &#x3D;&#x3D; 1时下一拍count &lt;&#x3D;0,进INT，_IRQ &lt;&#x3D;1<br>差异在进入INT之后：单次模式ctrl[0]自动清零，_IRQ保持1，停在IDLE，等待ctrl[0] &#x3D; 1后开启状态机；循环模式ctrl[0]保持1，_IRQ清零，下一拍自动IDLE-&gt;LOAD开始下一轮；单次模式 用于在倒计时结束后，产生持续稳定的 Timer 中断信号；而 循环模式 用于每个一段固定的时间，产生 1 个周期的 Timer 中断信号。</p>
+<p>状态转移图：</p>
+<p>5、倘若中断信号流入的时候，在检测宏观 PC 的一级如果是一条空泡（你的 CPU 该级所有信息均为空）指令，此时会发生什么问题？在此例基础上请思考：在 P7 中，清空流水线产生的空泡指令应该保留原指令的哪些信息？</p>
+<p>我的宏观PC为M级，若M级为空泡指令：空泡的PC，BD被清零，导致EPC几下错误地址，eret后错误；BD丢失，导致跳回信息可能出错；空泡没有ExcCode，<br>清空流水线产生的空泡指令应该保留原指令的PC，BD</p>
+<p>6、为什么 jalr 指令为什么不能写成 jalr $31, $31？</p>
+<p>jalr rd, rs的语义是 rd &lt;- PC + 8, PC &lt;- rs；写成jalr $31, $31 的话，跳转目标与返回地址是同一寄存器，目标地址被覆盖，异常重执行时 $31 已变、会跳到 PC+8，且违反 $31 作为返回地址的调用约定，因此不应这样写。</p>
+<h1 id="测试方案"><a href="#测试方案" class="headerlink" title="测试方案"></a>测试方案</h1><ol>
+<li>测试分四层：指令语义（符号&#x2F;零扩展）、异常检测与回跳、中断与 Timer、时序边界（延迟槽&#x2F;阻塞&#x2F;EXL），加指令另有一套模板。</li>
+<li>前两层直接用课程的 test&#x2F;mips_tb.v 跑程序，看 GPR 与 DM；中断层用自建 tb 驱动 interrupt 并打印 macroscopic_pc；每段程序都把期望值写在注释里，跑的时候逐条对。</li>
+<li>所有程序都跑两遍：一遍看结果（GPR&#x2F;DM），一遍看时序（宏观 PC 与 handler 计数），两者都吻合才算过。</li>
+</ol>
+<h2 id="程序-1：七类同步异常与-eret-回跳"><a href="#程序-1：七类同步异常与-eret-回跳" class="headerlink" title="程序 1：七类同步异常与 eret 回跳"></a>程序 1：七类同步异常与 eret 回跳</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">// 每条异常把 EPC、Cause 记到 DM[0x800+8i]，异常路径 +4 跳过受害指令，最后 eret 继续</span><br><span class="line">0x3000  syscall                 // 期望 Cause=8,  EPC=0x3000</span><br><span class="line">0x3004  jalr $1                 // P7 无 jalr, 期望 Cause=10</span><br><span class="line">0x3008  lw $1, 1($0)            // 未对齐, 期望 Cause=4</span><br><span class="line">0x300c  lw $1, 0x3000($0)       // 越界,  期望 Cause=4</span><br><span class="line">0x3010  lh $1, 1($0)            // 未对齐, 期望 Cause=4</span><br><span class="line">0x3014  addi $2, $0, -32768</span><br><span class="line">0x3018  addi $2, $2, -1         // 溢出,  期望 Cause=12</span><br><span class="line">0x301c  sw $3, 0x7f08($0)       // 写 Timer Count, 期望 Cause=5</span><br><span class="line">0x3020  loop: beq $0, $0, loop</span><br><span class="line">0x3024  nop</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">// handler: 0x4180</span><br><span class="line">0x4180  mfc0 $26, $14           // EPC</span><br><span class="line">0x4184  mfc0 $27, $13           // Cause</span><br><span class="line">0x4188  lw  $25, 0x81c($0)      // 计数</span><br><span class="line">0x418c  sw  $26, 0x800($25)</span><br><span class="line">0x4190  sw  $27, 0x804($25)</span><br><span class="line">0x4194  addi $25, $25, 8</span><br><span class="line">0x4198  sw  $25, 0x81c($0)</span><br><span class="line">0x419c  andi $24, $27, 0x7c</span><br><span class="line">0x41a0  bne $24, $0, exc</span><br><span class="line">0x41a4  nop</span><br><span class="line">0x41a8  sw $0, 0x7f00($0)       // 中断路径: 停 Timer0</span><br><span class="line">0x41ac  sw $0, 0x7f10($0)       // 停 Timer1</span><br><span class="line">0x41b0  beq $0, $0, back</span><br><span class="line">0x41b4  nop</span><br><span class="line">0x41b8  exc: addi $26, $26, 4   // 异常路径: 跳过受害指令</span><br><span class="line">0x41bc  back: mtc0 $26, $14</span><br><span class="line">0x41c0  eret</span><br></pre></td></tr></table></figure>
+<p>看仿真：DM[0x800..] 依次为 0x3000、0x3004、0x3008、0x300c、0x3010、0x3018、0x301c，DM[0x804..] 依次为 8、10、4、4、4、12、5，DM[0x81c]&#x3D;56。</p>
+<h2 id="程序-2：Timer-两种中断模式"><a href="#程序-2：Timer-两种中断模式" class="headerlink" title="程序 2：Timer 两种中断模式"></a>程序 2：Timer 两种中断模式</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">// 2a 单次模式: ctrl=0x09 (使能+中断+单次), preset=3</span><br><span class="line">0x3000  ori $1, $0, 0x403       // SR: IE=1, IM[1:0]=11</span><br><span class="line">0x3004  mtc0 $1, $12</span><br><span class="line">0x3008  lui $2, 0x00007f00</span><br><span class="line">0x300c  ori $3, $0, 0x09</span><br><span class="line">0x3010  sw  $3, 0($2)           // ctrl</span><br><span class="line">0x3014  ori $3, $0, 3</span><br><span class="line">0x3018  sw  $3, 4($2)           // preset</span><br><span class="line">0x301c  wait: beq $0, $0, wait</span><br><span class="line">0x3020  nop</span><br></pre></td></tr></table></figure>
+<p>看仿真：handler 只进 1 次（DM[0x81c]&#x3D;8）、Cause&#x3D;0、EPC 落在 wait 循环；ctrl 被硬件清成 0x08，若 handler 不停 Timer，_IRQ 一直为高，eret 后会立刻重入（单次模式是电平中断）。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">// 2b 循环模式: ctrl=0x0b, preset=2</span><br><span class="line">0x3000  ori $1, $0, 0x403</span><br><span class="line">0x3004  mtc0 $1, $12</span><br><span class="line">0x3008  lui $2, 0x00007f00</span><br><span class="line">0x300c  ori $3, $0, 0x0b</span><br><span class="line">0x3010  sw  $3, 0($2)</span><br><span class="line">0x3014  ori $3, $0, 2</span><br><span class="line">0x3018  sw  $3, 4($2)</span><br><span class="line">0x301c  wait: beq $0, $0, wait</span><br><span class="line">0x3020  nop</span><br></pre></td></tr></table></figure>
+<p>看仿真：把 handler 里停 Timer 的两行删掉，计数应按约 4 拍 1 次稳定增长；不删则计数停在 8。</p>
+<h2 id="程序-3：三级中断门控"><a href="#程序-3：三级中断门控" class="headerlink" title="程序 3：三级中断门控"></a>程序 3：三级中断门控</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">// 3a IE=0: SR=0x400, Timer 到期也不响应 -&gt; 计数=0</span><br><span class="line">0x3000  ori $1, $0, 0x400</span><br><span class="line">0x3004  mtc0 $1, $12</span><br><span class="line">0x3008  lui $2, 0x00007f00</span><br><span class="line">0x300c  ori $3, $0, 0x09</span><br><span class="line">0x3010  sw  $3, 0($2)</span><br><span class="line">0x3014  ori $3, $0, 1</span><br><span class="line">0x3018  sw  $3, 4($2)</span><br><span class="line">0x301c  wait: beq $0, $0, wait</span><br><span class="line">0x3020  nop</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">// 3b IM 屏蔽: SR=0x401 (IE=1, 只开 IM0) 但用 Timer1 -&gt; 计数=0</span><br><span class="line">//     把 2b 的 SR 改成 0x401 即可</span><br><span class="line">// 3c EXL 屏蔽: handler 里不 eret，等第二个中断 -&gt; 计数仍为 1 次</span><br><span class="line">//     在 handler 的 0x41b8 处改成 wait2: beq $0,$0,wait2，固定跑 200 拍</span><br></pre></td></tr></table></figure>
+
+<h2 id="程序-4：时序边界"><a href="#程序-4：时序边界" class="headerlink" title="程序 4：时序边界"></a>程序 4：时序边界</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">// 4a 中断落在延迟槽: tb 在宏观 PC=0x3014 那一拍拉 interrupt</span><br><span class="line">0x3000  beq $0, $0, 0x3008</span><br><span class="line">0x3004  nop</span><br><span class="line">0x3008  beq $0, $0, 0x3008      // 目标=自己</span><br><span class="line">0x300c  nop                     // 延迟槽</span><br></pre></td></tr></table></figure>
+<p>看仿真：EPC&#x3D;0x3008（分支地址）、Cause&#x3D;0x80000000（BD&#x3D;1）、eret 后回到 0x3008。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">// 4b 中断发生器: 写非零置中断，写 0 清除</span><br><span class="line">0x3000  ori $1, $0, 0x405       // IE=1, IM2=1</span><br><span class="line">0x3004  mtc0 $1, $12</span><br><span class="line">0x3008  ori $2, $0, 1</span><br><span class="line">0x300c  sw  $2, 0x7f20($0)      // 置中断</span><br><span class="line">0x3010  wait: beq $0, $0, wait</span><br><span class="line">0x3014  nop</span><br></pre></td></tr></table></figure>
+<p>看仿真：handler 进 1 次、Cause&#x3D;0；handler 里用 sw $0,0x7f20($0) 清中断，否则 eret 后立刻重入。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">// 4c 取指未对齐: EPC=0x3001, Cause=4</span><br><span class="line">0x3000  ori $1, $0, 0x3001</span><br><span class="line">0x3004  jr  $1</span><br></pre></td></tr></table></figure>
+<p>看仿真：第一条 Cause&#x3D;4；注意 handler 的 +4 会让 PC&#x3D;0x3005 再次未对齐，本用例只观察首拍，或让 handler 在 4 号异常时把 EPC 对齐到 0x3008。</p>
+<h2 id="程序-5：加指令测试模板（以-withdraw-为例）"><a href="#程序-5：加指令测试模板（以-withdraw-为例）" class="headerlink" title="程序 5：加指令测试模板（以 withdraw 为例）"></a>程序 5：加指令测试模板（以 withdraw 为例）</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">0x3000  ori $1, $0, 0x100</span><br><span class="line">0x3004  sw  $1, 0x200($0)       // 旧值</span><br><span class="line">0x3008  ori $1, $0, 9</span><br><span class="line">0x300c  sw  $1, 0x200($0)       // 新值, 同时记录 (0x200, 旧值)</span><br><span class="line">0x3010  lw  $2, 0x200($0)       // 期望 9</span><br><span class="line">0x3014  withdraw                // 期望恢复旧值并消费历史</span><br><span class="line">0x3018  lw  $3, 0x200($0)       // 期望旧值</span><br><span class="line">0x301c  withdraw                // 无历史: 无操作、不产生异常</span><br><span class="line">0x3020  ori $4, $0, 0x0100</span><br><span class="line">0x3024  mtc0 $4, $19           // DomainHi = 0x100</span><br><span class="line">0x3028  sw  $1, 0x200($0)       // 重建历史</span><br><span class="line">0x302c  withdraw                // 域失败: 期望 Cause=5, 历史保留</span><br></pre></td></tr></table></figure>
+<p>看仿真：0x3010 读到 9；0x3018 读到旧值；0x302c 之后 Cause&#x3D;5 且 DM[0x200] 不变。</p>
+<p>加任何新指令都照这个模板：先测正常路径（结果写对），再测异常路径（Cause 对、副作用没发生），最后测边界（无历史&#x2F;域空&#x2F;地址端值）。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://czyyy2611.github.io/czyyy_nlw">czyyy</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://czyyy2611.github.io/czyyy_nlw/2026/12/09/P7%20%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/">https://czyyy2611.github.io/czyyy_nlw/2026/12/09/P7%20%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://czyyy2611.github.io/czyyy_nlw" target="_blank">czyyy_nlw</a>！</span></div></div><div class="tag_share"><div class="post-share"><div class="social-share" data-image="/czyyy_nlw/img/zy%E5%A4%B4%E5%83%8F.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/czyyy_nlw/2026/12/01/P6%20%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/" title="P6 设计文档"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">P6 设计文档</div></div><div class="info-2"><div class="info-item-1">P6 设计文档 基于P5的修改新增指令 增加了基础指令：and or slt sltu andi addi bne 增加了访存指令：lb lh sb sh 增加了乘除指令：mult multu div divu mfhi mflo mthi mtlo  模块变更 删除了IM DM 模块，实现IM DM的外置 新增DE 模块（M级）为支持lb lh指令；根据addr 和 type 选择data的特定半字、字节，输出为fixed_data; 将DM 模块的写使能改为字节写使能 新增BE 模块（M级）为支持sb sh指令；根据addr 和 type 输出MemByteWrite、fixed_data； 新增MDU 模块（E级）为支持乘除指令；模块输出为outputB;start和busy阻塞逻辑 修改Controller 模块，将loadSel storeSel去掉（先前设计问题）；新增miffix，用于选择ALU输出outputA 还是 DMU输出outputB ，选择结果为fixedoutputA；增加start信号，控制乘除指令开始  细节修改 去掉了GRF DM 内部的disp...</div></div></div></a></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/czyyy_nlw/img/zy%E5%A4%B4%E5%83%8F.jpg" onerror="this.onerror=null;this.src='/czyyy_nlw/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">czyyy</div><div class="author-info-description">岁月失语 惟石能言</div><div class="site-data"><a href="/czyyy_nlw/archives/"><div class="headline">文章</div><div class="length-num">18</div></a><a href="/czyyy_nlw/tags/"><div class="headline">标签</div><div class="length-num">0</div></a><a href="/czyyy_nlw/categories/"><div class="headline">分类</div><div class="length-num">0</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#P7-%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3"><span class="toc-number">1.</span> <span class="toc-text">P7 设计文档</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%AE%BE%E8%AE%A1%E6%80%9D%E8%B7%AF"><span class="toc-number">2.</span> <span class="toc-text">设计思路</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A6%81%E5%81%9A%E7%9A%84%E4%BA%8B"><span class="toc-number">2.1.</span> <span class="toc-text">要做的事</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A1%B6%E5%B1%82%E6%8E%A5%E5%8F%A3%E4%BF%AE%E6%94%B9"><span class="toc-number">2.2.</span> <span class="toc-text">顶层接口修改</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#CP0-%E4%B8%8E-%E5%AE%8F%E8%A7%82PC"><span class="toc-number">2.3.</span> <span class="toc-text">CP0 与 宏观PC</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B"><span class="toc-number">2.4.</span> <span class="toc-text">异常检测</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%82%E5%B8%B8%E4%B8%AD%E6%96%AD%E7%9A%84%E5%93%8D%E5%BA%94"><span class="toc-number">2.5.</span> <span class="toc-text">异常中断的响应</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%B3%BB%E7%BB%9F%E6%A1%A5Bridge"><span class="toc-number">2.6.</span> <span class="toc-text">系统桥Bridge</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%80%9D%E8%80%83%E9%A2%98"><span class="toc-number">3.</span> <span class="toc-text">思考题</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%B5%8B%E8%AF%95%E6%96%B9%E6%A1%88"><span class="toc-number">4.</span> <span class="toc-text">测试方案</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A8%8B%E5%BA%8F-1%EF%BC%9A%E4%B8%83%E7%B1%BB%E5%90%8C%E6%AD%A5%E5%BC%82%E5%B8%B8%E4%B8%8E-eret-%E5%9B%9E%E8%B7%B3"><span class="toc-number">4.1.</span> <span class="toc-text">程序 1：七类同步异常与 eret 回跳</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A8%8B%E5%BA%8F-2%EF%BC%9ATimer-%E4%B8%A4%E7%A7%8D%E4%B8%AD%E6%96%AD%E6%A8%A1%E5%BC%8F"><span class="toc-number">4.2.</span> <span class="toc-text">程序 2：Timer 两种中断模式</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A8%8B%E5%BA%8F-3%EF%BC%9A%E4%B8%89%E7%BA%A7%E4%B8%AD%E6%96%AD%E9%97%A8%E6%8E%A7"><span class="toc-number">4.3.</span> <span class="toc-text">程序 3：三级中断门控</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A8%8B%E5%BA%8F-4%EF%BC%9A%E6%97%B6%E5%BA%8F%E8%BE%B9%E7%95%8C"><span class="toc-number">4.4.</span> <span class="toc-text">程序 4：时序边界</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A8%8B%E5%BA%8F-5%EF%BC%9A%E5%8A%A0%E6%8C%87%E4%BB%A4%E6%B5%8B%E8%AF%95%E6%A8%A1%E6%9D%BF%EF%BC%88%E4%BB%A5-withdraw-%E4%B8%BA%E4%BE%8B%EF%BC%89"><span class="toc-number">4.5.</span> <span class="toc-text">程序 5：加指令测试模板（以 withdraw 为例）</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/czyyy_nlw/2026/12/09/P7%20%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/" title="P7 设计文档">P7 设计文档</a><time datetime="2026-12-08T16:00:00.000Z" title="发表于 2026-12-09 00:00:00">2026-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/czyyy_nlw/2026/12/01/P6%20%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/" title="P6 设计文档">P6 设计文档</a><time datetime="2026-11-30T16:00:00.000Z" title="发表于 2026-12-01 00:00:00">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/czyyy_nlw/2026/11/25/%E5%BD%92%E5%B9%B6%E5%88%86%E6%B2%BB/" title="归并分治">归并分治</a><time datetime="2026-11-24T16:00:00.000Z" title="发表于 2026-11-25 00:00:00">2026-11-25</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/czyyy_nlw/2026/11/17/P5%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/" title="P5 设计文档">P5 设计文档</a><time datetime="2026-11-16T16:00:00.000Z" title="发表于 2026-11-17 00:00:00">2026-11-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/czyyy_nlw/2026/11/15/%E5%B9%B6%E6%9F%A5%E9%9B%86/" title="并查集">并查集</a><time datetime="2026-11-14T16:00:00.000Z" title="发表于 2026-11-15 00:00:00">2026-11-15</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By czyyy</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.0</a></span></div><div class="footer_custom_text">Good Bye</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/czyyy_nlw/js/utils.js?v=5.7.0"></script><script src="/czyyy_nlw/js/main.js?v=5.7.0"></script><div class="js-pjax"></div><script defer="defer" id="fluttering_ribbon" mobile="false" src="/czyyy_nlw/js/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章…" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/czyyy_nlw/js/search/local-search.js?v=5.7.0"></script></div></div></body></html>
