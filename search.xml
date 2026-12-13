@@ -34,18 +34,107 @@
 ]]></content>
   </entry>
   <entry>
+    <title>OOPre</title>
+    <url>/czyyy_nlw/2026/10/29/OOPre/</url>
+    <content><![CDATA[<hr>
+<h1 id="学习内容"><a href="#学习内容" class="headerlink" title="学习内容"></a>学习内容</h1><blockquote>
+<ol>
+<li>Java基础</li>
+<li>类与对象</li>
+<li>继承与接口</li>
+<li>错误分析</li>
+<li>容器与层次化</li>
+<li>设计模式</li>
+<li>递归下降</li>
+</ol>
+</blockquote>
+<hr>
+<h1 id="Java基础"><a href="#Java基础" class="headerlink" title="Java基础"></a>Java基础</h1><ol>
+<li>输入 Scanner<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.Scanner</span><br><span class="line"></span><br><span class="line"><span class="type">Scanner</span> <span class="variable">scanner</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Scanner</span>(System.in);</span><br><span class="line"><span class="type">int</span> <span class="variable">a</span> <span class="operator">=</span> scanner.nextInt();</span><br><span class="line"><span class="type">double</span> <span class="variable">b</span> <span class="operator">=</span> scanner.nextDouble();</span><br><span class="line"><span class="type">String</span> <span class="variable">c</span> <span class="operator">=</span> scanner.next();<span class="comment">//next以空白符为分割</span></span><br><span class="line"><span class="type">String</span> <span class="variable">d</span> <span class="operator">=</span> scanner.nextLine();<span class="comment">//nextLine以换行符为分割</span></span><br></pre></td></tr></table></figure></li>
+<li>输出 System<figure class="highlight java"><table><tr><td class="code"><pre><span class="line">System.out.println();</span><br></pre></td></tr></table></figure></li>
+<li>访问权限<br>public, protected, private</li>
+<li>static<br>用于声明类的属性和方法；静态属性可以被类的所有对象共享访问；免实例调用</li>
+<li>final<br>不可变；不可重写；不可继承</li>
+</ol>
+<hr>
+<h1 id="类与对象"><a href="#类与对象" class="headerlink" title="类与对象"></a>类与对象</h1><ol>
+<li>主类<figure class="highlight java"><table><tr><td class="code"><pre><span class="line">  <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">void</span> <span class="title function_">main</span><span class="params">(String[ ] args)</span>&#123;</span><br><span class="line"><span class="comment">// 程序入口</span></span><br><span class="line">   &#125;</span><br></pre></td></tr></table></figure></li>
+<li>构造方法<br> 与类同名；用 this. 构造</li>
+<li>get方法与set方法</li>
+</ol>
+<hr>
+<h1 id="继承与接口"><a href="#继承与接口" class="headerlink" title="继承与接口"></a>继承与接口</h1><ol>
+<li>抽象类，方法<br><code>abstract</code>，不能实例化</li>
+<li>重写<br><code>@Override</code><br>要求方法名称，参数与返回类型保持一致；重写的可见性&gt;&#x3D;父类方法</li>
+</ol>
+<h2 id="继承"><a href="#继承" class="headerlink" title="继承"></a>继承</h2><ol>
+<li>继承的写法<br> 使用 <code>子类 extends 父类</code></li>
+<li>访问权限<br>子类不能访问父类的private字段，需改成protected</li>
+<li>构造方法<br>可以用<code>super(...)</code>调用父类的构造方法；若显式调用，<code>super(...)</code>必须是子类构造方法的第一条语句</li>
+<li>其他方法<br>可以直接通过<code>super.</code>调用父类方法</li>
+</ol>
+<h2 id="接口"><a href="#接口" class="headerlink" title="接口"></a>接口</h2><ol>
+<li>接口的写法<br><code>interface 接口名</code><br><code>类名 implements 接口名</code></li>
+<li>接口方法<br>隐含为<code>public abstract</code>，实现类的对应方法也必须是<code>public</code></li>
+<li><code>instanceof</code><br>检查是否是目标类型，可以用以检测是否为接口的实例</li>
+</ol>
+<hr>
+<h1 id="错误分析"><a href="#错误分析" class="headerlink" title="错误分析"></a>错误分析</h1><ol>
+<li>基本类型和引用类型<br>基本类型直接存<em>值</em>，引用类型存的是<em>引用地址</em></li>
+<li>引用赋值<br><code>Book book2 = book1</code>，两个变量引用同一个目标，相当于形成别名</li>
+<li>浅复制<br>新旧对象共享同一个内部对象</li>
+<li>深复制<br>新旧对象完全独立，互不影响；所以对容器的深复制需要遍历所有对象，逐个深复制</li>
+<li><code>==</code>与<code>equals</code><br><code>==</code>用于判断二者是否指向同一对象，也就是地址是否相同 <code>equals</code>只判断内容是否相同</li>
+<li>Scanner常见问题<blockquote>
+<p>Scanner.next() 读取下一个以空白字符分隔的内容，Scanner.nextLine() 读取当前行剩余内容。混合使用时，前一个读取操作留下的换行符可能使 nextLine() 立即返回空串。</p>
+</blockquote>
+</li>
+<li>遍历删除错误<br>不要在增强for循环中增删改变容器的状态，因为删除方法不会改变迭代器的状态，导致迭代器状态与容器状态不一致从而出错</li>
+<li>下标与substring<br>subbstring(beginIndex, endIndex)是左闭右开区间</li>
+</ol>
+<hr>
+<h1 id="容器与层次化"><a href="#容器与层次化" class="headerlink" title="容器与层次化"></a>容器与层次化</h1><h2 id="容器"><a href="#容器" class="headerlink" title="容器"></a>容器</h2><ol>
+<li>需要 <code>import java.util.ArrayList</code>（对应）</li>
+<li>ArrayList<br>基本用法：<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="type">ArrayList</span>&lt;Potion&gt; <span class="variable">potions</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;();<span class="comment">//创建</span></span><br><span class="line">potions.add(potion1);<span class="comment">//加入一个元素</span></span><br><span class="line">potions.set(<span class="number">1</span>, potion2);<span class="comment">//修改下标为1的元素</span></span><br><span class="line"><span class="type">Potion</span> <span class="variable">potion</span> <span class="operator">=</span> potions.gets(i);<span class="comment">//访问下标为i的元素</span></span><br><span class="line">potions.contains(<span class="string">&quot;A&quot;</span>);<span class="comment">//是否包含某元素</span></span><br><span class="line"><span class="type">int</span> <span class="variable">size</span> <span class="operator">=</span> potions.size();<span class="comment">//大小</span></span><br><span class="line"><span class="keyword">for</span> (Potion item : potions)&#123;</span><br><span class="line">   <span class="comment">//遍历</span></span><br><span class="line">&#125;</span><br><span class="line">potions.remove(i);<span class="comment">//删除</span></span><br><span class="line">potions.clear();<span class="comment">//清空所有</span></span><br></pre></td></tr></table></figure></li>
+<li>HashMap<br>存储无序<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="type">HashMap</span>&lt;String, Item&gt; <span class="variable">items</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">HashMap</span>&lt;&gt;();</span><br><span class="line"><span class="comment">//&lt;Key, Value&gt;</span></span><br><span class="line">items.put(item1.getId(), item1);<span class="comment">//加入，用的是*put*</span></span><br><span class="line">items.get(item1.getId());<span class="comment">//访问key值对应的value</span></span><br><span class="line">items.containsKey(item1.getId());<span class="comment">//检查是否存在key对应的映射关系</span></span><br><span class="line">items.containsValue(item2);<span class="comment">//检查是否存在value对应的映射关系</span></span><br><span class="line">items.size();</span><br><span class="line"><span class="keyword">for</span> (String key : items.keySet()) &#123; <span class="comment">// keySet 可以获取所有 key 组成的集合</span></span><br><span class="line">      </span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">for</span> (Item value : items.values()) &#123; <span class="comment">// values 可以获取所有 value 组成的集合</span></span><br><span class="line"></span><br><span class="line">&#125;</span><br><span class="line">items.remove(item1.getId());<span class="comment">//删除一个映射关系</span></span><br><span class="line">items.remove(item2.getId(), item2);<span class="comment">//删除一个键值对；仅当该 key 当前映射到该 value 时才能删除</span></span><br></pre></td></tr></table></figure></li>
+<li>HashSet<br>本质是只保存key的HashMap<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="type">HashSet</span>&lt;Item&gt; <span class="variable">items</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">HashSet</span>&lt;&gt;();</span><br><span class="line">items.add(item1);</span><br><span class="line">items.contains(item1);</span><br><span class="line">size(); remove();</span><br></pre></td></tr></table></figure></li>
+</ol>
+<h2 id="层次化对象管理"><a href="#层次化对象管理" class="headerlink" title="层次化对象管理"></a>层次化对象管理</h2><ol>
+<li>组合关系<br>多个对象组合形成一个更大的对象；这是一种整体与部分的关系</li>
+<li>聚合关系<br>相互独立，弱关联</li>
+</ol>
+<hr>
+<h1 id="设计模式"><a href="#设计模式" class="headerlink" title="设计模式"></a>设计模式</h1><ol>
+<li>工厂模式<ol>
+<li>简单工厂模式<br>定义一个类（工厂）负责创建其他类的实例；由产品抽象父类Product，具体产品ProductA，工厂类Factory：public static Product create(String type)构成；</li>
+<li>工厂方法模式<br>定义一个用于创建对象的接口，让具体工厂子类决定实例化哪个产品类；构成：工厂接口 Factory，具体工厂 FactoryA</li>
+<li>抽象工厂模式<br>提供创建一组相关产品（产品族）的接口；构成：产品族，工厂接口 Factory：声明多个创建方法，具体工厂</li>
+</ol>
+</li>
+<li>观察者模式<br>被观察者Subject，需维护观察者列表，增删观察者，事件触发时发出通知；观察者Observer，提供响应方法，收到通知后响应<br>定义被观察者和观察者接口；具体实现类实现接口；</li>
+</ol>
+<hr>
+<h1 id="递归下降"><a href="#递归下降" class="headerlink" title="递归下降"></a>递归下降</h1><ol>
+<li>词法分析Lexer<br>把Expr拆成Token，一般有peek(), next()方法</li>
+<li>语法分析Parser<br>以下内容来自指导书<figure class="highlight java"><table><tr><td class="code"><pre><span class="line">parseExpr:</span><br><span class="line"> 新建一个Term的容器T</span><br><span class="line"> 调用parseTerm获得一个项t</span><br><span class="line"> T中加上parseTerm返回的项t</span><br><span class="line"> <span class="keyword">while</span> 当前token是+:</span><br><span class="line">     跳过当前token(+)</span><br><span class="line">     调用parseTerm获得一个项t</span><br><span class="line">     T中加上parseTerm返回的项t</span><br><span class="line"> 利用T生成一个新的Expr e</span><br><span class="line"> 返回e</span><br><span class="line"></span><br><span class="line"> parseTerm:</span><br><span class="line"> 新建一个Factor的容器F</span><br><span class="line"> 调用parseFactor获得一个因子f</span><br><span class="line"> F中加上parseFactor返回的因子f</span><br><span class="line"> <span class="keyword">while</span> 当前token是*:</span><br><span class="line">     跳过当前token(*)</span><br><span class="line">     调用parseFactor获得一个因子f</span><br><span class="line">     F中加上parseFactor返回的因子f</span><br><span class="line"> 利用F生成一个新的Term t</span><br><span class="line"> 返回t</span><br><span class="line"></span><br><span class="line"> parseFactor:</span><br><span class="line"> 检查当前的token是否是i</span><br><span class="line"> 跳过当前的token(i)</span><br><span class="line"> 利用i生成一个新的Factor f</span><br><span class="line"> 返回f</span><br><span class="line"></span><br><span class="line"> parseFactor:</span><br><span class="line"> 检查当前的token是否是i</span><br><span class="line"> <span class="keyword">if</span> 真:</span><br><span class="line">     跳过当前的token(i)</span><br><span class="line">     利用i生成一个新的Factor f</span><br><span class="line">     返回f</span><br><span class="line"> <span class="keyword">if</span> 假，说明是(表达式):</span><br><span class="line">     跳过当前token(<span class="string">&#x27;(&#x27;</span>)</span><br><span class="line">     调用parseExpr获得一个表达式e</span><br><span class="line">     利用e生成因子f</span><br><span class="line">     跳过当前token(<span class="string">&#x27;)&#x27;</span>)</span><br><span class="line">     返回f</span><br></pre></td></tr></table></figure></li>
+</ol>
+<hr>
+<p>参考：OOpre指导书</p>
+]]></content>
+  </entry>
+  <entry>
     <title>a</title>
     <url>/czyyy_nlw/2026/10/18/1/</url>
     <content><![CDATA[<div class="hbe hbe-container" id="hexo-blog-encrypt"
      data-hbe-format="4"
      data-wpm="密码错误，请重新输入。"
      data-whm="抱歉，这篇内容无法通过验证。"
-     data-salt="819b81dded0fdf2103574e05fa8f33416bca4476ba22501d91a344029f2c6198"
-     data-nonce="e930fd54dc1d42c541026c8d"
+     data-salt="be5c7664ccb85e02201d41237c4f2ed314fee9c8bad430a39b7850536d3ced4c"
+     data-nonce="23fb2fae0699f2edf2c9dd7b"
      data-kdf-iterations="250000"
      data-auto-save="false">
   <script id="hbeData" type="hbeData">
-    d5e91e26203d4722f8288d5292ada920e108da091b111ff250d7af5563f6e43b0ca354fe797bfdfed8fcf3108983a4a45d17667a593dda69b475c2cd3674c28ca7bc99ae01a671669a58740c8c7a0e2f3361671eb5f0ec2e5c82348d92b7c3782fe161171a0452ba346d12ac125b7419df5a4436b92a63482734c6df337b5d83e5876c0191a4d5609ce581373c51571f6eb779c496c7e2bed84d1fd424bd9f81ef7902acf225835ade5974a4ff0ab1d3fab16061e40c1fd6936849a9b999628c046c05d46f5a3ffc999e466febf1f6b44ffccb571f1e30e8e92d843d63f3147b479d8e27c5221f808237f0fd384c7175c96af81fc2a5bd3ad0b4b1b188e003ea4289e7b89ce1b5bf465edd69ceafd20ff408ab23a135e5a8b02045506e70ce7b50fa7a212321bc9e324b8dfa8083efc2acc87c
+    b1272c829fde0cb25b903a8e27db44722f729af57b678128f46c8fe149bdc40c24bb29eb4765cecb2a3b477b84e2b4c0c9c5cc0320fa1572cc0da23cdb6ebe4778bf1021d84d15ab42b9a5b19d22db4324d91a080701d4f91837bb18f6e06227bafc9f5b90c122e25a510eaa1db12332d76c44de1220aa48435074923ce7f10835351f291f2e806457e7b25e71cf1fc18e2b3e741f6c8f7ca868e3d1dc0e1b02fe3df2043e74930a76068638e5df119d40ecf37cc1d98c57326812beb31d673646c37e5826cd93d8314ebe20ed8d9c76031b76742cf2ff560956f82e14ac68f178af0c0910dab2aa13eb808b3993d6d27c418ec5173a94fd2fa4f4209538ae1e4d3955b15db00d35fae895d2660227d5f98d6dec3cea08d03061c9544e5b463f110cc64ec187b90b862ce50584e95e32057de2
   </script>
   <div class="hbe hbe-content">
     <form id="hbeForm" class="hbe hbe-form">
@@ -61,180 +150,6 @@
   </div>
 </div>
 <script data-pjax src="/czyyy_nlw/lib/hbe.a3b9f59caa.js"></script><link href="/czyyy_nlw/css/hbe.style.css" rel="stylesheet" type="text/css">]]></content>
-  </entry>
-  <entry>
-    <title>P5 设计文档</title>
-    <url>/czyyy_nlw/2026/11/17/P5%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/</url>
-    <content><![CDATA[<h1 id="P5-设计文档"><a href="#P5-设计文档" class="headerlink" title="P5 设计文档"></a>P5 设计文档</h1><hr>
-<h1 id="基于P4的修改"><a href="#基于P4的修改" class="headerlink" title="基于P4的修改"></a>基于P4的修改</h1><ol>
-<li><p>增加了流水线寄存器<br>所有流水线都有的控制信号：clk, reset, en, clear<br>所有流水线寄存器都流水的数据：Instr, PCplus8, PC </p>
-<ol>
-<li>FDreg</li>
-</ol>
-<ul>
-<li>无</li>
-</ul>
-<ol start="2">
-<li>DEreg</li>
-</ol>
-<ul>
-<li>RD1, RD2, A3, ext32</li>
-</ul>
-<ol start="3">
-<li>EMreg</li>
-</ol>
-<ul>
-<li>outputA, RD2, A3</li>
-</ul>
-<ol start="4">
-<li>MWreg</li>
-</ol>
-<ul>
-<li>A3, outputA, data</li>
-</ul>
-</li>
-<li><p>增加了转发和阻塞的数据通路<br>见设计草图<br>转发来源：E_PCplus8, M_PCplus8, M_outputA, W_WD_Reg<br>转发去路：D_RD1, D_RD2, E_RD1, E_RD2, M_RD2；只有后面的级可以转发到前面的级，加上这些本身共同构成转发结构；<br> GRF内部转发</p>
-<p>转发条件 ：</p>
-<ol>
-<li>是否为下一级isPCplus8</li>
-<li>寄存器编号是否为0，转发起点终点是否相同</li>
-<li>t_use是否存在</li>
-<li>t_new是否存在</li>
-<li>t_use是否大于等于t_new</li>
-</ol>
-<p>阻塞条件：<br>6. 寄存器编号是否为 0<br>7. 转发起点和终点寄存器是否相同<br>8. t_use 是否存在<br>9. t_new 是否存在<br>10. t_use 是否小于 t_new</p>
-</li>
-<li><p>AT法与Controller<br>在Controller.v中新增了t_rs（何时使用rs）, t_rt（何时使用rt）, t（何时可以转发）<br>都是以指令在D级来说的，D -&gt; 0, E -&gt; 1, M -&gt; 2, W -&gt; 3;<br>关于t_rs, t_rt，注意是 <strong>使用</strong>，如果是写入的话为4’hf ！<br>关于t， 可以转发是要生成数据，然后在下一级流水线可以转发</p>
-</li>
-<li><p>各类指令AT表</p>
-<table>
-<thead>
-<tr>
-<th align="left">指令大类（参照P4）</th>
-<th align="left">代表指令</th>
-<th align="center"><code>t_rs</code> ($T_{use_rs}$)</th>
-<th align="center"><code>t_rt</code> ($T_{use_rt}$)</th>
-<th align="center"><code>t</code> ($T_{new}$)</th>
-<th align="center">写入目标 $A_3$</th>
-<th align="left">核心时序说明</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>1. B 型分支指令</strong></td>
-<td align="left"><code>beq</code> (以及扩展 <code>bne</code>, <code>bgtz</code>, <code>bltz</code> 等)</td>
-<td align="center"><strong><code>4&#39;h0</code></strong></td>
-<td align="center"><strong><code>4&#39;h0</code></strong><br>(若与0比则为 <code>4&#39;hf</code>)</td>
-<td align="center"><strong><code>4&#39;hf</code></strong></td>
-<td align="center"><code>5&#39;d0</code></td>
-<td align="left"><strong>D 级 CMP 立即需要</strong>操作数比对；不写寄存器</td>
-</tr>
-<tr>
-<td align="left"><strong>2. J 型跳转指令</strong></td>
-<td align="left"><code>j</code><br><code>jal</code><br><code>jr</code><br><code>jalr</code></td>
-<td align="center"><code>4&#39;hf</code><br><code>4&#39;hf</code><br><strong><code>4&#39;h0</code></strong><br><strong><code>4&#39;h0</code></strong></td>
-<td align="center"><code>4&#39;hf</code><br><code>4&#39;hf</code><br><code>4&#39;hf</code><br><code>4&#39;hf</code></td>
-<td align="center"><code>4&#39;hf</code><br><strong><code>4&#39;h0</code></strong><br><code>4&#39;hf</code><br><strong><code>4&#39;h0</code></strong></td>
-<td align="center"><code>5&#39;d0</code><br><code>5&#39;d31</code><br><code>5&#39;d0</code><br><code>rd</code></td>
-<td align="left"><code>jr/jalr</code> <strong>D 级 NPC 立即需要</strong> rs 跳转；<br><code>jal/jalr</code> 的 $PC+8$ 在 D 级即生成，<code>t=0</code> 随时可转发</td>
-</tr>
-<tr>
-<td align="left"><strong>3. 计算型指令（R 型）</strong></td>
-<td align="left"><code>add</code>, <code>sub</code> (以及扩展 <code>and</code>, <code>or</code>, <code>slt</code> 等)</td>
-<td align="center"><strong><code>4&#39;h1</code></strong></td>
-<td align="center"><strong><code>4&#39;h1</code></strong><br>(移位指令为 <code>4&#39;hf</code>)</td>
-<td align="center"><strong><code>4&#39;h2</code></strong></td>
-<td align="center"><code>rd</code></td>
-<td align="left">E 级 ALU 读操作数计算；E 级算完进入 M 级可转发（E级 $T_{new}&#x3D;1$，M级 $T_{new}&#x3D;0$）</td>
-</tr>
-<tr>
-<td align="left"><strong>4. 计算型指令（I 型）</strong></td>
-<td align="left"><code>ori</code>, <code>lui</code> (以及扩展 <code>addi</code>, <code>andi</code> 等)</td>
-<td align="center"><strong><code>4&#39;h1</code></strong><br>(<code>lui</code> 为 <code>4&#39;hf</code>)</td>
-<td align="center"><strong><code>4&#39;hf</code></strong></td>
-<td align="center"><strong><code>4&#39;h2</code></strong></td>
-<td align="center"><code>rt</code></td>
-<td align="left">E 级 ALU 读 rs 与立即数计算；<code>rt</code> 是写入目标，不读取</td>
-</tr>
-<tr>
-<td align="left"><strong>5. 访存型指令（Load）</strong></td>
-<td align="left"><code>lw</code> (以及扩展 <code>lh</code>, <code>lb</code> 等)</td>
-<td align="center"><strong><code>4&#39;h1</code></strong></td>
-<td align="center"><strong><code>4&#39;hf</code></strong></td>
-<td align="center"><strong><code>4&#39;h3</code></strong></td>
-<td align="center"><code>rt</code></td>
-<td align="left">E 级算地址，M 级读内存，到 W 级才可转发数据（E级 $T_{new}&#x3D;2$，M级 $T_{new}&#x3D;1$）</td>
-</tr>
-<tr>
-<td align="left"><strong>6. 访存型指令（Store）</strong></td>
-<td align="left"><code>sw</code> (以及扩展 <code>sh</code>, <code>sb</code> 等)</td>
-<td align="center"><strong><code>4&#39;h1</code></strong></td>
-<td align="center"><strong><code>4&#39;h2</code></strong></td>
-<td align="center"><strong><code>4&#39;hf</code></strong></td>
-<td align="center"><code>5&#39;d0</code></td>
-<td align="left">E 级算地址；<strong><code>rt</code> 到 M 级存入内存才需要</strong>；不写寄存器</td>
-</tr>
-<tr>
-<td align="left"><strong>7. 条件类 &#x2F; 特殊指令</strong></td>
-<td align="left"><code>movz</code>（未定写使能）<br><code>bltzal</code>（条件链接）</td>
-<td align="center"><code>4&#39;h1</code><br><code>4&#39;h0</code></td>
-<td align="center"><code>4&#39;h1</code><br><code>4&#39;hf</code></td>
-<td align="center"><code>4&#39;h2</code><br><code>4&#39;h0</code></td>
-<td align="center">动态 <code>rd</code> &#x2F; 0<br>动态 31 &#x2F; 0</td>
-<td align="left">条件成立时正常写，条件不成立时通过“A3置零法”关闭写入</td>
-</tr>
-</tbody></table>
-</li>
-</ol>
-<hr>
-<h1 id="思考题"><a href="#思考题" class="headerlink" title="思考题"></a>思考题</h1><p>1、我们使用提前分支判断的方法尽早产生结果来减少因不确定而带来的开销，但实际上这种方法并非总能提高效率，请从流水线冒险的角度思考其原因并给出一个指令序列的例子。<br>   分支判断提前是为了减少控制冒险，然而提前到D级对操作数寄存器的需求时间大大提前，可能会加重阻塞<br>   例子：<br>   <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">add $1, $2, $3</span><br><span class="line">beq $1, $0, lable</span><br><span class="line">lable:</span><br></pre></td></tr></table></figure><br>2、因为延迟槽的存在，对于 jal 等需要将指令地址写入寄存器的指令，要写回 PC + 8，请思考为什么这样设计？<br>   有延迟槽时，jal并不会立即跳转，而是会先执行pc+4后再跳转，因此真正的下一条未被执行的指令是pc+8。<br>3、我们要求大家所有转发数据都来源于流水寄存器而不能是功能部件（如 DM 、 ALU ），请思考为什么？<br>   防止时钟关键路径过长。如果直接从功能部件转发，转发的时候已经是周期末尾了，可能会导致转发出错或CPU频率下降；如果从流水线寄存器转发则不会出现这个问题<br>4、我们为什么要使用 GPR 内部转发？该如何实现？<br>   W级指令向GRF中写入数据，若此时D级指令在同一个周期内尝试读取GRF而且是相同的寄存器，就会产生冒险，使用内部转发可以简单高效的解决冒险；<br>   实现：<br>   <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">assign RD1 = (A1 == 5&#x27;d0) ? 32&#x27;d0 :</span><br><span class="line">          (WE &amp;&amp; (A1 == A3)) ? WD : GRF[A1];</span><br><span class="line">assign RD2 = (A2 == 5&#x27;d0) ? 32&#x27;d0 :</span><br><span class="line">          (WE &amp;&amp; (A2 == A3)) ? WD : GRF[A2];</span><br></pre></td></tr></table></figure><br>5、我们转发时数据的需求者和供给者可能来源于哪些位置？共有哪些转发数据通路？<br>   需求者：D 级：D_RD1（CMP 比较、JR 跳转）、D_RD2（CMP 比较）；E 级：E_RD1（ALU 操作数 A）、E_RD2（ALU 操作数 B）；M 级：M_RD2（DM 写入数据端口 WD，如 sw, sh, sb）<br>   供给者：E 级寄存器：E_PCplus8（jal 等链接指令已生成的返回地址）；M 级寄存器：M_outputA（ALU 运算结果）、M_PCplus8（链接返回地址）；W 级寄存器：W_WD_Reg（包含 DM 读出数据、ALU 结果、PCplus8 等最终写回数据）<br>   数据通路：由上述供给者-&gt;需求者排列组合而成，再加一条GRF内部转发<br>6、在课上测试时，我们需要你现场实现新的指令，对于这些新的指令，你可能需要在原有的数据通路上做哪些扩展或修改？提示：你可以对指令进行分类，思考每一类指令可能修改或扩展哪些位置。</p>
-<ol>
-<li>计算型指令（R&#x2F; I）<br>ALU</li>
-<li>分支跳转型指令（B&#x2F; J）<br>CMP</li>
-<li>访存型指令（load&#x2F; store）<br>DM</li>
-</ol>
-<h2 id="7、确定你的译码方式，简要描述你的译码器架构，并思考该架构的优势以及不足。-采用的是分布式译码，在各级流水线分别实例化一个独立的Controller。优势：扩展性强，顶层连线清晰，不用复杂流水；劣势：硬件开销大"><a href="#7、确定你的译码方式，简要描述你的译码器架构，并思考该架构的优势以及不足。-采用的是分布式译码，在各级流水线分别实例化一个独立的Controller。优势：扩展性强，顶层连线清晰，不用复杂流水；劣势：硬件开销大" class="headerlink" title="7、确定你的译码方式，简要描述你的译码器架构，并思考该架构的优势以及不足。   采用的是分布式译码，在各级流水线分别实例化一个独立的Controller。优势：扩展性强，顶层连线清晰，不用复杂流水；劣势：硬件开销大"></a>7、确定你的译码方式，简要描述你的译码器架构，并思考该架构的优势以及不足。<br>   采用的是分布式译码，在各级流水线分别实例化一个独立的Controller。优势：扩展性强，顶层连线清晰，不用复杂流水；劣势：硬件开销大</h2><h1 id="命名规则"><a href="#命名规则" class="headerlink" title="命名规则"></a>命名规则</h1><ol>
-<li>级数_信号名：例如D_Instr…</li>
-<li>用下划线作分割</li>
-</ol>
-<hr>
-<h1 id="设计草稿"><a href="#设计草稿" class="headerlink" title="设计草稿"></a>设计草稿</h1><p><img src="/czyyy_nlw/img/P3/P5%E8%AE%BE%E8%AE%A1%E8%8D%89%E5%9B%BE.png" alt="P5设计草图" title="P5设计草图"><br>(下面是P4设计草图)<br><img src="/czyyy_nlw/img/P3/%E6%97%A0%E7%BA%BF%E9%A1%B6%E5%B1%82%E8%AE%BE%E8%AE%A1.png" alt="无线顶层设计" title="无线顶层设计"></p>
-<hr>
-<h1 id="三种常见题型加指令流程"><a href="#三种常见题型加指令流程" class="headerlink" title="三种常见题型加指令流程"></a>三种常见题型加指令流程</h1><h2 id="清空延迟槽"><a href="#清空延迟槽" class="headerlink" title="清空延迟槽"></a>清空延迟槽</h2><ol>
-<li>CMP 10 14</li>
-<li>mips 310-318 634</li>
-</ol>
-<p>一般出现在B型分支跳转指令中，满足条件则跳转，延迟槽正常执行；不满足条件不跳转，延迟槽指令被清空</p>
-<p>做以下修改<br>在CMP.v中新增一个信号<code>nullify</code><br><code>nullify = (type == xx) &amp;&amp; !zero</code><br>mips.v 新增防自杀门控：<code>fixed_nullify</code></p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">assign fixed_xx_nullify = xx_nullify &amp;&amp; (~D_stall)</span><br><span class="line">assign FD_clear = (fixed_xx_nullify) ? 1 : 0</span><br></pre></td></tr></table></figure>
-
-<h2 id="未定写使能"><a href="#未定写使能" class="headerlink" title="未定写使能"></a>未定写使能</h2><ol>
-<li>mips 320-332 &#x2F; 374-386</li>
-</ol>
-<p>采用A3置零法，若不满足写入条件则将A3置零；</p>
-<p>在 RegWrite 中直接添加<code>xx</code>，然后判断在哪里能计算出到底写还是不写，然后在对应计算器中新增一个信号<code>xx_we</code>，然后对对应计算器对应级的A3进行fixed</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">wire [4:0] D_fixedA3;</span><br><span class="line">assign D_fixedA3 = (D_type == xx &amp;&amp; !xx_we) ? 5&#x27;d0 : D_A3;</span><br><span class="line">DEreg DEreg(...  .D_A3(D_fixedA3)...)</span><br></pre></td></tr></table></figure>
-<p>这里是以D级为例，对应级对应修改（还有下一级流水线寄存器）</p>
-<h2 id="未定写寄存器"><a href="#未定写寄存器" class="headerlink" title="未定写寄存器"></a>未定写寄存器</h2><ol>
-<li>mips 430-440 646</li>
-</ol>
-<p>一般出现在load类指令中，这里就直接以M级来写了吧<br>修正M_A3； 阻塞想读取欲写入寄存器的指令</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">wire [4:0] dynamic_A3 = (condition) ? 寄存器1 : 寄存器2;</span><br><span class="line">wire [4:0] M_fixedA3 = (M_type == xx) ? dynamic_A3 : M_A3;</span><br><span class="line">MWreg MWreg ( ... .M_A3(M_fixedA3), ... );</span><br><span class="line"></span><br><span class="line">// condition(寄存器) 表示目标寄存器满足的条件</span><br><span class="line">assign D_stall = </span><br><span class="line">    (E_type == xx &amp;&amp; D_rs != 5&#x27;b00000 &amp;&amp; D_t_rsuse != 4&#x27;hf &amp;&amp; condition(D_rs)) ? 1&#x27;b1 :</span><br><span class="line">    (E_type == xx &amp;&amp; D_rt != 5&#x27;b00000 &amp;&amp; D_t_rtuse != 4&#x27;hf &amp;&amp; condition(D_rt)) ? 1&#x27;b1 :</span><br><span class="line">    (E_type != xx &amp;&amp; E_A3 != 5&#x27;b00000 &amp;&amp; D_rs == E_A3 &amp;&amp; D_t_rsuse != 4&#x27;hf &amp;&amp; E_t_new != 4&#x27;hf &amp;&amp; D_t_rsuse &lt; E_t_new) ? 1&#x27;b1 :</span><br><span class="line">    (E_type != xx &amp;&amp; E_A3 != 5&#x27;b00000 &amp;&amp; D_rt == E_A3 &amp;&amp; D_t_rtuse != 4&#x27;hf &amp;&amp; E_t_new != 4&#x27;hf &amp;&amp; D_t_rtuse &lt; E_t_new) ? 1&#x27;b1 :</span><br><span class="line">    (M_fixedA3 != 5&#x27;b00000 &amp;&amp; D_rs == M_fixedA3 &amp;&amp; D_t_rsuse != 4&#x27;hf &amp;&amp; M_t_new != 4&#x27;hf &amp;&amp; D_t_rsuse &lt; M_t_new) ? 1&#x27;b1 :</span><br><span class="line">    (M_fixedA3 != 5&#x27;b00000 &amp;&amp; D_rt == M_fixedA3 &amp;&amp; D_t_rtuse != 4&#x27;hf &amp;&amp; M_t_new != 4&#x27;hf &amp;&amp; D_t_rtuse &lt; M_t_new) ? 1&#x27;b1 :</span><br><span class="line">    (W_A3 != 5&#x27;b00000 &amp;&amp; D_rs == W_A3 &amp;&amp; D_t_rsuse != 4&#x27;hf &amp;&amp; W_t_new != 4&#x27;hf &amp;&amp; D_t_rsuse &lt; W_t_new) ? 1&#x27;b1 :</span><br><span class="line">    (W_A3 != 5&#x27;b00000 &amp;&amp; D_rt == W_A3 &amp;&amp; D_t_rtuse != 4&#x27;hf &amp;&amp; W_t_new != 4&#x27;hf &amp;&amp; D_t_rtuse &lt; W_t_new) ? 1&#x27;b1 :</span><br><span class="line">    1&#x27;b0;</span><br></pre></td></tr></table></figure>
-
-<h2 id="条件写入数据"><a href="#条件写入数据" class="headerlink" title="条件写入数据"></a>条件写入数据</h2><p>写入数据根据条件决定，以M级为例；</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">wire [31:0] xx_res;</span><br><span class="line">assign xx_res = ();</span><br><span class="line">wire [31:0] M_fixeddata;</span><br><span class="line">assign M_fixeddata = (M_type == ) ? xx_res : M_data;</span><br><span class="line"></span><br><span class="line">//M级流水线寄存器的相应接口也要修改</span><br></pre></td></tr></table></figure>
-
-<h2 id="冒泡排序"><a href="#冒泡排序" class="headerlink" title="冒泡排序"></a>冒泡排序</h2><p>对4个数进行冒泡排序，这里以inputA的四个字节为例，排序结果是让最大值浮到b3,最小值为b0；</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">reg [7:0] b0, b1, b2,b3;</span><br><span class="line">reg [7:0] tmp;</span><br><span class="line">always@(*) begin</span><br><span class="line">   b0 = inputA[7:0];</span><br><span class="line">   // b1 = , b2 = , b3 =</span><br><span class="line">   </span><br><span class="line">    // [第 1 轮] 将最大值冒泡浮动到 b3</span><br><span class="line">    if (b0 &gt; b1) begin t = b0; b0 = b1; b1 = t; end</span><br><span class="line">    if (b1 &gt; b2) begin t = b1; b1 = b2; b2 = t; end</span><br><span class="line">    if (b2 &gt; b3) begin t = b2; b2 = b3; b3 = t; end</span><br><span class="line">    // [第 2 轮] 将次大值冒泡浮动到 b2</span><br><span class="line">    if (b0 &gt; b1) begin t = b0; b0 = b1; b1 = t; end</span><br><span class="line">    if (b1 &gt; b2) begin t = b1; b1 = b2; b2 = t; end</span><br><span class="line">    // [第 3 轮] 确定 b0 和 b1 的最终顺序</span><br><span class="line">    if (b0 &gt; b1) begin t = b0; b0 = b1; b1 = t; end</span><br><span class="line">end</span><br></pre></td></tr></table></figure>
-
-<h2 id="循环移位"><a href="#循环移位" class="headerlink" title="循环移位"></a>循环移位</h2><h2 id="wire-63-0-double-data-inputA-inputA-wire-31-0-ror-res-assign-ror-res-double-data-sh-wire-63-0-rol-shifted-double-data-sh"><a href="#wire-63-0-double-data-inputA-inputA-wire-31-0-ror-res-assign-ror-res-double-data-sh-wire-63-0-rol-shifted-double-data-sh" class="headerlink" title="wire [63:0] double_data &#x3D; {inputA, inputA};wire [31:0] ror_res;assign ror_res &#x3D; double_data &gt;&gt; sh;wire [63:0] rol_shifted &#x3D; double_data &lt;&lt; sh;wire [31:0] rol_res &#x3D; rol_shifted[63:32];"></a>wire [63:0] double_data &#x3D; {inputA, inputA};<br>wire [31:0] ror_res;<br>assign ror_res &#x3D; double_data &gt;&gt; sh;<br>wire [63:0] rol_shifted &#x3D; double_data &lt;&lt; sh;<br>wire [31:0] rol_res &#x3D; rol_shifted[63:32];</h2><h1 id="测试方案"><a href="#测试方案" class="headerlink" title="测试方案"></a>测试方案</h1><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"> // 基础数据初始化</span><br><span class="line">ori $1, $0, 1</span><br><span class="line">ori $2, $0, 2</span><br><span class="line">lui $3, 0x1234</span><br><span class="line">ori $3, $3, 0x5678</span><br><span class="line"></span><br><span class="line">// 1. 测试alu计算与前推(距离1, 距离2, 距离3)</span><br><span class="line">add $4, $1, $2        // $4 = 3</span><br><span class="line">sub $5, $4, $1        // 紧跟上条读$4, 距离1转发(E-&gt;E)</span><br><span class="line">ori $6, $5, 4         // 紧跟上条读$5, 距离1转发(E-&gt;E)</span><br><span class="line">lui $7, 0x0001</span><br><span class="line">add $8, $7, $6        // 间隔1条读$6, 距离2转发(M-&gt;E)</span><br><span class="line">add $9, $4, $0        // 间隔多条, 测试W级写优先/内部转发</span><br><span class="line"></span><br><span class="line">// 2. 测试load-use冒险(检查是否正确阻塞1拍)</span><br><span class="line">sw  $3, 0($0)</span><br><span class="line">lw  $10, 0($0)</span><br><span class="line">add $11, $10, $1      // lw后紧跟读$10, 必须stall 1拍</span><br><span class="line"></span><br><span class="line">// 3. 测试store数据前推</span><br><span class="line">add $12, $1, $2       // E级算出$12</span><br><span class="line">sw  $12, 4($0)        // 紧跟sw, 测试向M级WD前推</span><br><span class="line">lw  $13, 4($0)</span><br><span class="line"></span><br><span class="line">// 4. 测试branch冒险与延迟槽</span><br><span class="line">// 4.1 alu紧跟beq(D级需要数据, 必须stall 1拍)</span><br><span class="line">ori $14, $0, 10</span><br><span class="line">add $15, $14, $0</span><br><span class="line">beq $15, $14, label1</span><br><span class="line">ori $16, $0, 0x1111   // 延迟槽指令, 必须执行</span><br><span class="line"></span><br><span class="line">fail1:</span><br><span class="line">beq $0, $0, fail1</span><br><span class="line">nop</span><br><span class="line"></span><br><span class="line">label1:</span><br><span class="line">// 4.2 lw紧跟beq(必须连续stall 2拍)</span><br><span class="line">sw  $2, 8($0)</span><br><span class="line">lw  $15, 8($0)</span><br><span class="line">beq $15, $2, label2</span><br><span class="line">ori $16, $0, 0x2222   // 延迟槽指令, 必须执行</span><br><span class="line"></span><br><span class="line">fail2:</span><br><span class="line">beq $0, $0, fail2</span><br><span class="line">nop</span><br><span class="line"></span><br><span class="line">label2:</span><br><span class="line">// 5. 测试jal/jr与延迟槽中的$31转发</span><br><span class="line">jal func</span><br><span class="line">ori $17, $31, 0       // 延迟槽读$31, 测试PCplus8立即前推</span><br><span class="line"></span><br><span class="line">loop:</span><br><span class="line">beq $0, $0, loop</span><br><span class="line">nop</span><br><span class="line"></span><br><span class="line">func:</span><br><span class="line">ori $18, $0, 100</span><br><span class="line">jr  $31</span><br><span class="line">ori $19, $0, 200      // jr延迟槽, 返回前必须执行</span><br></pre></td></tr></table></figure>
-
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">// 1. 测条件满足: 跳转 + 延迟槽执行 + 链接写$31</span><br><span class="line">ori $31, $0, 0x1111     // 初值</span><br><span class="line">new_branch $0, target1  // 假设满足跳转</span><br><span class="line">ori $1, $0, 0x2222      // 延迟槽: 执行后$1应为0x2222</span><br><span class="line"></span><br><span class="line">fail1:</span><br><span class="line">beq $0, $0, fail1</span><br><span class="line">nop</span><br><span class="line"></span><br><span class="line">target1:</span><br><span class="line">// 此时看仿真: $31应为PC+8, $1应为0x2222</span><br><span class="line"></span><br><span class="line">// 2. 测条件不满足: 不跳 + 作废延迟槽 + 不链接</span><br><span class="line">ori $31, $0, 0x1111     // 重置初值</span><br><span class="line">ori $2, $0, 0x3333</span><br><span class="line">new_branch $4, fail2    // 假设不满足条件, 顺序往下走</span><br><span class="line">ori $2, $0, 0x4444      // 延迟槽: 若作废, $2绝不能变成0x4444!</span><br><span class="line"></span><br><span class="line">// 此时看仿真: $31应保持0x1111, $2应保持0x3333</span><br></pre></td></tr></table></figure>
-
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">// 1. 测计算是否正确</span><br><span class="line">ori $1, $0, 5</span><br><span class="line">new_alu $2, $1, 10      // 算完看仿真$2是不是预期值</span><br><span class="line"></span><br><span class="line">// 2. 测条件不满足时不写回</span><br><span class="line">ori $3, $0, 0x1234      // 预置初值</span><br><span class="line">new_alu_cond $3, $1     // 假设此条件不满足写回</span><br><span class="line">// 看仿真: $3是否依然保持0x1234原值</span><br></pre></td></tr></table></figure>
-
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">// 1. 存入测试数据</span><br><span class="line">ori $1, $0, 10</span><br><span class="line">sw  $1, 0($0)</span><br><span class="line"></span><br><span class="line">ori $2, $0, 0xaaaa      // 备选目标1</span><br><span class="line">ori $3, $0, 0xbbbb      // 备选目标2</span><br><span class="line"></span><br><span class="line">// 2. 测动态写回</span><br><span class="line">new_load $2, 0($0)      // 执行完看仿真: 哪个寄存器被写入新值, 另一个是否保持原值</span><br></pre></td></tr></table></figure>
-<hr>
-]]></content>
   </entry>
   <entry>
     <title>P3 设计文档</title>
@@ -1072,51 +987,177 @@
 ]]></content>
   </entry>
   <entry>
-    <title>P6 设计文档</title>
-    <url>/czyyy_nlw/2026/12/01/P6%20%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/</url>
-    <content><![CDATA[<h1 id="P6-设计文档"><a href="#P6-设计文档" class="headerlink" title="P6 设计文档"></a>P6 设计文档</h1><hr>
-<h1 id="基于P5的修改"><a href="#基于P5的修改" class="headerlink" title="基于P5的修改"></a>基于P5的修改</h1><h2 id="新增指令"><a href="#新增指令" class="headerlink" title="新增指令"></a>新增指令</h2><ol>
-<li>增加了基础指令：and or slt sltu andi addi bne</li>
-<li>增加了访存指令：lb lh sb sh</li>
-<li>增加了乘除指令：mult multu div divu mfhi mflo mthi mtlo</li>
+    <title>P5 设计文档</title>
+    <url>/czyyy_nlw/2026/11/17/P5%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/</url>
+    <content><![CDATA[<h1 id="P5-设计文档"><a href="#P5-设计文档" class="headerlink" title="P5 设计文档"></a>P5 设计文档</h1><hr>
+<h1 id="基于P4的修改"><a href="#基于P4的修改" class="headerlink" title="基于P4的修改"></a>基于P4的修改</h1><ol>
+<li><p>增加了流水线寄存器<br>所有流水线都有的控制信号：clk, reset, en, clear<br>所有流水线寄存器都流水的数据：Instr, PCplus8, PC </p>
+<ol>
+<li>FDreg</li>
 </ol>
-<h2 id="模块变更"><a href="#模块变更" class="headerlink" title="模块变更"></a>模块变更</h2><ol>
-<li>删除了IM DM 模块，实现IM DM的外置</li>
-<li>新增DE 模块（M级）<br>为支持lb lh指令；根据addr 和 type 选择data的特定半字、字节，输出为fixed_data;</li>
-<li>将DM 模块的写使能改为字节写使能</li>
-<li>新增BE 模块（M级）<br>为支持sb sh指令；根据addr 和 type 输出MemByteWrite、fixed_data；</li>
-<li>新增MDU 模块（E级）<br>为支持乘除指令；模块输出为outputB;start和busy阻塞逻辑</li>
-<li>修改Controller 模块，将loadSel storeSel去掉（先前设计问题）；新增miffix，用于选择ALU输出outputA 还是 DMU输出outputB ，选择结果为fixedoutputA；增加start信号，控制乘除指令开始</li>
+<ul>
+<li>无</li>
+</ul>
+<ol start="2">
+<li>DEreg</li>
 </ol>
-<h2 id="细节修改"><a href="#细节修改" class="headerlink" title="细节修改"></a>细节修改</h2><ol>
-<li>去掉了GRF DM 内部的display语句</li>
-<li>对乘除指令，如果D级指令是乘除指令且start或busy信号为1，则阻塞</li>
+<ul>
+<li>RD1, RD2, A3, ext32</li>
+</ul>
+<ol start="3">
+<li>EMreg</li>
+</ol>
+<ul>
+<li>outputA, RD2, A3</li>
+</ul>
+<ol start="4">
+<li>MWreg</li>
+</ol>
+<ul>
+<li>A3, outputA, data</li>
+</ul>
+</li>
+<li><p>增加了转发和阻塞的数据通路<br>见设计草图<br>转发来源：E_PCplus8, M_PCplus8, M_outputA, W_WD_Reg<br>转发去路：D_RD1, D_RD2, E_RD1, E_RD2, M_RD2；只有后面的级可以转发到前面的级，加上这些本身共同构成转发结构；<br> GRF内部转发</p>
+<p>转发条件 ：</p>
+<ol>
+<li>是否为下一级isPCplus8</li>
+<li>寄存器编号是否为0，转发起点终点是否相同</li>
+<li>t_use是否存在</li>
+<li>t_new是否存在</li>
+<li>t_use是否大于等于t_new</li>
+</ol>
+<p>阻塞条件：<br>6. 寄存器编号是否为 0<br>7. 转发起点和终点寄存器是否相同<br>8. t_use 是否存在<br>9. t_new 是否存在<br>10. t_use 是否小于 t_new</p>
+</li>
+<li><p>AT法与Controller<br>在Controller.v中新增了t_rs（何时使用rs）, t_rt（何时使用rt）, t（何时可以转发）<br>都是以指令在D级来说的，D -&gt; 0, E -&gt; 1, M -&gt; 2, W -&gt; 3;<br>关于t_rs, t_rt，注意是 <strong>使用</strong>，如果是写入的话为4’hf ！<br>关于t， 可以转发是要生成数据，然后在下一级流水线可以转发</p>
+</li>
+<li><p>各类指令AT表</p>
+<table>
+<thead>
+<tr>
+<th align="left">指令大类（参照P4）</th>
+<th align="left">代表指令</th>
+<th align="center"><code>t_rs</code> ($T_{use_rs}$)</th>
+<th align="center"><code>t_rt</code> ($T_{use_rt}$)</th>
+<th align="center"><code>t</code> ($T_{new}$)</th>
+<th align="center">写入目标 $A_3$</th>
+<th align="left">核心时序说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>1. B 型分支指令</strong></td>
+<td align="left"><code>beq</code> (以及扩展 <code>bne</code>, <code>bgtz</code>, <code>bltz</code> 等)</td>
+<td align="center"><strong><code>4&#39;h0</code></strong></td>
+<td align="center"><strong><code>4&#39;h0</code></strong><br>(若与0比则为 <code>4&#39;hf</code>)</td>
+<td align="center"><strong><code>4&#39;hf</code></strong></td>
+<td align="center"><code>5&#39;d0</code></td>
+<td align="left"><strong>D 级 CMP 立即需要</strong>操作数比对；不写寄存器</td>
+</tr>
+<tr>
+<td align="left"><strong>2. J 型跳转指令</strong></td>
+<td align="left"><code>j</code><br><code>jal</code><br><code>jr</code><br><code>jalr</code></td>
+<td align="center"><code>4&#39;hf</code><br><code>4&#39;hf</code><br><strong><code>4&#39;h0</code></strong><br><strong><code>4&#39;h0</code></strong></td>
+<td align="center"><code>4&#39;hf</code><br><code>4&#39;hf</code><br><code>4&#39;hf</code><br><code>4&#39;hf</code></td>
+<td align="center"><code>4&#39;hf</code><br><strong><code>4&#39;h0</code></strong><br><code>4&#39;hf</code><br><strong><code>4&#39;h0</code></strong></td>
+<td align="center"><code>5&#39;d0</code><br><code>5&#39;d31</code><br><code>5&#39;d0</code><br><code>rd</code></td>
+<td align="left"><code>jr/jalr</code> <strong>D 级 NPC 立即需要</strong> rs 跳转；<br><code>jal/jalr</code> 的 $PC+8$ 在 D 级即生成，<code>t=0</code> 随时可转发</td>
+</tr>
+<tr>
+<td align="left"><strong>3. 计算型指令（R 型）</strong></td>
+<td align="left"><code>add</code>, <code>sub</code> (以及扩展 <code>and</code>, <code>or</code>, <code>slt</code> 等)</td>
+<td align="center"><strong><code>4&#39;h1</code></strong></td>
+<td align="center"><strong><code>4&#39;h1</code></strong><br>(移位指令为 <code>4&#39;hf</code>)</td>
+<td align="center"><strong><code>4&#39;h2</code></strong></td>
+<td align="center"><code>rd</code></td>
+<td align="left">E 级 ALU 读操作数计算；E 级算完进入 M 级可转发（E级 $T_{new}&#x3D;1$，M级 $T_{new}&#x3D;0$）</td>
+</tr>
+<tr>
+<td align="left"><strong>4. 计算型指令（I 型）</strong></td>
+<td align="left"><code>ori</code>, <code>lui</code> (以及扩展 <code>addi</code>, <code>andi</code> 等)</td>
+<td align="center"><strong><code>4&#39;h1</code></strong><br>(<code>lui</code> 为 <code>4&#39;hf</code>)</td>
+<td align="center"><strong><code>4&#39;hf</code></strong></td>
+<td align="center"><strong><code>4&#39;h2</code></strong></td>
+<td align="center"><code>rt</code></td>
+<td align="left">E 级 ALU 读 rs 与立即数计算；<code>rt</code> 是写入目标，不读取</td>
+</tr>
+<tr>
+<td align="left"><strong>5. 访存型指令（Load）</strong></td>
+<td align="left"><code>lw</code> (以及扩展 <code>lh</code>, <code>lb</code> 等)</td>
+<td align="center"><strong><code>4&#39;h1</code></strong></td>
+<td align="center"><strong><code>4&#39;hf</code></strong></td>
+<td align="center"><strong><code>4&#39;h3</code></strong></td>
+<td align="center"><code>rt</code></td>
+<td align="left">E 级算地址，M 级读内存，到 W 级才可转发数据（E级 $T_{new}&#x3D;2$，M级 $T_{new}&#x3D;1$）</td>
+</tr>
+<tr>
+<td align="left"><strong>6. 访存型指令（Store）</strong></td>
+<td align="left"><code>sw</code> (以及扩展 <code>sh</code>, <code>sb</code> 等)</td>
+<td align="center"><strong><code>4&#39;h1</code></strong></td>
+<td align="center"><strong><code>4&#39;h2</code></strong></td>
+<td align="center"><strong><code>4&#39;hf</code></strong></td>
+<td align="center"><code>5&#39;d0</code></td>
+<td align="left">E 级算地址；<strong><code>rt</code> 到 M 级存入内存才需要</strong>；不写寄存器</td>
+</tr>
+<tr>
+<td align="left"><strong>7. 条件类 &#x2F; 特殊指令</strong></td>
+<td align="left"><code>movz</code>（未定写使能）<br><code>bltzal</code>（条件链接）</td>
+<td align="center"><code>4&#39;h1</code><br><code>4&#39;h0</code></td>
+<td align="center"><code>4&#39;h1</code><br><code>4&#39;hf</code></td>
+<td align="center"><code>4&#39;h2</code><br><code>4&#39;h0</code></td>
+<td align="center">动态 <code>rd</code> &#x2F; 0<br>动态 31 &#x2F; 0</td>
+<td align="left">条件成立时正常写，条件不成立时通过“A3置零法”关闭写入</td>
+</tr>
+</tbody></table>
+</li>
 </ol>
 <hr>
-<h1 id="思考题"><a href="#思考题" class="headerlink" title="思考题"></a>思考题</h1><p>1、为什么需要有单独的乘除法部件而不是整合进 ALU？为何需要有独立的 HI、LO 寄存器？<br>    ALU 执行加减、逻辑、移位等简单运算，延迟极短而乘除法电路复杂、硬件延迟大，往往需要 多个时钟周期；如果整合进 ALU，会极大地拉长 ALU 的关键路径；将 MDU 独立并与 ALU 并列放置在 E 级后，当 MDU 在后台进行多周期乘除运算时，后续不涉及 MDU 的普通指令可以继续使用 ALU 正常流水执行，无需停顿等待，显著提升了流水线吞吐率。通用寄存器（GRF）单次只能写入一个 32 位寄存器，无法一次性容纳 64 位结果；独立的 HI和 LO正好天然承接 64 位输出。<br>2、真实的流水线 CPU 是如何使用实现乘除法的？请查阅相关资料进行简单说明。<br>    真实的流水线处理器里，乘法器一般用 Booth 编码来减少部分积的数量，再通过华莱士树之类的进位保留加法器把部分积并行压缩求和，而且通常会把乘法阵列切分成多级流水线，这样每个时钟周期都能发射一条新的乘法指令；除法因为每一步都依赖上一步的余数，没法像乘法那样完全展开，一般还是靠迭代除法器（比如不恢复余数法或 SRT 除法）花好几个周期一位一位算出来。在调度上，现代 CPU 通常会用计分板或 Tomasulo 算法在硬件上盯住各个运算单元和寄存器的状态，只有真正依赖乘除结果的指令才会被拦下来等，其他无关指令照样可以乱序往后执行。<br>3、请结合自己的实现分析，你是如何处理 Busy 信号带来的周期阻塞的？<br>    当E级Controller译码出乘除法指令后，会输出一个周期的start信号送入DMU模块，DMU模块内部维护一个计数器count，在检测到start有效后根据指令类别为count赋初始值，之后递减；busy &#x3D; (count !&#x3D; 4’h0)；以此模拟<br>4、请问采用字节使能信号的方式处理写指令有什么好处？（提示：从清晰性、统一性等角度考虑）<br>    清晰性：CPU 在 M 级通过专门的 BE 模块根据地址低 2 位统一完成字节掩码生成与待写数据移位对齐，外部 DM 无需理解任何 MIPS 指令语义，只需机械地按字节使能位刷新对应字节槽位即可，职责边界极其干净；<br>    统一性：存储器外置后 CPU 只需向外统一暴露 32 位写数据总线 m_data_wdata 与 4 位写使能 m_data_byteen，无论面对 sw、sh 还是 sb 都采用同一套标准总线接口<br>5、请思考，我们在按字节读和按字节写时，实际从 DM 获得的数据和向 DM 写入的数据是否是一字节？在什么情况下我们按字节读和按字节写的效率会高于按字读和按字写呢？<br>    在执行按字节读和按字节写时，CPU 与外部 DM 之间实际传输的数据并不是一字节，而依然是完整的 32 位字<br>6、为了对抗复杂性你采取了哪些抽象和规范手段？这些手段在译码和处理数据冲突的时候有什么样的特点与帮助？<br>    通过 constants.v 集中定义统一的 6 位语义宏来消除各模块间散落的魔数硬编码；采用“分布式译码 + 集中式冒险控制”的架构规范；引入 AT 法数学模型来抽象指令间的数据依赖时序；将字节使能对齐封装为 BE、加载扩展封装为 DE、乘除运算封装为 MDU<br>7、在本实验中你遇到了哪些不同指令类型组合产生的冲突？你又是如何解决的？相应的测试样例是什么样的？<br>    首先是 Load 类紧跟分支跳转指令（如 <code>lw $t0, 0($0); beq $t0, $t1, label</code>），由于 Load 到 W 级才出数据（<code>t_new_D = 3</code>）而分支指令在 D 级就要读取（<code>t_use = 0</code>），我通过 AT 法判定 <code>t_use &lt; t_new</code> 触发 <code>D_stall</code> 阻塞 2 个周期，再经由 <code>W-&gt;D</code> 转发解决；其次是 Load 或计算指令紧跟 Store 类写数据（如 <code>lw $t0, 0($0); sb $t0, 4($0)</code>），我通过准确设置 Store 的 <code>t_use_rt = 2</code>，在 M 级将经 <code>W-&gt;M</code> 转发修正的 <code>M_fixedRD2</code> 送入 BE 模块来避免写入脏数据；第三类是乘除运算指令后紧跟访问 HI&#x2F;LO 的指令（如 <code>div $t0, $t1; add $t2, $t3, $t4; mflo $t5</code>），利用 <code>D_ismdu &amp;&amp; (E_start || E_busy)</code> 在 D 级阻塞 <code>mflo</code> 直至 <code>busy</code> 归零，同时让中间的 <code>add</code> 自由流水；第四类是 <code>jal</code> 延迟槽紧跟读取 <code>$31</code>（如 <code>jal func; add $t0, $31, $0</code>），通过设置 <code>jal</code> 的 <code>t_new = 0</code> 并识别 <code>isPCplus8</code> 将 <code>PC+8</code> 从 E&#x2F;M 级提前转发给后续指令解决。<br>8、如果你是手动构造的样例，请说明构造策略，说明你的测试程序如何保证覆盖了所有需要测试的情况；如果你是完全随机生成的测试样例，请思考完全随机的测试程序有何不足之处；如果你在生成测试样例时采用了特殊的策略，比如构造连续数据冒险序列，请你描述一下你使用的策略如何结合了随机性达到强测的效果。<br>    首先在无冒险（适当插入 nop）的条件下对 24 条基础指令逐一测试，并填入全 0、全 1、最高位为 1 的负数极值（如 0x80000000）以及除数为 0 等边界输入，保证每条指令的译码、符号&#x2F;零扩展及基本运算逻辑无误；其次针对字节与半字访存模块（BE 与 DE），对同一对齐字地址依次按 00、01、10、11 四种低位地址偏置执行 sw&#x2F;sh&#x2F;sb 写入并交叉用 lw&#x2F;lh&#x2F;lb 读出，重点验证局部字节写入不破坏同字其他字节以及负字节、负半字的符号扩展是否正确；接着围绕转发与阻塞，定向构造相邻指令（0 间隔、1 间隔、2 间隔）读写相同寄存器的序列，系统覆盖全部转发路径并专门构造 lw 紧跟 beq&#x2F;jr（触发连续 2 拍阻塞）、lw 紧跟 sb（验证 W 级向 M 级写数据转发）、jal 延迟槽立即读取 $31 以及对 $0 寄存器的伪依赖写入等经典场景；最后针对 MDU 多周期特性，在 mult&#x2F;div 后分别紧跟 mfhi&#x2F;mflo（验证 start 拍与 busy 期间的 D 级强制阻塞），以及穿插数量不等的普通 add&#x2F;lw 指令后再跟 mfhi&#x2F;mflo；</p>
-<hr>
-<h1 id="测试方案"><a href="#测试方案" class="headerlink" title="测试方案"></a>测试方案</h1><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">// 基础数据初始化</span><br><span class="line">ori $1, $0, 0x00ff</span><br><span class="line">lui $2, 0x8000          // $2 = 0x80000000 (最小负数)</span><br><span class="line">addi $3, $0, -5         // 测试 addi 符号扩展: $3 = 0xfffffffb</span><br><span class="line">andi $4, $3, 0x00ff     // 测试 andi 零扩展: $4 = 0x000000fb</span><br><span class="line"></span><br><span class="line">// 1. 测试基础算术逻辑与有符号/无符号比较 (距离1, 距离2前推)</span><br><span class="line">and $5, $3, $1          // $5 = 0x000000fb</span><br><span class="line">or  $6, $5, $2          // 紧跟读$5, 距离1转发(M-&gt;E)</span><br><span class="line">slt $7, $2, $1          // 有符号比较: -2^31 &lt; 255 -&gt; $7 = 1</span><br><span class="line">sltu $8, $2, $1         // 无符号比较: 0x80000000 &gt; 255 -&gt; $8 = 0</span><br><span class="line"></span><br><span class="line">// 2. 测试字节/半字访存(BE/DE)与数据转发</span><br><span class="line">lui $10, 0x8765</span><br><span class="line">ori $10, $10, 0x4321</span><br><span class="line">sw  $10, 0($0)          // DM[0] = 0x87654321</span><br><span class="line"></span><br><span class="line">lb  $11, 0($0)          // 0x00000021 (正)</span><br><span class="line">lb  $12, 1($0)          // 0x00000043 (正)</span><br><span class="line">lb  $13, 2($0)          // 0x00000065 (正)</span><br><span class="line">lb  $14, 3($0)          // 0xffffff87 (负, 测试符号扩展)</span><br><span class="line">lh  $15, 0($0)          // 0x00004321 (正)</span><br><span class="line">lh  $16, 2($0)          // 0xffff8765 (负, 测试符号扩展)</span><br><span class="line"></span><br><span class="line">ori $17, $0, 0x00aa</span><br><span class="line">sb  $17, 1($0)          // DM[0] -&gt; 0x8765aa21 (测试局部写不破坏相邻字节)</span><br><span class="line">sh  $17, 2($0)          // DM[0] -&gt; 0x00aaaa21</span><br><span class="line">lw  $18, 0($0)          // 读回整字验证: 0x00aaaa21</span><br><span class="line">sb  $18, 4($0)          // lw 后紧跟 sb, 测试 W-&gt;M 写数据前推</span><br><span class="line"></span><br><span class="line">// 3. 测试MDU乘除、start/busy阻塞与普通指令并发流水</span><br><span class="line">ori $20, $0, 7</span><br><span class="line">addi $21, $0, -3        // $21 = -3</span><br><span class="line"></span><br><span class="line">mult $20, $21           // 7 * (-3) = -21</span><br><span class="line">mfhi $22                // 紧跟读取, 必须阻塞5拍 ($22 = 0xffffffff)</span><br><span class="line">mflo $23                // $23 = 0xffffffeb</span><br><span class="line"></span><br><span class="line">multu $20, $21          // 无符号乘法</span><br><span class="line">mflo $24</span><br><span class="line"></span><br><span class="line">div $20, $21            // 7 / (-3) -&gt; LO = -2, HI = 1 (耗时10拍)</span><br><span class="line">add $25, $20, $1        // 普通指令: busy期间必须不被阻塞, 自由流水</span><br><span class="line">sub $26, $20, $1        // 普通指令: 自由流水</span><br><span class="line">mflo $27                // 遇到MDU指令, 阻塞直到除法完成 ($27 = -2)</span><br><span class="line">mfhi $28                // $28 = 1</span><br><span class="line"></span><br><span class="line">div $20, $0             // 除0保护测试, HI/LO保持不变</span><br><span class="line">mthi $20                // HI = 7</span><br><span class="line">mtlo $21                // LO = -3</span><br><span class="line">mfhi $29                // $29 = 7</span><br><span class="line">mflo $30                // $30 = -3</span><br><span class="line"></span><br><span class="line">// 4. 测试bne/beq冒险、jal/jr与延迟槽</span><br><span class="line">lw  $1, 0($0)</span><br><span class="line">bne $1, $0, branch_ok   // lw紧跟bne, 必须连续stall 2拍再判断</span><br><span class="line">ori $2, $0, 0x1111      // 延迟槽指令, 必须执行</span><br><span class="line"></span><br><span class="line">fail1:</span><br><span class="line">beq $0, $0, fail1</span><br><span class="line">nop</span><br><span class="line"></span><br><span class="line">branch_ok:</span><br><span class="line">jal func                // 链接写 $31 = PC + 8</span><br><span class="line">add $3, $31, $0         // 延迟槽立即读 $31, 测试 PCplus8 前推</span><br><span class="line"></span><br><span class="line">loop:</span><br><span class="line">beq $0, $0, loop</span><br><span class="line">nop</span><br><span class="line"></span><br><span class="line">func:</span><br><span class="line">jr  $31</span><br><span class="line">ori $4, $0, 0x2222      // jr 延迟槽, 返回前必须执行</span><br></pre></td></tr></table></figure>
-
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">// 加指令测试1: 清空延迟槽 + 条件链接 (如 blezalc / bgezalr)</span><br><span class="line">// 1. 测条件满足: 跳转 + 延迟槽执行 + 链接写$31</span><br><span class="line">ori $31, $0, 0x1111     // 初值</span><br><span class="line">new_branch $0, target1  // 假设满足跳转</span><br><span class="line">ori $1, $0, 0x2222      // 延迟槽: 执行后$1应为0x2222</span><br><span class="line"></span><br><span class="line">fail1:</span><br><span class="line">beq $0, $0, fail1</span><br><span class="line">nop</span><br><span class="line"></span><br><span class="line">target1:</span><br><span class="line">// 看仿真: $31应为PC+8, $1应为0x2222</span><br><span class="line"></span><br><span class="line">// 2. 测条件不满足: 不跳 + 作废延迟槽 + 不链接</span><br><span class="line">ori $31, $0, 0x1111     // 重置初值</span><br><span class="line">ori $2, $0, 0x3333</span><br><span class="line">new_branch $4, fail2    // 假设不满足条件, 顺序往下走</span><br><span class="line">ori $2, $0, 0x4444      // 延迟槽: 若作废, $2绝不能变成0x4444!</span><br><span class="line">// 看仿真: $31应保持0x1111, $2应保持0x3333</span><br></pre></td></tr></table></figure>
-
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">// 加指令测试2: MDU乘除扩展 (如 madd / msub / fdiv / multc)</span><br><span class="line">ori $1, $0, 10</span><br><span class="line">ori $2, $0, 3</span><br><span class="line">mthi $0</span><br><span class="line">mtlo $1                 // 预置 &#123;HI, LO&#125; = 10</span><br><span class="line">new_mdu $1, $2          // 执行乘加/乘减或快速乘除</span><br><span class="line">add $3, $1, $2          // 测试busy期间普通指令是否正常流水</span><br><span class="line">mfhi $4                 // 测试busy阻塞后读出结果是否正确</span><br><span class="line">mflo $5</span><br></pre></td></tr></table></figure>
-
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">// 加指令测试3: 未定写使能 (如 lhsb 偶地址写/奇地址不写)</span><br><span class="line">ori $1, $0, 0x1234</span><br><span class="line">sw  $1, 0($0)</span><br><span class="line">ori $2, $0, 0xaaaa      // 预置初值</span><br><span class="line">new_load $2, 1($0)      // 奇地址不满足写入条件</span><br><span class="line">// 看仿真: $2是否依然保持0xaaaa原值</span><br><span class="line">new_load $2, 0($0)      // 偶地址满足写入条件</span><br><span class="line">// 看仿真: $2是否更新为目标字节/半字</span><br></pre></td></tr></table></figure>
-
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">// 加指令测试4: 未定写寄存器 (如 lwm 动态目的寄存器)</span><br><span class="line">ori $1, $0, 10</span><br><span class="line">sw  $1, 0($0)</span><br><span class="line">ori $2, $0, 0xaaaa      // 备选目标1</span><br><span class="line">ori $3, $0, 0xbbbb      // 备选目标2</span><br><span class="line"></span><br><span class="line">new_load $2, 0($0)      // 动态决定写入哪个寄存器</span><br><span class="line">add $4, $2, $3          // 紧跟读取候选寄存器, 测试是否保守阻塞防止脏读</span><br></pre></td></tr></table></figure>
-<hr>
-<h1 id="复用代码"><a href="#复用代码" class="headerlink" title="复用代码"></a>复用代码</h1><h2 id="质数板子"><a href="#质数板子" class="headerlink" title="质数板子"></a>质数板子</h2><p>返回不大于 x (0~31) 的最大质数（x &lt; 2 时返回 5’d0）<br>function [4:0] max_prime;<br>    input [4:0] x;<br>    begin<br>        max_prime &#x3D; 5’d0;<br>        if (x &gt;&#x3D; 5’d2)  max_prime &#x3D; 5’d2;<br>        if (x &gt;&#x3D; 5’d3)  max_prime &#x3D; 5’d3;<br>        if (x &gt;&#x3D; 5’d5)  max_prime &#x3D; 5’d5;<br>        if (x &gt;&#x3D; 5’d7)  max_prime &#x3D; 5’d7;<br>        if (x &gt;&#x3D; 5’d11) max_prime &#x3D; 5’d11;<br>        if (x &gt;&#x3D; 5’d13) max_prime &#x3D; 5’d13;<br>        if (x &gt;&#x3D; 5’d17) max_prime &#x3D; 5’d17;<br>        if (x &gt;&#x3D; 5’d19) max_prime &#x3D; 5’d19;<br>        if (x &gt;&#x3D; 5’d23) max_prime &#x3D; 5’d23;<br>        if (x &gt;&#x3D; 5’d29) max_prime &#x3D; 5’d29;<br>        if (x &gt;&#x3D; 5’d31) max_prime &#x3D; 5’d31;<br>    end<br>endfunction</p>
-<p>判断寄存器编号 r 是否在质数集合内（用于 E 级阻塞，0 号寄存器自动返回 0）<br>function is_prime;<br>    input [4:0] r;<br>    begin<br>        is_prime &#x3D; (r &#x3D;&#x3D; 5’d2  || r &#x3D;&#x3D; 5’d3  || r &#x3D;&#x3D; 5’d5  || r &#x3D;&#x3D; 5’d7  ||<br>                    r &#x3D;&#x3D; 5’d11 || r &#x3D;&#x3D; 5’d13 || r &#x3D;&#x3D; 5’d17 || r &#x3D;&#x3D; 5’d19 ||<br>                    r &#x3D;&#x3D; 5’d23 || r &#x3D;&#x3D; 5’d29 || r &#x3D;&#x3D; 5’d31);<br>    end<br>endfunction</p>
-<p>使用：max_prime(xx), is_prime(xx)</p>
-<h2 id="加指令"><a href="#加指令" class="headerlink" title="加指令"></a>加指令</h2><ol>
-<li>M级涉及data统一用M_fixeddata;</li>
-<li>关于乘除法指令，涉及的控制信号只有miffix, start；miffix：从HI LO 取出值写进GRF置1； start：多周期计算置1（1周期为0）；t_rs、t_rt：需要读寄存器进入MDU计算填4’h1，t:写GRF为4’h2，不写GRF为4’hf；设计乘除的要在mips中D_ismdu中加指令名称</li>
-<li>关于MDU的条件写入HI LO寄存器的，在E级生成修正启动信号E_fixedstart,送入DMU模块和D_stall阻塞判断</li>
-<li>MDU的新增指令中切记不要犯非阻塞赋值的错误！</li>
-<li>写内存：原料BE内部已有，在BE内部修改，外部mips不动；原料BE没有，在mips中修改，然后替换进BE .data()；条件写内存：在mips对外输出的m_data_byteen中修改，m_data_byteen &#x3D; (条件不满足) ？ 4’b0000 : M_MemByteWrite;</li>
-<li>字节的循环：可以这么写：<br>for (i &#x3D; 0; i &lt; 4; i &#x3D; i + 1) begin<br> inputA[i*8 +: 8]…<br>end</li>
-<li>贴一个掩码的写入改动：<br>wire [31:0] D_bel_mask &#x3D; 32’h0000_00FF &lt;&lt; {D_bel_idx, 3’b000};<br>wire [31:0] D_bel_data &#x3D; (D_fixedRD1 &amp; ~D_bel_mask)<br>                | ({24’b0, D_PCplus8[7:0]} &lt;&lt; {D_bel_idx, 3’b000});</li>
+<h1 id="思考题"><a href="#思考题" class="headerlink" title="思考题"></a>思考题</h1><p>1、我们使用提前分支判断的方法尽早产生结果来减少因不确定而带来的开销，但实际上这种方法并非总能提高效率，请从流水线冒险的角度思考其原因并给出一个指令序列的例子。<br>   分支判断提前是为了减少控制冒险，然而提前到D级对操作数寄存器的需求时间大大提前，可能会加重阻塞<br>   例子：<br>   <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">add $1, $2, $3</span><br><span class="line">beq $1, $0, lable</span><br><span class="line">lable:</span><br></pre></td></tr></table></figure><br>2、因为延迟槽的存在，对于 jal 等需要将指令地址写入寄存器的指令，要写回 PC + 8，请思考为什么这样设计？<br>   有延迟槽时，jal并不会立即跳转，而是会先执行pc+4后再跳转，因此真正的下一条未被执行的指令是pc+8。<br>3、我们要求大家所有转发数据都来源于流水寄存器而不能是功能部件（如 DM 、 ALU ），请思考为什么？<br>   防止时钟关键路径过长。如果直接从功能部件转发，转发的时候已经是周期末尾了，可能会导致转发出错或CPU频率下降；如果从流水线寄存器转发则不会出现这个问题<br>4、我们为什么要使用 GPR 内部转发？该如何实现？<br>   W级指令向GRF中写入数据，若此时D级指令在同一个周期内尝试读取GRF而且是相同的寄存器，就会产生冒险，使用内部转发可以简单高效的解决冒险；<br>   实现：<br>   <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">assign RD1 = (A1 == 5&#x27;d0) ? 32&#x27;d0 :</span><br><span class="line">          (WE &amp;&amp; (A1 == A3)) ? WD : GRF[A1];</span><br><span class="line">assign RD2 = (A2 == 5&#x27;d0) ? 32&#x27;d0 :</span><br><span class="line">          (WE &amp;&amp; (A2 == A3)) ? WD : GRF[A2];</span><br></pre></td></tr></table></figure><br>5、我们转发时数据的需求者和供给者可能来源于哪些位置？共有哪些转发数据通路？<br>   需求者：D 级：D_RD1（CMP 比较、JR 跳转）、D_RD2（CMP 比较）；E 级：E_RD1（ALU 操作数 A）、E_RD2（ALU 操作数 B）；M 级：M_RD2（DM 写入数据端口 WD，如 sw, sh, sb）<br>   供给者：E 级寄存器：E_PCplus8（jal 等链接指令已生成的返回地址）；M 级寄存器：M_outputA（ALU 运算结果）、M_PCplus8（链接返回地址）；W 级寄存器：W_WD_Reg（包含 DM 读出数据、ALU 结果、PCplus8 等最终写回数据）<br>   数据通路：由上述供给者-&gt;需求者排列组合而成，再加一条GRF内部转发<br>6、在课上测试时，我们需要你现场实现新的指令，对于这些新的指令，你可能需要在原有的数据通路上做哪些扩展或修改？提示：你可以对指令进行分类，思考每一类指令可能修改或扩展哪些位置。</p>
+<ol>
+<li>计算型指令（R&#x2F; I）<br>ALU</li>
+<li>分支跳转型指令（B&#x2F; J）<br>CMP</li>
+<li>访存型指令（load&#x2F; store）<br>DM</li>
 </ol>
+<h2 id="7、确定你的译码方式，简要描述你的译码器架构，并思考该架构的优势以及不足。-采用的是分布式译码，在各级流水线分别实例化一个独立的Controller。优势：扩展性强，顶层连线清晰，不用复杂流水；劣势：硬件开销大"><a href="#7、确定你的译码方式，简要描述你的译码器架构，并思考该架构的优势以及不足。-采用的是分布式译码，在各级流水线分别实例化一个独立的Controller。优势：扩展性强，顶层连线清晰，不用复杂流水；劣势：硬件开销大" class="headerlink" title="7、确定你的译码方式，简要描述你的译码器架构，并思考该架构的优势以及不足。   采用的是分布式译码，在各级流水线分别实例化一个独立的Controller。优势：扩展性强，顶层连线清晰，不用复杂流水；劣势：硬件开销大"></a>7、确定你的译码方式，简要描述你的译码器架构，并思考该架构的优势以及不足。<br>   采用的是分布式译码，在各级流水线分别实例化一个独立的Controller。优势：扩展性强，顶层连线清晰，不用复杂流水；劣势：硬件开销大</h2><h1 id="命名规则"><a href="#命名规则" class="headerlink" title="命名规则"></a>命名规则</h1><ol>
+<li>级数_信号名：例如D_Instr…</li>
+<li>用下划线作分割</li>
+</ol>
+<hr>
+<h1 id="设计草稿"><a href="#设计草稿" class="headerlink" title="设计草稿"></a>设计草稿</h1><p><img src="/czyyy_nlw/img/P3/P5%E8%AE%BE%E8%AE%A1%E8%8D%89%E5%9B%BE.png" alt="P5设计草图" title="P5设计草图"><br>(下面是P4设计草图)<br><img src="/czyyy_nlw/img/P3/%E6%97%A0%E7%BA%BF%E9%A1%B6%E5%B1%82%E8%AE%BE%E8%AE%A1.png" alt="无线顶层设计" title="无线顶层设计"></p>
+<hr>
+<h1 id="三种常见题型加指令流程"><a href="#三种常见题型加指令流程" class="headerlink" title="三种常见题型加指令流程"></a>三种常见题型加指令流程</h1><h2 id="清空延迟槽"><a href="#清空延迟槽" class="headerlink" title="清空延迟槽"></a>清空延迟槽</h2><ol>
+<li>CMP 10 14</li>
+<li>mips 310-318 634</li>
+</ol>
+<p>一般出现在B型分支跳转指令中，满足条件则跳转，延迟槽正常执行；不满足条件不跳转，延迟槽指令被清空</p>
+<p>做以下修改<br>在CMP.v中新增一个信号<code>nullify</code><br><code>nullify = (type == xx) &amp;&amp; !zero</code><br>mips.v 新增防自杀门控：<code>fixed_nullify</code></p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">assign fixed_xx_nullify = xx_nullify &amp;&amp; (~D_stall)</span><br><span class="line">assign FD_clear = (fixed_xx_nullify) ? 1 : 0</span><br></pre></td></tr></table></figure>
+
+<h2 id="未定写使能"><a href="#未定写使能" class="headerlink" title="未定写使能"></a>未定写使能</h2><ol>
+<li>mips 320-332 &#x2F; 374-386</li>
+</ol>
+<p>采用A3置零法，若不满足写入条件则将A3置零；</p>
+<p>在 RegWrite 中直接添加<code>xx</code>，然后判断在哪里能计算出到底写还是不写，然后在对应计算器中新增一个信号<code>xx_we</code>，然后对对应计算器对应级的A3进行fixed</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">wire [4:0] D_fixedA3;</span><br><span class="line">assign D_fixedA3 = (D_type == xx &amp;&amp; !xx_we) ? 5&#x27;d0 : D_A3;</span><br><span class="line">DEreg DEreg(...  .D_A3(D_fixedA3)...)</span><br></pre></td></tr></table></figure>
+<p>这里是以D级为例，对应级对应修改（还有下一级流水线寄存器）</p>
+<h2 id="未定写寄存器"><a href="#未定写寄存器" class="headerlink" title="未定写寄存器"></a>未定写寄存器</h2><ol>
+<li>mips 430-440 646</li>
+</ol>
+<p>一般出现在load类指令中，这里就直接以M级来写了吧<br>修正M_A3； 阻塞想读取欲写入寄存器的指令</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">wire [4:0] dynamic_A3 = (condition) ? 寄存器1 : 寄存器2;</span><br><span class="line">wire [4:0] M_fixedA3 = (M_type == xx) ? dynamic_A3 : M_A3;</span><br><span class="line">MWreg MWreg ( ... .M_A3(M_fixedA3), ... );</span><br><span class="line"></span><br><span class="line">// condition(寄存器) 表示目标寄存器满足的条件</span><br><span class="line">assign D_stall = </span><br><span class="line">    (E_type == xx &amp;&amp; D_rs != 5&#x27;b00000 &amp;&amp; D_t_rsuse != 4&#x27;hf &amp;&amp; condition(D_rs)) ? 1&#x27;b1 :</span><br><span class="line">    (E_type == xx &amp;&amp; D_rt != 5&#x27;b00000 &amp;&amp; D_t_rtuse != 4&#x27;hf &amp;&amp; condition(D_rt)) ? 1&#x27;b1 :</span><br><span class="line">    (E_type != xx &amp;&amp; E_A3 != 5&#x27;b00000 &amp;&amp; D_rs == E_A3 &amp;&amp; D_t_rsuse != 4&#x27;hf &amp;&amp; E_t_new != 4&#x27;hf &amp;&amp; D_t_rsuse &lt; E_t_new) ? 1&#x27;b1 :</span><br><span class="line">    (E_type != xx &amp;&amp; E_A3 != 5&#x27;b00000 &amp;&amp; D_rt == E_A3 &amp;&amp; D_t_rtuse != 4&#x27;hf &amp;&amp; E_t_new != 4&#x27;hf &amp;&amp; D_t_rtuse &lt; E_t_new) ? 1&#x27;b1 :</span><br><span class="line">    (M_fixedA3 != 5&#x27;b00000 &amp;&amp; D_rs == M_fixedA3 &amp;&amp; D_t_rsuse != 4&#x27;hf &amp;&amp; M_t_new != 4&#x27;hf &amp;&amp; D_t_rsuse &lt; M_t_new) ? 1&#x27;b1 :</span><br><span class="line">    (M_fixedA3 != 5&#x27;b00000 &amp;&amp; D_rt == M_fixedA3 &amp;&amp; D_t_rtuse != 4&#x27;hf &amp;&amp; M_t_new != 4&#x27;hf &amp;&amp; D_t_rtuse &lt; M_t_new) ? 1&#x27;b1 :</span><br><span class="line">    (W_A3 != 5&#x27;b00000 &amp;&amp; D_rs == W_A3 &amp;&amp; D_t_rsuse != 4&#x27;hf &amp;&amp; W_t_new != 4&#x27;hf &amp;&amp; D_t_rsuse &lt; W_t_new) ? 1&#x27;b1 :</span><br><span class="line">    (W_A3 != 5&#x27;b00000 &amp;&amp; D_rt == W_A3 &amp;&amp; D_t_rtuse != 4&#x27;hf &amp;&amp; W_t_new != 4&#x27;hf &amp;&amp; D_t_rtuse &lt; W_t_new) ? 1&#x27;b1 :</span><br><span class="line">    1&#x27;b0;</span><br></pre></td></tr></table></figure>
+
+<h2 id="条件写入数据"><a href="#条件写入数据" class="headerlink" title="条件写入数据"></a>条件写入数据</h2><p>写入数据根据条件决定，以M级为例；</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">wire [31:0] xx_res;</span><br><span class="line">assign xx_res = ();</span><br><span class="line">wire [31:0] M_fixeddata;</span><br><span class="line">assign M_fixeddata = (M_type == ) ? xx_res : M_data;</span><br><span class="line"></span><br><span class="line">//M级流水线寄存器的相应接口也要修改</span><br></pre></td></tr></table></figure>
+
+<h2 id="冒泡排序"><a href="#冒泡排序" class="headerlink" title="冒泡排序"></a>冒泡排序</h2><p>对4个数进行冒泡排序，这里以inputA的四个字节为例，排序结果是让最大值浮到b3,最小值为b0；</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">reg [7:0] b0, b1, b2,b3;</span><br><span class="line">reg [7:0] tmp;</span><br><span class="line">always@(*) begin</span><br><span class="line">   b0 = inputA[7:0];</span><br><span class="line">   // b1 = , b2 = , b3 =</span><br><span class="line">   </span><br><span class="line">    // [第 1 轮] 将最大值冒泡浮动到 b3</span><br><span class="line">    if (b0 &gt; b1) begin t = b0; b0 = b1; b1 = t; end</span><br><span class="line">    if (b1 &gt; b2) begin t = b1; b1 = b2; b2 = t; end</span><br><span class="line">    if (b2 &gt; b3) begin t = b2; b2 = b3; b3 = t; end</span><br><span class="line">    // [第 2 轮] 将次大值冒泡浮动到 b2</span><br><span class="line">    if (b0 &gt; b1) begin t = b0; b0 = b1; b1 = t; end</span><br><span class="line">    if (b1 &gt; b2) begin t = b1; b1 = b2; b2 = t; end</span><br><span class="line">    // [第 3 轮] 确定 b0 和 b1 的最终顺序</span><br><span class="line">    if (b0 &gt; b1) begin t = b0; b0 = b1; b1 = t; end</span><br><span class="line">end</span><br></pre></td></tr></table></figure>
+
+<h2 id="循环移位"><a href="#循环移位" class="headerlink" title="循环移位"></a>循环移位</h2><h2 id="wire-63-0-double-data-inputA-inputA-wire-31-0-ror-res-assign-ror-res-double-data-sh-wire-63-0-rol-shifted-double-data-sh"><a href="#wire-63-0-double-data-inputA-inputA-wire-31-0-ror-res-assign-ror-res-double-data-sh-wire-63-0-rol-shifted-double-data-sh" class="headerlink" title="wire [63:0] double_data &#x3D; {inputA, inputA};wire [31:0] ror_res;assign ror_res &#x3D; double_data &gt;&gt; sh;wire [63:0] rol_shifted &#x3D; double_data &lt;&lt; sh;wire [31:0] rol_res &#x3D; rol_shifted[63:32];"></a>wire [63:0] double_data &#x3D; {inputA, inputA};<br>wire [31:0] ror_res;<br>assign ror_res &#x3D; double_data &gt;&gt; sh;<br>wire [63:0] rol_shifted &#x3D; double_data &lt;&lt; sh;<br>wire [31:0] rol_res &#x3D; rol_shifted[63:32];</h2><h1 id="测试方案"><a href="#测试方案" class="headerlink" title="测试方案"></a>测试方案</h1><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"> // 基础数据初始化</span><br><span class="line">ori $1, $0, 1</span><br><span class="line">ori $2, $0, 2</span><br><span class="line">lui $3, 0x1234</span><br><span class="line">ori $3, $3, 0x5678</span><br><span class="line"></span><br><span class="line">// 1. 测试alu计算与前推(距离1, 距离2, 距离3)</span><br><span class="line">add $4, $1, $2        // $4 = 3</span><br><span class="line">sub $5, $4, $1        // 紧跟上条读$4, 距离1转发(E-&gt;E)</span><br><span class="line">ori $6, $5, 4         // 紧跟上条读$5, 距离1转发(E-&gt;E)</span><br><span class="line">lui $7, 0x0001</span><br><span class="line">add $8, $7, $6        // 间隔1条读$6, 距离2转发(M-&gt;E)</span><br><span class="line">add $9, $4, $0        // 间隔多条, 测试W级写优先/内部转发</span><br><span class="line"></span><br><span class="line">// 2. 测试load-use冒险(检查是否正确阻塞1拍)</span><br><span class="line">sw  $3, 0($0)</span><br><span class="line">lw  $10, 0($0)</span><br><span class="line">add $11, $10, $1      // lw后紧跟读$10, 必须stall 1拍</span><br><span class="line"></span><br><span class="line">// 3. 测试store数据前推</span><br><span class="line">add $12, $1, $2       // E级算出$12</span><br><span class="line">sw  $12, 4($0)        // 紧跟sw, 测试向M级WD前推</span><br><span class="line">lw  $13, 4($0)</span><br><span class="line"></span><br><span class="line">// 4. 测试branch冒险与延迟槽</span><br><span class="line">// 4.1 alu紧跟beq(D级需要数据, 必须stall 1拍)</span><br><span class="line">ori $14, $0, 10</span><br><span class="line">add $15, $14, $0</span><br><span class="line">beq $15, $14, label1</span><br><span class="line">ori $16, $0, 0x1111   // 延迟槽指令, 必须执行</span><br><span class="line"></span><br><span class="line">fail1:</span><br><span class="line">beq $0, $0, fail1</span><br><span class="line">nop</span><br><span class="line"></span><br><span class="line">label1:</span><br><span class="line">// 4.2 lw紧跟beq(必须连续stall 2拍)</span><br><span class="line">sw  $2, 8($0)</span><br><span class="line">lw  $15, 8($0)</span><br><span class="line">beq $15, $2, label2</span><br><span class="line">ori $16, $0, 0x2222   // 延迟槽指令, 必须执行</span><br><span class="line"></span><br><span class="line">fail2:</span><br><span class="line">beq $0, $0, fail2</span><br><span class="line">nop</span><br><span class="line"></span><br><span class="line">label2:</span><br><span class="line">// 5. 测试jal/jr与延迟槽中的$31转发</span><br><span class="line">jal func</span><br><span class="line">ori $17, $31, 0       // 延迟槽读$31, 测试PCplus8立即前推</span><br><span class="line"></span><br><span class="line">loop:</span><br><span class="line">beq $0, $0, loop</span><br><span class="line">nop</span><br><span class="line"></span><br><span class="line">func:</span><br><span class="line">ori $18, $0, 100</span><br><span class="line">jr  $31</span><br><span class="line">ori $19, $0, 200      // jr延迟槽, 返回前必须执行</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">// 1. 测条件满足: 跳转 + 延迟槽执行 + 链接写$31</span><br><span class="line">ori $31, $0, 0x1111     // 初值</span><br><span class="line">new_branch $0, target1  // 假设满足跳转</span><br><span class="line">ori $1, $0, 0x2222      // 延迟槽: 执行后$1应为0x2222</span><br><span class="line"></span><br><span class="line">fail1:</span><br><span class="line">beq $0, $0, fail1</span><br><span class="line">nop</span><br><span class="line"></span><br><span class="line">target1:</span><br><span class="line">// 此时看仿真: $31应为PC+8, $1应为0x2222</span><br><span class="line"></span><br><span class="line">// 2. 测条件不满足: 不跳 + 作废延迟槽 + 不链接</span><br><span class="line">ori $31, $0, 0x1111     // 重置初值</span><br><span class="line">ori $2, $0, 0x3333</span><br><span class="line">new_branch $4, fail2    // 假设不满足条件, 顺序往下走</span><br><span class="line">ori $2, $0, 0x4444      // 延迟槽: 若作废, $2绝不能变成0x4444!</span><br><span class="line"></span><br><span class="line">// 此时看仿真: $31应保持0x1111, $2应保持0x3333</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">// 1. 测计算是否正确</span><br><span class="line">ori $1, $0, 5</span><br><span class="line">new_alu $2, $1, 10      // 算完看仿真$2是不是预期值</span><br><span class="line"></span><br><span class="line">// 2. 测条件不满足时不写回</span><br><span class="line">ori $3, $0, 0x1234      // 预置初值</span><br><span class="line">new_alu_cond $3, $1     // 假设此条件不满足写回</span><br><span class="line">// 看仿真: $3是否依然保持0x1234原值</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">// 1. 存入测试数据</span><br><span class="line">ori $1, $0, 10</span><br><span class="line">sw  $1, 0($0)</span><br><span class="line"></span><br><span class="line">ori $2, $0, 0xaaaa      // 备选目标1</span><br><span class="line">ori $3, $0, 0xbbbb      // 备选目标2</span><br><span class="line"></span><br><span class="line">// 2. 测动态写回</span><br><span class="line">new_load $2, 0($0)      // 执行完看仿真: 哪个寄存器被写入新值, 另一个是否保持原值</span><br></pre></td></tr></table></figure>
+<hr>
 ]]></content>
   </entry>
   <entry>
@@ -1171,92 +1212,51 @@
 ]]></content>
   </entry>
   <entry>
-    <title>OOPre</title>
-    <url>/czyyy_nlw/2026/10/29/OOPre/</url>
-    <content><![CDATA[<hr>
-<h1 id="学习内容"><a href="#学习内容" class="headerlink" title="学习内容"></a>学习内容</h1><blockquote>
-<ol>
-<li>Java基础</li>
-<li>类与对象</li>
-<li>继承与接口</li>
-<li>错误分析</li>
-<li>容器与层次化</li>
-<li>设计模式</li>
-<li>递归下降</li>
+    <title>P6 设计文档</title>
+    <url>/czyyy_nlw/2026/12/01/P6%20%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/</url>
+    <content><![CDATA[<h1 id="P6-设计文档"><a href="#P6-设计文档" class="headerlink" title="P6 设计文档"></a>P6 设计文档</h1><hr>
+<h1 id="基于P5的修改"><a href="#基于P5的修改" class="headerlink" title="基于P5的修改"></a>基于P5的修改</h1><h2 id="新增指令"><a href="#新增指令" class="headerlink" title="新增指令"></a>新增指令</h2><ol>
+<li>增加了基础指令：and or slt sltu andi addi bne</li>
+<li>增加了访存指令：lb lh sb sh</li>
+<li>增加了乘除指令：mult multu div divu mfhi mflo mthi mtlo</li>
 </ol>
-</blockquote>
-<hr>
-<h1 id="Java基础"><a href="#Java基础" class="headerlink" title="Java基础"></a>Java基础</h1><ol>
-<li>输入 Scanner<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.Scanner</span><br><span class="line"></span><br><span class="line"><span class="type">Scanner</span> <span class="variable">scanner</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Scanner</span>(System.in);</span><br><span class="line"><span class="type">int</span> <span class="variable">a</span> <span class="operator">=</span> scanner.nextInt();</span><br><span class="line"><span class="type">double</span> <span class="variable">b</span> <span class="operator">=</span> scanner.nextDouble();</span><br><span class="line"><span class="type">String</span> <span class="variable">c</span> <span class="operator">=</span> scanner.next();<span class="comment">//next以空白符为分割</span></span><br><span class="line"><span class="type">String</span> <span class="variable">d</span> <span class="operator">=</span> scanner.nextLine();<span class="comment">//nextLine以换行符为分割</span></span><br></pre></td></tr></table></figure></li>
-<li>输出 System<figure class="highlight java"><table><tr><td class="code"><pre><span class="line">System.out.println();</span><br></pre></td></tr></table></figure></li>
-<li>访问权限<br>public, protected, private</li>
-<li>static<br>用于声明类的属性和方法；静态属性可以被类的所有对象共享访问；免实例调用</li>
-<li>final<br>不可变；不可重写；不可继承</li>
+<h2 id="模块变更"><a href="#模块变更" class="headerlink" title="模块变更"></a>模块变更</h2><ol>
+<li>删除了IM DM 模块，实现IM DM的外置</li>
+<li>新增DE 模块（M级）<br>为支持lb lh指令；根据addr 和 type 选择data的特定半字、字节，输出为fixed_data;</li>
+<li>将DM 模块的写使能改为字节写使能</li>
+<li>新增BE 模块（M级）<br>为支持sb sh指令；根据addr 和 type 输出MemByteWrite、fixed_data；</li>
+<li>新增MDU 模块（E级）<br>为支持乘除指令；模块输出为outputB;start和busy阻塞逻辑</li>
+<li>修改Controller 模块，将loadSel storeSel去掉（先前设计问题）；新增miffix，用于选择ALU输出outputA 还是 DMU输出outputB ，选择结果为fixedoutputA；增加start信号，控制乘除指令开始</li>
+</ol>
+<h2 id="细节修改"><a href="#细节修改" class="headerlink" title="细节修改"></a>细节修改</h2><ol>
+<li>去掉了GRF DM 内部的display语句</li>
+<li>对乘除指令，如果D级指令是乘除指令且start或busy信号为1，则阻塞</li>
 </ol>
 <hr>
-<h1 id="类与对象"><a href="#类与对象" class="headerlink" title="类与对象"></a>类与对象</h1><ol>
-<li>主类<figure class="highlight java"><table><tr><td class="code"><pre><span class="line">  <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">void</span> <span class="title function_">main</span><span class="params">(String[ ] args)</span>&#123;</span><br><span class="line"><span class="comment">// 程序入口</span></span><br><span class="line">   &#125;</span><br></pre></td></tr></table></figure></li>
-<li>构造方法<br> 与类同名；用 this. 构造</li>
-<li>get方法与set方法</li>
-</ol>
+<h1 id="思考题"><a href="#思考题" class="headerlink" title="思考题"></a>思考题</h1><p>1、为什么需要有单独的乘除法部件而不是整合进 ALU？为何需要有独立的 HI、LO 寄存器？<br>    ALU 执行加减、逻辑、移位等简单运算，延迟极短而乘除法电路复杂、硬件延迟大，往往需要 多个时钟周期；如果整合进 ALU，会极大地拉长 ALU 的关键路径；将 MDU 独立并与 ALU 并列放置在 E 级后，当 MDU 在后台进行多周期乘除运算时，后续不涉及 MDU 的普通指令可以继续使用 ALU 正常流水执行，无需停顿等待，显著提升了流水线吞吐率。通用寄存器（GRF）单次只能写入一个 32 位寄存器，无法一次性容纳 64 位结果；独立的 HI和 LO正好天然承接 64 位输出。<br>2、真实的流水线 CPU 是如何使用实现乘除法的？请查阅相关资料进行简单说明。<br>    真实的流水线处理器里，乘法器一般用 Booth 编码来减少部分积的数量，再通过华莱士树之类的进位保留加法器把部分积并行压缩求和，而且通常会把乘法阵列切分成多级流水线，这样每个时钟周期都能发射一条新的乘法指令；除法因为每一步都依赖上一步的余数，没法像乘法那样完全展开，一般还是靠迭代除法器（比如不恢复余数法或 SRT 除法）花好几个周期一位一位算出来。在调度上，现代 CPU 通常会用计分板或 Tomasulo 算法在硬件上盯住各个运算单元和寄存器的状态，只有真正依赖乘除结果的指令才会被拦下来等，其他无关指令照样可以乱序往后执行。<br>3、请结合自己的实现分析，你是如何处理 Busy 信号带来的周期阻塞的？<br>    当E级Controller译码出乘除法指令后，会输出一个周期的start信号送入DMU模块，DMU模块内部维护一个计数器count，在检测到start有效后根据指令类别为count赋初始值，之后递减；busy &#x3D; (count !&#x3D; 4’h0)；以此模拟<br>4、请问采用字节使能信号的方式处理写指令有什么好处？（提示：从清晰性、统一性等角度考虑）<br>    清晰性：CPU 在 M 级通过专门的 BE 模块根据地址低 2 位统一完成字节掩码生成与待写数据移位对齐，外部 DM 无需理解任何 MIPS 指令语义，只需机械地按字节使能位刷新对应字节槽位即可，职责边界极其干净；<br>    统一性：存储器外置后 CPU 只需向外统一暴露 32 位写数据总线 m_data_wdata 与 4 位写使能 m_data_byteen，无论面对 sw、sh 还是 sb 都采用同一套标准总线接口<br>5、请思考，我们在按字节读和按字节写时，实际从 DM 获得的数据和向 DM 写入的数据是否是一字节？在什么情况下我们按字节读和按字节写的效率会高于按字读和按字写呢？<br>    在执行按字节读和按字节写时，CPU 与外部 DM 之间实际传输的数据并不是一字节，而依然是完整的 32 位字<br>6、为了对抗复杂性你采取了哪些抽象和规范手段？这些手段在译码和处理数据冲突的时候有什么样的特点与帮助？<br>    通过 constants.v 集中定义统一的 6 位语义宏来消除各模块间散落的魔数硬编码；采用“分布式译码 + 集中式冒险控制”的架构规范；引入 AT 法数学模型来抽象指令间的数据依赖时序；将字节使能对齐封装为 BE、加载扩展封装为 DE、乘除运算封装为 MDU<br>7、在本实验中你遇到了哪些不同指令类型组合产生的冲突？你又是如何解决的？相应的测试样例是什么样的？<br>    首先是 Load 类紧跟分支跳转指令（如 <code>lw $t0, 0($0); beq $t0, $t1, label</code>），由于 Load 到 W 级才出数据（<code>t_new_D = 3</code>）而分支指令在 D 级就要读取（<code>t_use = 0</code>），我通过 AT 法判定 <code>t_use &lt; t_new</code> 触发 <code>D_stall</code> 阻塞 2 个周期，再经由 <code>W-&gt;D</code> 转发解决；其次是 Load 或计算指令紧跟 Store 类写数据（如 <code>lw $t0, 0($0); sb $t0, 4($0)</code>），我通过准确设置 Store 的 <code>t_use_rt = 2</code>，在 M 级将经 <code>W-&gt;M</code> 转发修正的 <code>M_fixedRD2</code> 送入 BE 模块来避免写入脏数据；第三类是乘除运算指令后紧跟访问 HI&#x2F;LO 的指令（如 <code>div $t0, $t1; add $t2, $t3, $t4; mflo $t5</code>），利用 <code>D_ismdu &amp;&amp; (E_start || E_busy)</code> 在 D 级阻塞 <code>mflo</code> 直至 <code>busy</code> 归零，同时让中间的 <code>add</code> 自由流水；第四类是 <code>jal</code> 延迟槽紧跟读取 <code>$31</code>（如 <code>jal func; add $t0, $31, $0</code>），通过设置 <code>jal</code> 的 <code>t_new = 0</code> 并识别 <code>isPCplus8</code> 将 <code>PC+8</code> 从 E&#x2F;M 级提前转发给后续指令解决。<br>8、如果你是手动构造的样例，请说明构造策略，说明你的测试程序如何保证覆盖了所有需要测试的情况；如果你是完全随机生成的测试样例，请思考完全随机的测试程序有何不足之处；如果你在生成测试样例时采用了特殊的策略，比如构造连续数据冒险序列，请你描述一下你使用的策略如何结合了随机性达到强测的效果。<br>    首先在无冒险（适当插入 nop）的条件下对 24 条基础指令逐一测试，并填入全 0、全 1、最高位为 1 的负数极值（如 0x80000000）以及除数为 0 等边界输入，保证每条指令的译码、符号&#x2F;零扩展及基本运算逻辑无误；其次针对字节与半字访存模块（BE 与 DE），对同一对齐字地址依次按 00、01、10、11 四种低位地址偏置执行 sw&#x2F;sh&#x2F;sb 写入并交叉用 lw&#x2F;lh&#x2F;lb 读出，重点验证局部字节写入不破坏同字其他字节以及负字节、负半字的符号扩展是否正确；接着围绕转发与阻塞，定向构造相邻指令（0 间隔、1 间隔、2 间隔）读写相同寄存器的序列，系统覆盖全部转发路径并专门构造 lw 紧跟 beq&#x2F;jr（触发连续 2 拍阻塞）、lw 紧跟 sb（验证 W 级向 M 级写数据转发）、jal 延迟槽立即读取 $31 以及对 $0 寄存器的伪依赖写入等经典场景；最后针对 MDU 多周期特性，在 mult&#x2F;div 后分别紧跟 mfhi&#x2F;mflo（验证 start 拍与 busy 期间的 D 级强制阻塞），以及穿插数量不等的普通 add&#x2F;lw 指令后再跟 mfhi&#x2F;mflo；</p>
 <hr>
-<h1 id="继承与接口"><a href="#继承与接口" class="headerlink" title="继承与接口"></a>继承与接口</h1><ol>
-<li>抽象类，方法<br><code>abstract</code>，不能实例化</li>
-<li>重写<br><code>@Override</code><br>要求方法名称，参数与返回类型保持一致；重写的可见性&gt;&#x3D;父类方法</li>
-</ol>
-<h2 id="继承"><a href="#继承" class="headerlink" title="继承"></a>继承</h2><ol>
-<li>继承的写法<br> 使用 <code>子类 extends 父类</code></li>
-<li>访问权限<br>子类不能访问父类的private字段，需改成protected</li>
-<li>构造方法<br>可以用<code>super(...)</code>调用父类的构造方法；若显式调用，<code>super(...)</code>必须是子类构造方法的第一条语句</li>
-<li>其他方法<br>可以直接通过<code>super.</code>调用父类方法</li>
-</ol>
-<h2 id="接口"><a href="#接口" class="headerlink" title="接口"></a>接口</h2><ol>
-<li>接口的写法<br><code>interface 接口名</code><br><code>类名 implements 接口名</code></li>
-<li>接口方法<br>隐含为<code>public abstract</code>，实现类的对应方法也必须是<code>public</code></li>
-<li><code>instanceof</code><br>检查是否是目标类型，可以用以检测是否为接口的实例</li>
-</ol>
+<h1 id="测试方案"><a href="#测试方案" class="headerlink" title="测试方案"></a>测试方案</h1><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">// 基础数据初始化</span><br><span class="line">ori $1, $0, 0x00ff</span><br><span class="line">lui $2, 0x8000          // $2 = 0x80000000 (最小负数)</span><br><span class="line">addi $3, $0, -5         // 测试 addi 符号扩展: $3 = 0xfffffffb</span><br><span class="line">andi $4, $3, 0x00ff     // 测试 andi 零扩展: $4 = 0x000000fb</span><br><span class="line"></span><br><span class="line">// 1. 测试基础算术逻辑与有符号/无符号比较 (距离1, 距离2前推)</span><br><span class="line">and $5, $3, $1          // $5 = 0x000000fb</span><br><span class="line">or  $6, $5, $2          // 紧跟读$5, 距离1转发(M-&gt;E)</span><br><span class="line">slt $7, $2, $1          // 有符号比较: -2^31 &lt; 255 -&gt; $7 = 1</span><br><span class="line">sltu $8, $2, $1         // 无符号比较: 0x80000000 &gt; 255 -&gt; $8 = 0</span><br><span class="line"></span><br><span class="line">// 2. 测试字节/半字访存(BE/DE)与数据转发</span><br><span class="line">lui $10, 0x8765</span><br><span class="line">ori $10, $10, 0x4321</span><br><span class="line">sw  $10, 0($0)          // DM[0] = 0x87654321</span><br><span class="line"></span><br><span class="line">lb  $11, 0($0)          // 0x00000021 (正)</span><br><span class="line">lb  $12, 1($0)          // 0x00000043 (正)</span><br><span class="line">lb  $13, 2($0)          // 0x00000065 (正)</span><br><span class="line">lb  $14, 3($0)          // 0xffffff87 (负, 测试符号扩展)</span><br><span class="line">lh  $15, 0($0)          // 0x00004321 (正)</span><br><span class="line">lh  $16, 2($0)          // 0xffff8765 (负, 测试符号扩展)</span><br><span class="line"></span><br><span class="line">ori $17, $0, 0x00aa</span><br><span class="line">sb  $17, 1($0)          // DM[0] -&gt; 0x8765aa21 (测试局部写不破坏相邻字节)</span><br><span class="line">sh  $17, 2($0)          // DM[0] -&gt; 0x00aaaa21</span><br><span class="line">lw  $18, 0($0)          // 读回整字验证: 0x00aaaa21</span><br><span class="line">sb  $18, 4($0)          // lw 后紧跟 sb, 测试 W-&gt;M 写数据前推</span><br><span class="line"></span><br><span class="line">// 3. 测试MDU乘除、start/busy阻塞与普通指令并发流水</span><br><span class="line">ori $20, $0, 7</span><br><span class="line">addi $21, $0, -3        // $21 = -3</span><br><span class="line"></span><br><span class="line">mult $20, $21           // 7 * (-3) = -21</span><br><span class="line">mfhi $22                // 紧跟读取, 必须阻塞5拍 ($22 = 0xffffffff)</span><br><span class="line">mflo $23                // $23 = 0xffffffeb</span><br><span class="line"></span><br><span class="line">multu $20, $21          // 无符号乘法</span><br><span class="line">mflo $24</span><br><span class="line"></span><br><span class="line">div $20, $21            // 7 / (-3) -&gt; LO = -2, HI = 1 (耗时10拍)</span><br><span class="line">add $25, $20, $1        // 普通指令: busy期间必须不被阻塞, 自由流水</span><br><span class="line">sub $26, $20, $1        // 普通指令: 自由流水</span><br><span class="line">mflo $27                // 遇到MDU指令, 阻塞直到除法完成 ($27 = -2)</span><br><span class="line">mfhi $28                // $28 = 1</span><br><span class="line"></span><br><span class="line">div $20, $0             // 除0保护测试, HI/LO保持不变</span><br><span class="line">mthi $20                // HI = 7</span><br><span class="line">mtlo $21                // LO = -3</span><br><span class="line">mfhi $29                // $29 = 7</span><br><span class="line">mflo $30                // $30 = -3</span><br><span class="line"></span><br><span class="line">// 4. 测试bne/beq冒险、jal/jr与延迟槽</span><br><span class="line">lw  $1, 0($0)</span><br><span class="line">bne $1, $0, branch_ok   // lw紧跟bne, 必须连续stall 2拍再判断</span><br><span class="line">ori $2, $0, 0x1111      // 延迟槽指令, 必须执行</span><br><span class="line"></span><br><span class="line">fail1:</span><br><span class="line">beq $0, $0, fail1</span><br><span class="line">nop</span><br><span class="line"></span><br><span class="line">branch_ok:</span><br><span class="line">jal func                // 链接写 $31 = PC + 8</span><br><span class="line">add $3, $31, $0         // 延迟槽立即读 $31, 测试 PCplus8 前推</span><br><span class="line"></span><br><span class="line">loop:</span><br><span class="line">beq $0, $0, loop</span><br><span class="line">nop</span><br><span class="line"></span><br><span class="line">func:</span><br><span class="line">jr  $31</span><br><span class="line">ori $4, $0, 0x2222      // jr 延迟槽, 返回前必须执行</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">// 加指令测试1: 清空延迟槽 + 条件链接 (如 blezalc / bgezalr)</span><br><span class="line">// 1. 测条件满足: 跳转 + 延迟槽执行 + 链接写$31</span><br><span class="line">ori $31, $0, 0x1111     // 初值</span><br><span class="line">new_branch $0, target1  // 假设满足跳转</span><br><span class="line">ori $1, $0, 0x2222      // 延迟槽: 执行后$1应为0x2222</span><br><span class="line"></span><br><span class="line">fail1:</span><br><span class="line">beq $0, $0, fail1</span><br><span class="line">nop</span><br><span class="line"></span><br><span class="line">target1:</span><br><span class="line">// 看仿真: $31应为PC+8, $1应为0x2222</span><br><span class="line"></span><br><span class="line">// 2. 测条件不满足: 不跳 + 作废延迟槽 + 不链接</span><br><span class="line">ori $31, $0, 0x1111     // 重置初值</span><br><span class="line">ori $2, $0, 0x3333</span><br><span class="line">new_branch $4, fail2    // 假设不满足条件, 顺序往下走</span><br><span class="line">ori $2, $0, 0x4444      // 延迟槽: 若作废, $2绝不能变成0x4444!</span><br><span class="line">// 看仿真: $31应保持0x1111, $2应保持0x3333</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">// 加指令测试2: MDU乘除扩展 (如 madd / msub / fdiv / multc)</span><br><span class="line">ori $1, $0, 10</span><br><span class="line">ori $2, $0, 3</span><br><span class="line">mthi $0</span><br><span class="line">mtlo $1                 // 预置 &#123;HI, LO&#125; = 10</span><br><span class="line">new_mdu $1, $2          // 执行乘加/乘减或快速乘除</span><br><span class="line">add $3, $1, $2          // 测试busy期间普通指令是否正常流水</span><br><span class="line">mfhi $4                 // 测试busy阻塞后读出结果是否正确</span><br><span class="line">mflo $5</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">// 加指令测试3: 未定写使能 (如 lhsb 偶地址写/奇地址不写)</span><br><span class="line">ori $1, $0, 0x1234</span><br><span class="line">sw  $1, 0($0)</span><br><span class="line">ori $2, $0, 0xaaaa      // 预置初值</span><br><span class="line">new_load $2, 1($0)      // 奇地址不满足写入条件</span><br><span class="line">// 看仿真: $2是否依然保持0xaaaa原值</span><br><span class="line">new_load $2, 0($0)      // 偶地址满足写入条件</span><br><span class="line">// 看仿真: $2是否更新为目标字节/半字</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">// 加指令测试4: 未定写寄存器 (如 lwm 动态目的寄存器)</span><br><span class="line">ori $1, $0, 10</span><br><span class="line">sw  $1, 0($0)</span><br><span class="line">ori $2, $0, 0xaaaa      // 备选目标1</span><br><span class="line">ori $3, $0, 0xbbbb      // 备选目标2</span><br><span class="line"></span><br><span class="line">new_load $2, 0($0)      // 动态决定写入哪个寄存器</span><br><span class="line">add $4, $2, $3          // 紧跟读取候选寄存器, 测试是否保守阻塞防止脏读</span><br></pre></td></tr></table></figure>
 <hr>
-<h1 id="错误分析"><a href="#错误分析" class="headerlink" title="错误分析"></a>错误分析</h1><ol>
-<li>基本类型和引用类型<br>基本类型直接存<em>值</em>，引用类型存的是<em>引用地址</em></li>
-<li>引用赋值<br><code>Book book2 = book1</code>，两个变量引用同一个目标，相当于形成别名</li>
-<li>浅复制<br>新旧对象共享同一个内部对象</li>
-<li>深复制<br>新旧对象完全独立，互不影响；所以对容器的深复制需要遍历所有对象，逐个深复制</li>
-<li><code>==</code>与<code>equals</code><br><code>==</code>用于判断二者是否指向同一对象，也就是地址是否相同 <code>equals</code>只判断内容是否相同</li>
-<li>Scanner常见问题<blockquote>
-<p>Scanner.next() 读取下一个以空白字符分隔的内容，Scanner.nextLine() 读取当前行剩余内容。混合使用时，前一个读取操作留下的换行符可能使 nextLine() 立即返回空串。</p>
-</blockquote>
-</li>
-<li>遍历删除错误<br>不要在增强for循环中增删改变容器的状态，因为删除方法不会改变迭代器的状态，导致迭代器状态与容器状态不一致从而出错</li>
-<li>下标与substring<br>subbstring(beginIndex, endIndex)是左闭右开区间</li>
+<h1 id="复用代码"><a href="#复用代码" class="headerlink" title="复用代码"></a>复用代码</h1><h2 id="质数板子"><a href="#质数板子" class="headerlink" title="质数板子"></a>质数板子</h2><p>返回不大于 x (0~31) 的最大质数（x &lt; 2 时返回 5’d0）<br>function [4:0] max_prime;<br>    input [4:0] x;<br>    begin<br>        max_prime &#x3D; 5’d0;<br>        if (x &gt;&#x3D; 5’d2)  max_prime &#x3D; 5’d2;<br>        if (x &gt;&#x3D; 5’d3)  max_prime &#x3D; 5’d3;<br>        if (x &gt;&#x3D; 5’d5)  max_prime &#x3D; 5’d5;<br>        if (x &gt;&#x3D; 5’d7)  max_prime &#x3D; 5’d7;<br>        if (x &gt;&#x3D; 5’d11) max_prime &#x3D; 5’d11;<br>        if (x &gt;&#x3D; 5’d13) max_prime &#x3D; 5’d13;<br>        if (x &gt;&#x3D; 5’d17) max_prime &#x3D; 5’d17;<br>        if (x &gt;&#x3D; 5’d19) max_prime &#x3D; 5’d19;<br>        if (x &gt;&#x3D; 5’d23) max_prime &#x3D; 5’d23;<br>        if (x &gt;&#x3D; 5’d29) max_prime &#x3D; 5’d29;<br>        if (x &gt;&#x3D; 5’d31) max_prime &#x3D; 5’d31;<br>    end<br>endfunction</p>
+<p>判断寄存器编号 r 是否在质数集合内（用于 E 级阻塞，0 号寄存器自动返回 0）<br>function is_prime;<br>    input [4:0] r;<br>    begin<br>        is_prime &#x3D; (r &#x3D;&#x3D; 5’d2  || r &#x3D;&#x3D; 5’d3  || r &#x3D;&#x3D; 5’d5  || r &#x3D;&#x3D; 5’d7  ||<br>                    r &#x3D;&#x3D; 5’d11 || r &#x3D;&#x3D; 5’d13 || r &#x3D;&#x3D; 5’d17 || r &#x3D;&#x3D; 5’d19 ||<br>                    r &#x3D;&#x3D; 5’d23 || r &#x3D;&#x3D; 5’d29 || r &#x3D;&#x3D; 5’d31);<br>    end<br>endfunction</p>
+<p>使用：max_prime(xx), is_prime(xx)</p>
+<h2 id="加指令"><a href="#加指令" class="headerlink" title="加指令"></a>加指令</h2><ol>
+<li>M级涉及data统一用M_fixeddata;</li>
+<li>关于乘除法指令，涉及的控制信号只有miffix, start；miffix：从HI LO 取出值写进GRF置1； start：多周期计算置1（1周期为0）；t_rs、t_rt：需要读寄存器进入MDU计算填4’h1，t:写GRF为4’h2，不写GRF为4’hf；设计乘除的要在mips中D_ismdu中加指令名称</li>
+<li>关于MDU的条件写入HI LO寄存器的，在E级生成修正启动信号E_fixedstart,送入DMU模块和D_stall阻塞判断</li>
+<li>MDU的新增指令中切记不要犯非阻塞赋值的错误！</li>
+<li>写内存：原料BE内部已有，在BE内部修改，外部mips不动；原料BE没有，在mips中修改，然后替换进BE .data()；条件写内存：在mips对外输出的m_data_byteen中修改，m_data_byteen &#x3D; (条件不满足) ？ 4’b0000 : M_MemByteWrite;</li>
+<li>字节的循环：可以这么写：<br>for (i &#x3D; 0; i &lt; 4; i &#x3D; i + 1) begin<br> inputA[i*8 +: 8]…<br>end</li>
+<li>贴一个掩码的写入改动：<br>wire [31:0] D_bel_mask &#x3D; 32’h0000_00FF &lt;&lt; {D_bel_idx, 3’b000};<br>wire [31:0] D_bel_data &#x3D; (D_fixedRD1 &amp; ~D_bel_mask)<br>                | ({24’b0, D_PCplus8[7:0]} &lt;&lt; {D_bel_idx, 3’b000});</li>
 </ol>
-<hr>
-<h1 id="容器与层次化"><a href="#容器与层次化" class="headerlink" title="容器与层次化"></a>容器与层次化</h1><h2 id="容器"><a href="#容器" class="headerlink" title="容器"></a>容器</h2><ol>
-<li>需要 <code>import java.util.ArrayList</code>（对应）</li>
-<li>ArrayList<br>基本用法：<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="type">ArrayList</span>&lt;Potion&gt; <span class="variable">potions</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;();<span class="comment">//创建</span></span><br><span class="line">potions.add(potion1);<span class="comment">//加入一个元素</span></span><br><span class="line">potions.set(<span class="number">1</span>, potion2);<span class="comment">//修改下标为1的元素</span></span><br><span class="line"><span class="type">Potion</span> <span class="variable">potion</span> <span class="operator">=</span> potions.gets(i);<span class="comment">//访问下标为i的元素</span></span><br><span class="line">potions.contains(<span class="string">&quot;A&quot;</span>);<span class="comment">//是否包含某元素</span></span><br><span class="line"><span class="type">int</span> <span class="variable">size</span> <span class="operator">=</span> potions.size();<span class="comment">//大小</span></span><br><span class="line"><span class="keyword">for</span> (Potion item : potions)&#123;</span><br><span class="line">   <span class="comment">//遍历</span></span><br><span class="line">&#125;</span><br><span class="line">potions.remove(i);<span class="comment">//删除</span></span><br><span class="line">potions.clear();<span class="comment">//清空所有</span></span><br></pre></td></tr></table></figure></li>
-<li>HashMap<br>存储无序<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="type">HashMap</span>&lt;String, Item&gt; <span class="variable">items</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">HashMap</span>&lt;&gt;();</span><br><span class="line"><span class="comment">//&lt;Key, Value&gt;</span></span><br><span class="line">items.put(item1.getId(), item1);<span class="comment">//加入，用的是*put*</span></span><br><span class="line">items.get(item1.getId());<span class="comment">//访问key值对应的value</span></span><br><span class="line">items.containsKey(item1.getId());<span class="comment">//检查是否存在key对应的映射关系</span></span><br><span class="line">items.containsValue(item2);<span class="comment">//检查是否存在value对应的映射关系</span></span><br><span class="line">items.size();</span><br><span class="line"><span class="keyword">for</span> (String key : items.keySet()) &#123; <span class="comment">// keySet 可以获取所有 key 组成的集合</span></span><br><span class="line">      </span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">for</span> (Item value : items.values()) &#123; <span class="comment">// values 可以获取所有 value 组成的集合</span></span><br><span class="line"></span><br><span class="line">&#125;</span><br><span class="line">items.remove(item1.getId());<span class="comment">//删除一个映射关系</span></span><br><span class="line">items.remove(item2.getId(), item2);<span class="comment">//删除一个键值对；仅当该 key 当前映射到该 value 时才能删除</span></span><br></pre></td></tr></table></figure></li>
-<li>HashSet<br>本质是只保存key的HashMap<figure class="highlight java"><table><tr><td class="code"><pre><span class="line"><span class="type">HashSet</span>&lt;Item&gt; <span class="variable">items</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">HashSet</span>&lt;&gt;();</span><br><span class="line">items.add(item1);</span><br><span class="line">items.contains(item1);</span><br><span class="line">size(); remove();</span><br></pre></td></tr></table></figure></li>
-</ol>
-<h2 id="层次化对象管理"><a href="#层次化对象管理" class="headerlink" title="层次化对象管理"></a>层次化对象管理</h2><ol>
-<li>组合关系<br>多个对象组合形成一个更大的对象；这是一种整体与部分的关系</li>
-<li>聚合关系<br>相互独立，弱关联</li>
-</ol>
-<hr>
-<h1 id="设计模式"><a href="#设计模式" class="headerlink" title="设计模式"></a>设计模式</h1><ol>
-<li>工厂模式<ol>
-<li>简单工厂模式<br>定义一个类（工厂）负责创建其他类的实例；由产品抽象父类Product，具体产品ProductA，工厂类Factory：public static Product create(String type)构成；</li>
-<li>工厂方法模式<br>定义一个用于创建对象的接口，让具体工厂子类决定实例化哪个产品类；构成：工厂接口 Factory，具体工厂 FactoryA</li>
-<li>抽象工厂模式<br>提供创建一组相关产品（产品族）的接口；构成：产品族，工厂接口 Factory：声明多个创建方法，具体工厂</li>
-</ol>
-</li>
-<li>观察者模式<br>被观察者Subject，需维护观察者列表，增删观察者，事件触发时发出通知；观察者Observer，提供响应方法，收到通知后响应<br>定义被观察者和观察者接口；具体实现类实现接口；</li>
-</ol>
-<hr>
-<h1 id="递归下降"><a href="#递归下降" class="headerlink" title="递归下降"></a>递归下降</h1><ol>
-<li>词法分析Lexer<br>把Expr拆成Token，一般有peek(), next()方法</li>
-<li>语法分析Parser<br>以下内容来自指导书<figure class="highlight java"><table><tr><td class="code"><pre><span class="line">parseExpr:</span><br><span class="line"> 新建一个Term的容器T</span><br><span class="line"> 调用parseTerm获得一个项t</span><br><span class="line"> T中加上parseTerm返回的项t</span><br><span class="line"> <span class="keyword">while</span> 当前token是+:</span><br><span class="line">     跳过当前token(+)</span><br><span class="line">     调用parseTerm获得一个项t</span><br><span class="line">     T中加上parseTerm返回的项t</span><br><span class="line"> 利用T生成一个新的Expr e</span><br><span class="line"> 返回e</span><br><span class="line"></span><br><span class="line"> parseTerm:</span><br><span class="line"> 新建一个Factor的容器F</span><br><span class="line"> 调用parseFactor获得一个因子f</span><br><span class="line"> F中加上parseFactor返回的因子f</span><br><span class="line"> <span class="keyword">while</span> 当前token是*:</span><br><span class="line">     跳过当前token(*)</span><br><span class="line">     调用parseFactor获得一个因子f</span><br><span class="line">     F中加上parseFactor返回的因子f</span><br><span class="line"> 利用F生成一个新的Term t</span><br><span class="line"> 返回t</span><br><span class="line"></span><br><span class="line"> parseFactor:</span><br><span class="line"> 检查当前的token是否是i</span><br><span class="line"> 跳过当前的token(i)</span><br><span class="line"> 利用i生成一个新的Factor f</span><br><span class="line"> 返回f</span><br><span class="line"></span><br><span class="line"> parseFactor:</span><br><span class="line"> 检查当前的token是否是i</span><br><span class="line"> <span class="keyword">if</span> 真:</span><br><span class="line">     跳过当前的token(i)</span><br><span class="line">     利用i生成一个新的Factor f</span><br><span class="line">     返回f</span><br><span class="line"> <span class="keyword">if</span> 假，说明是(表达式):</span><br><span class="line">     跳过当前token(<span class="string">&#x27;(&#x27;</span>)</span><br><span class="line">     调用parseExpr获得一个表达式e</span><br><span class="line">     利用e生成因子f</span><br><span class="line">     跳过当前token(<span class="string">&#x27;)&#x27;</span>)</span><br><span class="line">     返回f</span><br></pre></td></tr></table></figure></li>
-</ol>
-<hr>
-<p>参考：OOpre指导书</p>
 ]]></content>
   </entry>
   <entry>
@@ -1476,20 +1476,89 @@
 <p>看仿真：第一条 Cause&#x3D;4；注意 handler 的 +4 会让 PC&#x3D;0x3005 再次未对齐，本用例只观察首拍，或让 handler 在 4 号异常时把 EPC 对齐到 0x3008。</p>
 <h2 id="程序-5：加指令测试模板（以-withdraw-为例）"><a href="#程序-5：加指令测试模板（以-withdraw-为例）" class="headerlink" title="程序 5：加指令测试模板（以 withdraw 为例）"></a>程序 5：加指令测试模板（以 withdraw 为例）</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">0x3000  ori $1, $0, 0x100</span><br><span class="line">0x3004  sw  $1, 0x200($0)       // 旧值</span><br><span class="line">0x3008  ori $1, $0, 9</span><br><span class="line">0x300c  sw  $1, 0x200($0)       // 新值, 同时记录 (0x200, 旧值)</span><br><span class="line">0x3010  lw  $2, 0x200($0)       // 期望 9</span><br><span class="line">0x3014  withdraw                // 期望恢复旧值并消费历史</span><br><span class="line">0x3018  lw  $3, 0x200($0)       // 期望旧值</span><br><span class="line">0x301c  withdraw                // 无历史: 无操作、不产生异常</span><br><span class="line">0x3020  ori $4, $0, 0x0100</span><br><span class="line">0x3024  mtc0 $4, $19           // DomainHi = 0x100</span><br><span class="line">0x3028  sw  $1, 0x200($0)       // 重建历史</span><br><span class="line">0x302c  withdraw                // 域失败: 期望 Cause=5, 历史保留</span><br></pre></td></tr></table></figure>
 <p>看仿真：0x3010 读到 9；0x3018 读到旧值；0x302c 之后 Cause&#x3D;5 且 DM[0x200] 不变。</p>
-<p>加任何新指令都照这个模板：先测正常路径（结果写对），再测异常路径（Cause 对、副作用没发生），最后测边界（无历史&#x2F;域空&#x2F;地址端值）。</p>
-]]></content>
-  </entry>
-  <entry>
-    <title>并查集</title>
-    <url>/czyyy_nlw/2026/11/15/%E5%B9%B6%E6%9F%A5%E9%9B%86/</url>
-    <content><![CDATA[<h1 id="并查集"><a href="#并查集" class="headerlink" title="并查集"></a>并查集</h1><hr>
-<h1 id="原理"><a href="#原理" class="headerlink" title="原理"></a>原理</h1><ol>
-<li>一开始每个元素都有自己的集合，这个集合只有自己这个元素</li>
-<li><code>int find(i)</code> 查找i所在的集合的代表元素</li>
-<li><code>bool isSameSet(a, b)</code> 判断a, b是否在同一个集合里</li>
-<li><code>void union(a, b)</code> 将a, b 所在的集合合并</li>
+<h2 id="加任何新指令都照这个模板：先测正常路径（结果写对），再测异常路径（Cause-对、副作用没发生），最后测边界（无历史-域空-地址端值）。"><a href="#加任何新指令都照这个模板：先测正常路径（结果写对），再测异常路径（Cause-对、副作用没发生），最后测边界（无历史-域空-地址端值）。" class="headerlink" title="加任何新指令都照这个模板：先测正常路径（结果写对），再测异常路径（Cause 对、副作用没发生），最后测边界（无历史&#x2F;域空&#x2F;地址端值）。"></a>加任何新指令都照这个模板：先测正常路径（结果写对），再测异常路径（Cause 对、副作用没发生），最后测边界（无历史&#x2F;域空&#x2F;地址端值）。</h2><h1 id="新增异常"><a href="#新增异常" class="headerlink" title="新增异常"></a>新增异常</h1><ol>
+<li>关于异常的五个细节：<ol>
+<li>判定时机：在F、D、E、M哪一级发现？</li>
+<li>状态：需要存东西吗？在CP0 内部加寄存器、位？</li>
+<li>副作用：写GRF？ 写DM？</li>
+<li>异常报号：报几号？</li>
+<li>时序：配置竞争？D_stall 记录消费？</li>
 </ol>
-<h1 id="代码实现"><a href="#代码实现" class="headerlink" title="代码实现"></a>代码实现</h1><figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line">vector&lt;<span class="type">int</span>&gt; father;</span><br><span class="line">vector&lt;<span class="type">int</span>&gt; size;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">build</span><span class="params">()</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">find</span><span class="params">(<span class="type">int</span> i)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">if</span> (i != father[i]) &#123;   </span><br><span class="line">        father[i] = <span class="built_in">find</span>(father[i]);    <span class="comment">//递归 + 扁平化</span></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> father[i];</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">bool</span> <span class="title">isSameSet</span><span class="params">(<span class="type">int</span> x, <span class="type">int</span> y)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">find</span>(x) == <span class="built_in">find</span>(y);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">union</span><span class="params">(<span class="type">int</span> x, <span class="type">int</span> y)</span> </span>&#123;</span><br><span class="line">    <span class="type">int</span> fx = <span class="built_in">find</span>(x);</span><br><span class="line">    <span class="type">int</span> fy = <span class="built_in">find</span>(y);</span><br><span class="line">    <span class="keyword">if</span> (fx != fy) &#123; <span class="comment">//小挂大优化</span></span><br><span class="line">        <span class="keyword">if</span> (size[fx] &gt;= size[fy]) &#123;</span><br><span class="line">            father[fy] = fx;</span><br><span class="line">            size[fx] += size[fy];</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">else</span> &#123;</span><br><span class="line">            father[fx] = fy;</span><br><span class="line">            size[fy] += size[fx];</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>]]></content>
+</li>
+<li>暂且分为四种骨架<ol>
+<li>纯判定类： 直接在相应级加上异常码即可</li>
+<li>判定+配置类： 在CP0内根据要求新增寄存器和相应复位读写；在判定级元件种加入判定函数，加入异常码；配置竞争：D_stall_cpz &#x3D; (E_type &#x3D;&#x3D; &#96;MTCZ) &amp;&amp; (E_rd &#x3D;&#x3D; 5’d18 || E_rd &#x3D;&#x3D; 5’d19)</li>
+<li>状态+提交事件类： 这里以withdraw为例；核心是两个提交事件，记录——某类普通指令成功提交时把地址和旧值存进CP0新增的状态寄存器并置有效位，消费——新指令成功提交时有效则按记录恢复并清有效位，无效则只报异常、保留状态；写口在“消费写回”和“正常写”之间三选一，新指令自己不能触发记录；配置竞争用D_stall_cpz 解决，异常、中断、eret 不清状态。</li>
+<li>写结果类： 这里以addu为例；Controller加译码和写回控制，ALU里加运算，转发链的A3要覆盖新类型，结果写没写对要单独看。</li>
+</ol>
+</li>
+<li>异常码表<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>名称</th>
+<th>含义</th>
+<th>判定级</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>Int</td>
+<td>外部中断（Timer、中断发生器）</td>
+<td>M（CP0）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>AdEL</td>
+<td>取指或读数据地址错误：未对齐、越界、地址加法溢出</td>
+<td>F、E</td>
+</tr>
+<tr>
+<td>5</td>
+<td>AdES</td>
+<td>写数据地址错误：未对齐、越界、溢出、写只读区、写 Timer Count</td>
+<td>E</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Syscall</td>
+<td>系统调用</td>
+<td>D</td>
+</tr>
+<tr>
+<td>10</td>
+<td>RI</td>
+<td>未知指令</td>
+<td>D</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Ov</td>
+<td>算术溢出</td>
+<td>E</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Trap</td>
+<td>条件陷阱，如 tltiu</td>
+<td>D</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Watch</td>
+<td>监视点命中，IMWatch、DMWatch</td>
+<td>F、E</td>
+</tr>
+<tr>
+<td>0~12 是课程规定的异常，13、23 是练习题新增的；同一条指令有多个异常时取较小编号。</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+</li>
+</ol>
+]]></content>
   </entry>
   <entry>
     <title>Learn Markdown</title>
@@ -1597,6 +1666,41 @@
 ]]></content>
   </entry>
   <entry>
+    <title>归并分治</title>
+    <url>/czyyy_nlw/2026/11/25/%E5%BD%92%E5%B9%B6%E5%88%86%E6%B2%BB/</url>
+    <content><![CDATA[<h1 id="原理"><a href="#原理" class="headerlink" title="原理"></a>原理</h1><p>1. </p>
+]]></content>
+  </entry>
+  <entry>
+    <title>奶蛙游戏合集</title>
+    <url>/czyyy_nlw/2026/10/20/%E5%A5%B6%E5%A8%83%E6%B8%B8%E6%88%8F/</url>
+    <content><![CDATA[<ol>
+<li><a href="https://milkyfrog.com/">奶蛙狂笑</a></li>
+<li><a href="https://milkyfrog.com/hecheng">合成大奶蛙</a></li>
+<li><a href="https://milkyfrog.com/shenpao">奶蛙神跑</a></li>
+<li><a href="https://milkyfrog.com/yumaoqiu">奶蛙羽毛球</a></li>
+<li><a href="https://milkyfrog.com/jump">奶蛙jump</a></li>
+<li><a href="https://milkyfrog.com/shenlong">召唤神龙</a></li>
+<li><a href="https://milkyfrog.com/fangpi">奶蛙放屁</a></li>
+<li><a href="https://milkyfrog.com/zhua">抓奶蛙</a></li>
+<li><a href="https://milkyfrog.com/tanchiwa">奶蛙贪吃蛙</a></li>
+<li><a href="https://milkyfrog.com/2048">奶蛙2048超级版</a></li>
+<li><a href="https://milkyfrog.com/wuziqi">奶蛙五子棋</a></li>
+<li><a href="https://milkyfrog.com/nailegewa">奶了个蛙</a></li>
+<li><a href="https://milkyfrog.com/tiao">奶蛙一跳</a></li>
+<li><a href="https://milkyfrog.com/douluo">奶斗罗</a></li>
+<li><a href="https://milkyfrog.com/yanse">奶蛙颜色大挑战</a></li>
+<li><a href="https://milkyfrog.com/lvxing">旅行奶蛙</a></li>
+<li><a href="https://milkyfrog.com/kuaipao">奶蛙快跑</a></li>
+<li><a href="https://milkyfrog.com/gongchang">奶蛙工厂</a></li>
+<li><a href="https://milkyfrog.com/jiewu">奶蛙街舞</a></li>
+<li><a href="https://milkyfrog.com/gugupeng">奶蛙鼓鼓碰</a></li>
+<li><a href="https://milkyfrog.com/xiaoxiaole">奶蛙消消乐</a></li>
+<li><a href="https://milkyfrog.com/xiaowo">奶蛙的小窝</a><br><a href="https://milkyfrog.com/games">更多奶蛙游戏</a></li>
+</ol>
+]]></content>
+  </entry>
+  <entry>
     <title>learn Python</title>
     <url>/czyyy_nlw/2026/11/03/python/</url>
     <content><![CDATA[<h1 id="与C的区别"><a href="#与C的区别" class="headerlink" title="与C的区别"></a>与C的区别</h1><ol>
@@ -1637,12 +1741,12 @@
      data-hbe-format="4"
      data-wpm="密码错误，请重新输入。"
      data-whm="抱歉，这篇内容无法通过验证。"
-     data-salt="b7ad4bd06ad78819de139d0052c3ad8052e5f925347621a7ad15292d0f22638c"
-     data-nonce="5cb6437ee10ead8c27de9417"
+     data-salt="efea52a2d5e1988377f975c48b162e34ba712d48f9efb7280b0d1ba812050a8d"
+     data-nonce="2113c45632d50652bf7045e0"
      data-kdf-iterations="250000"
      data-auto-save="false">
   <script id="hbeData" type="hbeData">
-    0ec885063f6dd69e0c26752e6eb55d1e57aa200c8e875add5a0eae14259296041141b25b24164464bc1acef633976f605c223bdc4513ba902b1253256cf9025a3142fc6f232c665bf4569d3bad5c8074f88ba97f50c89b341382325680c5c7efeb9561eb4533cea075a381b1787612563a7e3f50d7fae4f0140da37f2c9d682bd8293df433a6934e0936ec1649381838dd9b42d5835f625abfca3f83ab13a8c367f7d9de9ecdf029d68cc1b8ca213adae9f20fa6059bafbdd91eaf3b9e57dd6c4b1741b52068c94c6ec3c873e8c2681b56604daf60024974b25ee4b08250b391a7f329d6d42076259bc40af62d01ed9ee4d685984a3e2af234d3f16eb5ad2560925df5ccdaa5adeb462a6ed4ceaaba8cafa0c692f51e5f9600c26f4348354378c7ec3c072d4d060df6755737b8b7f69d164b267741ac357f225f5c62d4d090b8e58dcc295c5ac4c3e7e78af5c97d8eef895c1cd1d1b43e89e2a02c3d6dc9b8946af3a0b632a0d46d7dcd5f3f73b1a67661e2217ca7bda2fbf8e6088ed9d4a02c7b910f182ebfbf57dce43bd8ffb2c7962fb3618405c4d9ad35027d9bb76e35c3cc101c68bdfd80a6e2e2c41b93f376c12672cdb0cc61eb88f0bf86f5568213e73a94bcee4322c12dd09d862730d5ead05746d8ec36fd26d564914dd94385bf2314250fee197970a61f03b025e95abd39c0a7765a31e25bfcf7c8f4921cb7b1b1a9b57413b718817420ef1cf615c9da14c3d999fb1b900693caaaf3fee4054546304204c5d74466569cae418399f35aecfa04650cebe7515e506dea86c14b48012d64706589f21cfc829edceb597c224db7d104aca19100c7c3a4c5938e62e809157965aa22820df08773438ef9a6a3399eaefdb33ebc782d76eec6ada913f3c58cb9dcc6749a15edde5a5c6926058c2bfff8b8e6f8692454922b04510bf1cc0460c7d7f3d1477c43ab03be2b86e6bf449b08f22828eb5c47e7f38246bafc9e19e1c7c7c0a62bec940929962b27f0c0e2222424eb798adbbadc3c4dc12cf090b82a5a68f986b04812a6cfde6573f5da4a758128e2c527a9e32e1b2de733e1dfcdec9e6834e1ee20a278e0cbf976e5b065db84fb902afac7de977c673b3f3e782ead60bb5220a0d971d48813444a9e82aef497f90f513612f1250a060a0840b3646b380e4c0ef8d5dcc7cccdecc05a363279a2d02f410d49e095bd9102aa9d0f3e9fae5194daa4826e6302d180889aee9ba20bbd22d71ba38c2266614fa224a5e0656a5ab500dcd7d443faf17dd36e68fdf98aba0e0d8c1c7bafa51b3145a855b74133f724e03ad7e329709a731b4142c9616601d754e98c4d9f6c251e41b21d612d5e5ab3e610cfdaa61649404a6f9309c98511a22290d62427d5c4d22e9a54f361e4c0214f2cc182930b318da60226c40b6e266d5ca59708d53a94ed5a3506e8debb95705b710ab13e11dab34d4f10fee1c55a3a3bceb3fb8ba1eed0650909f07b5f25bf452a76a67915978d36dc287122d947973f49ba0a15a280e90dd89c3ab817c778da730664e672b519c4b13bef82e1baba926c2ac3a23493848d70a97cdcc9788ae0ff9c5f7f9647755e332b2d20ae96f16458b31abab9da35efdd4ff9c409e5d4f334d05c36d4578fc357b34f743e6d6ff606f71a7be570afbc29a372ec6bcf91dd1231800abf4404b964218b7bec2c72f9859a8109cbeff224a8c4a360da14ffdefbc29878f26f238920ded4b2a0b8e6c36be90d8a7a9fb24ac8236fffdaecd1998e9de9cc33a2c782ac5b1edebd59ad5346c90b4c7daabee575e489607ebd5e864382c326e1a52272f8320a5510e015ce5fd9121015bda8613673bdcbaf5d5c6cc6685a990394562e8db47a6a05960712c555bee198bbe347a45123bb8bd54a7402b0870c33c8cfd84c093b83b24f3ca1a4553db58a85c5f3da46f088f08a6bbb4fbc2eebfbe295bf7db307047d2d7a42de63ce661fa4ab8722914a8bde920d1f3663dcc37a09b66ba003d04e61630c79397169736d9bc962083df6881bd33bce8092257cac7ae0b6d0147e74c054ee482807dd34060173b72c0cdf56f0024cd6c788c746038aaa3ff522f7199b2f24882a40b483c81ad645a288862d1b43ee97ecb7981e57dbf706a60ebd5fb17286ad590b13b938f04ac1528a30ded9587b418e52cb4d70c7a493beee110a904d5db1acf060caa848512fa5e2e4b94f449daf9582418550cdf1a66aa11b9dc3c6186abc4e2cf028872fe5632f539d067254a47d97adfa2efe3cb219da2a0d32cee469c533b7444f524c4329048fa221e65f2e603eba3c688a219e925a52a0443b49fc3e41819724fbbcfc013d2f1dff3bff6cc04ea9ca07fc7998b75b82acd78cc8527162a1d4db1b7e6484c626216352c21aa724993acc61f89388045b675b5020b6d1bb5d5400add7b32a7bba2493e9c60006a4556a87e53421c4a264ef433619e1f5f4ecb8d77200d0f7c92e98e6cd5a4bd91e1f06a8a6c6728e9f2d26d9fc3b45f2336a481717dfecb61079181a35be02b1a975be1c4a211b01a6eeba9961e7f049c606ad7ef695195cbf29768f7d3d227b8c08bcedf71aebad02175c7b0870a8cc5617103a04dab8e4420b3db51ae244d050907f4aa1a1fa5c208bdf0630b1457ef8ee9ec85d263e6632c91b123bb069d3d04155942fd6edec47255e9e0954c3494b6ba6cf8361c5488c53977ce1007290157362edee0bee8766ceab4e1b43dec5149732f2a1ada98c419b57f02b941b01d1ca341345dec64d787cf1ddacb9bb597c39bc6d7e998ed3cc662cd8041de4792743dba1ea7b132ae01392508784c4e1a3c6b7905d96f1bc2d75e098dd85aad943c01cb3a562da2fac417c52ca4f816a3cfe819c1e3ea4dcaf4e87417a4e0d9e6dd32ced86930828c0377cec023eaa83cf4ca3b8db2b48d3abddfbba19a1f88bd18e99c41899a0fcd0a198bd7376b26e9f2cf0905b941b58d86574264e64be13d7a4b5ed4bfc9abba3497f314efde117897a7c24dcd1200a42bd81e05911aa9bda17c52b160e947dc0ef744590ae98db134d66b74edca684443e5c15f46bd4d92cfdfba9de0b68d6db1b6e5211b0f8d023180c5a779255891e30ffeeda9c1d5437c3ed2c24dd1b4fc191f6b7535c24427944db4aefbf6cf2ee959800445009cbee47347be732a587af1b3070c89efd7f69cd42984c153c1765c0461c193b88e46bdd222966f8fb4f3efcde469eda534c02abfcb383a58110964411f070dfd25a4b1d3aabf8f6282edb9df0a99c4349cf8a148f4d98262606c6c370f79a0697d474481e0945a3cd18231d9fd2e43089e905b18ea5b14a9e1838f841711d0f5cf9b4e45ed8f7ca7bc5ece6dd0d3cf7bd8f73277d74d3101333934799cac26dce316134f9099af40a2379816c8eb62f5ba21237b6094c2d130cc1e54cff75a60f57ded56886fcb4ab3c5610db75c4c03d5e8b620d06c8e443f0e972754caf5b4c30935c384c6833894c8e0bd1aec49824fc7ae7a185ce0ac5c5989e21a71c3bb66d12e13b950bd1274e04b079bb41a7d7b2b796110f82c4e1aea88bf510567035a9eaaf69ab720e45a4a08ddf9bdc951e7b84eedcf31263fb1ccf664a96cc0ebf7b03bd5d45231793e2f1655594ffb62eda5486716ab69ef415a7897ae2cf3eda977b2bd067a7631018ec43ebb91d8f13c0b117db78fc9724334e6f9bece78b3f24ed796e2a9b477bf88d135d0de6ba4e996bca321b37b3dd09f38c364d357be3d7883b8d8bbe0c6e7fdbcb79ea7349e7fc12809aed5ba10d8cf441cc4a4bbc776816a373815764f59b381a8331a94d2e26f49c30a5f5bd61d1fc002feb7d78410b2c98cc5d58eeafedfd9eda25e7ca7accd38a5ad8f2332d66218a9e72b8
+    030ed66a3ee0be89cc6d00719ae3858454f0097c1fb7d9ff02a798ff66a0a1a02be5dbe96dd541b73a1a99788814cb0a748e209ed4141395b6bce36b7c4b32806e30c9825e194516ab99f56631fa3dc55fc408b0fe438927d7806096d450a81be5e7a6abc8e797099f2859935299a46170cbc7ed3af677a1e6f93186373671072a7ec6a369fffa9d1e1a1a5743e8181e4e565c02ea4476ce8d77417e985825556d5fac6458c0d414941183e7eb067411daf55fc9bf4468ef1b908d431f4869d945dd80443b16f80e556140d2380496ccf8cab78a4bc5024c9d4cc06ed9bcf9114036fec28537a9b591daf6aa9439efc090294bde771deaf67288d2ad4453706bf9b6c496c92f5d6f235f608e1253b5ef3c930f93a98273d392a26777a80db5981e5b7d1c76aa0805869a082a472f5478f0acbb5ea235bf5ef826eb549976a47592810eebf9e73ac5ee2751d9c9f87e001313a95f92b45598ab51877447121251e0b1c2d3ac5087e079b69104b8ead774a914b02a1f5b12d4d3b574f1f93df2aab2c84ed0e5f63b41ad523ba5cf9e0a7c27f1f6ae715cc92238d22c2d2e31a496ff04de671ee7baedb3c5fdf9472016d55628928e5b6d89e57936023e99972512052a4a91bb240a11da4380cfaba28587e599ab3613e36a3cabe9ab08d95ea30687d42d344a4d0548a7dc1915b08c0780cd61a8344551a7e62de41b8e5a5dc93a067f4f8cb89811aade59600e132c10d7e3a87598b08881161981454546715f8b55d554973acfa61abc97bfa374108651dbd4a2427c0ffffcf2affbba0ff25186d62f8eff0370349927bd2199f94b33aca86b32f70d67a46e850f6cfaa47b784ab77e4658f139ca8b0d27ff27983f665d0fc121980970fe87d1adb573d40c6311f7ae7404af6dc77d3725864061762507eaef2acb1e98f802785e621aee0d3a58b9f2293d4591e220d724d869ffb8f4d387ec96d3025f5813676f6bcfc1d89943ff530adafe1605700773eb99e97c8cc2646c0a26613a9f99f79f59a1f534fffcf4c806d2f1a4d8fd4a4c4519282263e7354819c091795deeac2d131b829463dd2e3eeb84271318c9b7f7799cd49f618fdb5f1289837d18cd0c40700fb55a404d17e9698ae5a9d7cbcec35e16aee88463de899e080b45091894aab30d2830d1c070fb1a4e0b362658cd5ded17493f66bfefee3cbe597d0da2a0c7dcf47eb4efdcc87a5dc10fcdb19f4042600f069c0359942655074a2269932600ddfa5d4f8a7c4c0bb6815b69113917ac82aeef812e4e387661d9cfd1389961b19257959156a6f9509a1aa9260690d752c642854b6c2ac59d2b6a22c1c8204ea78ccd8c7840e32d7a5ba03ec69e8e693296fa914db845a77e430d30e0fe40b4f07883226f5cae72e9e1d0b533e4d21d15d6dd2f78d1596249f5291124b6a272eff539ed88540579a01ebbbd863665a43197da97928977ade2ee5326bb57dd59b01b7c11ea96db08192ab1fa9b5d419229f505ef54ceb7236d7f4846994f1fd7cde725b8675bcc27f5511e8a26a43f367e59aeeeb5ec7455d8d2811f17a639f7f823860e40ac234072a17d0adddee9ae5a4ed18b0a3713a5901e705af319869f5fa983c7e9d81714f8860c7994688704e7dd3d4d61ad8378c789e13577af9c458779c6283b5c767652ec4e81e79091d03b9d8cb446b32661090d5a777d3f44bc973e02ef315739df684c2727222faeaae398536fd86b2182a5a5d5e10bb18f32cf7a82dcb2f8225a2cf974073cecf42ae829579f5be2db64856c03185ae59ac8e7bf6b09fe309f85647657bb84abd638d437032b2d36aba48b5090c69e615c89cf3b4a5802f1297c6c0dc91bbeb65432268d34d7856fe0977304032353d5ef53d87999610783ad8965218e7743bb70ced3964544650b3f25d0f36d4186a1ce37db06ff9570c1d08c72e4c7b6bbe43bb32b868f6233ba99c5abc37abdb5108e5934742905a46daa966e7e5e48548d0a71537f98f1d3db7f9ec2428bcc175cc22f3c54bd0a5f90dd4971dd7f10e0f250e8715fd55cb7695302d3240e9670d74599ec59925d7f07f7bf2cf030f5fb8cef422c1421d1aa8954275a52b0879fc8609f52e33ce5a2c3728c8a2a7eee1d6617c70d48843b58b778f85db08689eb1889ccf46b4673f0fc29d40ad6d74280421abaa2d44a33bf0b7a821090e5a4804273de7c42b360d24c8ade1fa1e68c465ec03d098b832224402a73a7c9cad7e0072453500d5c85c0571af62d49a35efdde69ddba5f530db2e212c7cda260a05af14c4bfe273c1cbc77600bd5ee909bde98fbdf6537248944a3bd36cbe793ccaef0e0ae0d775540346ba7e63f6c920299a04fa2a48b32c10552b19a56dde9238f51beeb5b237a986894ad6798c35acf4f288bd72fe163d837218e644418b43690066eddd0b9e78a88ed590d8a3fb147fce271fb99518984b58a0a7b668abf321aada9512e11609e913fb8429f14172c7e97b2003ff93f480860484def21f2ddba96ab906f6dad419c50a46898891824217a47c1933336d5a9a4fdec5292751525b79646dfe4338d77879db3379da4d01e94edf9020cf381195b6566f59d50f5db6d49d74330cca3e48dfef82d48acf8b6f9916da80d9947247effdfa1fa08c589db460774e06b85f38493585a29fdcf67f3f656e14ad812654e1ca8136b8edc49867238cccc1c791610ce86e086b6f795219b92c27b80a77edd75f780a99422cb1b56eccca9d676e7b07d53cfdbc341628e22fd159437a55f67b40887b07d4a3401d809dcab9d081f24cea922a9d6545cf3196cde784bd59cab1fcb248598b45bd99422a270da27b80ae36817bf42f8a870d3251fbf9e768705ee7c39e521f58a7b5faedf19a0278c1e7c5f1a429e88a8c269527dfe23a2e7b57d355f59818fe9332f8fd87f55e01254f3326ae8585598c834a18652e1a326b49bf79e18df8772694e39ed702a082dff92450db095dffbe7dcdb44022fb6dc510656dc40e063be1917f52c96cb81a4bf8a2ffddef0b80c32e41c7be7718660f9d55d103d01c4ceb66d10a78b77db13b269a61c828b688f4ee39af5fc4fd6c68b0e55af02d0e6267c24f9a3f4922c670d7b41fa9f0f562d7cfe29bf583bb69d9aa3962cdade3cba73e060d168484fca9c816626bcce08317a3a746b90eb5a8610a8ea5b89c15bd744b09f484736e00b9889e35eebee4f601d4bf548f68b2dcc555abb84d1459e36bc131d80b26fba23e6f289d3f6d4aec81594ce2fc9815c0baeb3aa86b0cd82e87c210492fd2dee3a2fcc0a375fee862b9d473009f0fe70e49168a8ce54d7bf1af7bf4979f36e399cf974882b831e2f1574a319e80cc38cd88bb33e5b14094d5ce2c09da57a0cfcf985d8568faf620a71c2e5e7c97698c7594b2bfc50d7d955a384888a22170dbfc2e3fad0d74214871e00354a6195cc6c0c5b63fa7fb7e6be40448e209edda1e4733cd963b1d33ded2ac13b0fe8e6b66cfc96b477c8c54d1dd42394e073192ded51fb75d149e9e0a3a82cd6052ff25e2e0b93976afbca03963b45108c0ec5915eb2ba25ac3c04c166b98d3e1662bb4644e5a6caea0eb145583afe9b6cd6733e6769240e82ca208de2e521fda36c296f0e9480e3e5da53a2ae9637bbb3da763c6361e9367402e8fdceb9a0f669d8d402d84a1b37a1452d44e4715fea3d5bc1e233384c837bc0a9dbea34eca267a966b9ded54bbb76b92c5ac8326c196b8595c0ec97fb6a176112a496479331371d3c2fd3e1016ff83215946d460fac96b8773dccb628670c3c1e4f4a418665bdf0422035b17829e110c854b8a05dfd657ec50eb746bc92bfea2bd45795975a7cf1cba7448c150404a8634db229e8f63cb2ac5bc41087bce31681
   </script>
   <div class="hbe hbe-content">
     <form id="hbeForm" class="hbe hbe-form">
@@ -1660,68 +1764,16 @@
 <script data-pjax src="/czyyy_nlw/lib/hbe.a3b9f59caa.js"></script><link href="/czyyy_nlw/css/hbe.style.css" rel="stylesheet" type="text/css">]]></content>
   </entry>
   <entry>
-    <title>爱有万分之一甜</title>
-    <url>/czyyy_nlw/2026/10/21/%E7%88%B1%E6%9C%89%E4%B8%87%E5%88%86%E4%B9%8B%E4%B8%80%E7%94%9C/</url>
-    <content><![CDATA[<div class="hbe hbe-container" id="hexo-blog-encrypt"
-     data-hbe-format="4"
-     data-wpm="密码错误，请重新输入。"
-     data-whm="抱歉，这篇内容无法通过验证。"
-     data-salt="1115c3d95914d031af18acace368a4d59ac687fc376d06731a77f7ed5f32b248"
-     data-nonce="7ca1f2f522b117306be55954"
-     data-kdf-iterations="250000"
-     data-auto-save="false">
-  <script id="hbeData" type="hbeData">
-    2727e71bff9595632a5d0dc6fa2eb99e0eaa3170d09931501e6975a3b0090d2d9946e9df5e4cee06702b45a92a21861819683764e94f3503cb875e71b989d72f70c34f1da49ca4f192f08cf3d66f3096850b0850728769929f5eef87228ba8e12a7d7eec3c6dadd3b69db953dbb68bf2d6c3b1d612bedcea96215910954ead1a143ad003c64d89b77494c3bd9ff6e62d3c48504bf113ab0feb6fc9c03281c84b674796db4ef0e6e41d3dd043067df8622dedce3f37a7c9efa90c0583cfa65872c8887d13deed475451d1441a0c4e74da9ba5765a3c020751f8528c84cf121c856e8b62583be69e43276343ef333fbe0c743424b570c668245f81092b4f658deb2c0087f7f839ae6adae1c0dcab045a81780a6c06488fa57496a49be6f092f855fe09e7f86d5ce76bbd99f3befcf9d2af22258a668a53f0921a2f985a485629adb4d6dd2417c605951c3217767d7646d75f9b558c4a6132fcf1df0452712d08054aeeaa202441df4196e010b207caf40cc569a280a5f109160b63e812167a8e418df7e4c751a382865332e0df2945c409fcc32ae518397b0b636c4bff9eb060e77ffd75fb752dc785a5a221bdb559c0358b927dad1a647c3c83ce9e209c3e780a1f093681c03f5038d56466134fdd1d8ad9dfadf8e72e4dc235a4f8817e26007dc7905ae623cf2b8eb1bd43eacd53ac61b94c75ab42bc4b37492ebe5d5b97696032f3cc53395c6de767678702bc972c8cd63d2b0d9f0f7b573f5435c1461a8c062bca97e24d4946f670cef9c56348778bcfef408ac2b21e5cdb66fe272d2843b8bc696a7b6bb5da1e2d59c9d468e6518aa638c8000d609fa8447b15c0ee789a1857859172bf4abae36958735bb7227432fc9e105cc7a40e110f2e864549c487dd1994de0ce627c161d174cb1b052d16d5db6cda11561a1d6ce2b665bd7316f340d4595a87dfe97f01397613f1eccd0d56192c62f7cac81e1b345ba7f62addbec3f5faa7bcce04b7fca2c6883f89ca4a10ee7ff63c41dde8a46f696d3464c923aa24bf475bf497aa6ed12b5472f1d998134325d871509923dc4349208844a69595bfa3189800bbb2c056298d90fe66c9706d5d653f0ad3d43754bd190ae4995dadf8dd7695112de2ecdac67bb1a3f5c1bdc8a36e5541ed11c7cd5ada5a689f8c1adc80a90ce7ff86431e231baf42cc678a3887951fd14f953c71802405e6a09f6e37a2a9e5d61d23f479432446c22395959c09610a90d538d759e3d1370fbf277346733a695264cb8decbda73a667f9c65448aa48fe21d32f836ff7026e454742e5530dad66ccfe4589ebb66aacd1703be3763a36e955ad7b24f9f9b06f922c82c01cc625dcd270fc005d73511d4b371793c5bcd98c27a6f61ac7aba174924eaf6cee644c18c44ef125352cc37d1d2fdc0c13ff57f32adf4bf795db4f9323dad1fd1647f131d6b87b1013b12e0399f2342754c1069fc974b5d7b798fb068224ee66a7c27427f6e9eac3d4ce3b23f1089184fe10cc2970c2796e58af3ed03d560283ed0eb38389a76aac191629b9b82496883c0158ebb72e9a9d85aa45772884c30f5a04b677e4bf4f2fe703f82fab4a5716a963d03f5afabee4753aee61ff1bcdc2466d0ab38637d74bb5bae83e9f920cc73fb3c740c9654628cfcac893b1001eb3c07c524c2d8e54db4383930cf3903e2b9feca1d4af14e7c89bef78c70d62ed405a415cc8295d578d25dd526ef59bc74094a605e79c75fdb2162ba32f0ee8d30737bf7d7f105fe89e044081a4867a20b409cccf19c8ae24440c534d536952d2f66f4d63af36086176565fc53b7058a2152ffd34bf3fdc727fd72224e9328fa5d8fe7fa622da4e07ebce54517ef8ab53d07eb197260ad12b0ac2baab76c716f87296264c206a18b210b8e071b2a0b16fba971bc265c312fd197db70fcd7ec29776d92f4b71c84b1f028aef39af4e42ed61e6c31ef8013153491028066e4dd8fbf5a3eb14300406c1d78d796039c2ddee9c883128d569eb6722d14e748159a2faac78e2a883276af54678892c562fe9aa9eacaea9aa376bd30ecb6bf49e56193428e2152c0d4a73bfe8d53940bb64ac5d8c8bace33c798ebb9c274af287c59c236ff93dee46ef04cf3c30054ccb73c143c56a33d4fd328c23bbcb4a4eb3a35c627ab7a482f7274d0ee5a8f21486429cbdf9e9ed24a96184a64bdb41b242621b590b2b84d4d577881a1dfecd412a05ab2d4ca0e844f0a9639fb56a08e5ed5651ba4b7b8b4129e25910321de8232ec99dcbed25dd73421da349bd241b00baf989a575d73154cbffaf145aacab90ddeecc2228e49d810db06bf24c546285532e74911b53f37d654fdae60a80ae67c4f5e9cf834b720cfe04052981f241439b75821c69d2e0f630b7f07dff2c55082e1814bdc8dfb5e47117e37ca124e266e22557ab76fbde4eb22019c80c91ad38687c8e96be4dd68d49edff833af642e812697c34c89be24e26b0ae16a870d74fdf0f28d845088ec698a993c596a119f3759ad8f1407004355b68908ee3bfb2c52c31daed147cb266a9543ff5cabc77cf20dda01bb57bd45dbe3a91cde173d38487492de4b19889de10d180fea96c60202735aeb77cf65288e8184446f029d44b23d8796467367275dc607bc17a2a1f3efdfc344c0001029b13975a06df6bbed7f9e04c05e8af59df9f3c760b6b7830fab7815f52de2ddc742bfc3a4623d906ad9a0dcc83961310630ae031564cced8b2a3e1f5217664ac35669f50e4047ceda356ef5e1b70e6eceeb80ed440f9091243dcd8fb956791de7a269c3da4b6f5eef8e70369fc724ae7d964e3a59021853012361867c63874159f41e40d230a8ad11f4ec58b0727023ddc7cf78c886d22d9ae35432a29e367f29621f6ab18fc8ec517d910a78e726f080c0d83c49c09f9fdf7b36aa37842800e934048ca21d52887564690af9fe7fb0c7a6613bd5f7aafdd4819dab9a7adcfc76c69ddca16c09f11acf7be39491f58e62
-  </script>
-  <div class="hbe hbe-content">
-    <form id="hbeForm" class="hbe hbe-form">
-      <div class="hbe hbe-input hbe-input-default">
-      <input class="hbe hbe-input-field hbe-input-field-default" type="password" id="hbePass">
-      <label class="hbe hbe-input-label hbe-input-label-default" for="hbePass">
-        <span class="hbe hbe-input-label-content hbe-input-label-content-default">请输入访问密码</span>
-      </label>
-    </div>
-      <button class="hbe hbe-button" type="submit">解密</button>
-      <div class="hbe hbe-error" role="alert" aria-live="polite"></div>
-    </form>
-  </div>
-</div>
-<script data-pjax src="/czyyy_nlw/lib/hbe.a3b9f59caa.js"></script><link href="/czyyy_nlw/css/hbe.style.css" rel="stylesheet" type="text/css">]]></content>
-  </entry>
-  <entry>
-    <title>奶蛙游戏合集</title>
-    <url>/czyyy_nlw/2026/10/20/%E5%A5%B6%E5%A8%83%E6%B8%B8%E6%88%8F/</url>
-    <content><![CDATA[<ol>
-<li><a href="https://milkyfrog.com/">奶蛙狂笑</a></li>
-<li><a href="https://milkyfrog.com/hecheng">合成大奶蛙</a></li>
-<li><a href="https://milkyfrog.com/shenpao">奶蛙神跑</a></li>
-<li><a href="https://milkyfrog.com/yumaoqiu">奶蛙羽毛球</a></li>
-<li><a href="https://milkyfrog.com/jump">奶蛙jump</a></li>
-<li><a href="https://milkyfrog.com/shenlong">召唤神龙</a></li>
-<li><a href="https://milkyfrog.com/fangpi">奶蛙放屁</a></li>
-<li><a href="https://milkyfrog.com/zhua">抓奶蛙</a></li>
-<li><a href="https://milkyfrog.com/tanchiwa">奶蛙贪吃蛙</a></li>
-<li><a href="https://milkyfrog.com/2048">奶蛙2048超级版</a></li>
-<li><a href="https://milkyfrog.com/wuziqi">奶蛙五子棋</a></li>
-<li><a href="https://milkyfrog.com/nailegewa">奶了个蛙</a></li>
-<li><a href="https://milkyfrog.com/tiao">奶蛙一跳</a></li>
-<li><a href="https://milkyfrog.com/douluo">奶斗罗</a></li>
-<li><a href="https://milkyfrog.com/yanse">奶蛙颜色大挑战</a></li>
-<li><a href="https://milkyfrog.com/lvxing">旅行奶蛙</a></li>
-<li><a href="https://milkyfrog.com/kuaipao">奶蛙快跑</a></li>
-<li><a href="https://milkyfrog.com/gongchang">奶蛙工厂</a></li>
-<li><a href="https://milkyfrog.com/jiewu">奶蛙街舞</a></li>
-<li><a href="https://milkyfrog.com/gugupeng">奶蛙鼓鼓碰</a></li>
-<li><a href="https://milkyfrog.com/xiaoxiaole">奶蛙消消乐</a></li>
-<li><a href="https://milkyfrog.com/xiaowo">奶蛙的小窝</a><br><a href="https://milkyfrog.com/games">更多奶蛙游戏</a></li>
+    <title>并查集</title>
+    <url>/czyyy_nlw/2026/11/15/%E5%B9%B6%E6%9F%A5%E9%9B%86/</url>
+    <content><![CDATA[<h1 id="并查集"><a href="#并查集" class="headerlink" title="并查集"></a>并查集</h1><hr>
+<h1 id="原理"><a href="#原理" class="headerlink" title="原理"></a>原理</h1><ol>
+<li>一开始每个元素都有自己的集合，这个集合只有自己这个元素</li>
+<li><code>int find(i)</code> 查找i所在的集合的代表元素</li>
+<li><code>bool isSameSet(a, b)</code> 判断a, b是否在同一个集合里</li>
+<li><code>void union(a, b)</code> 将a, b 所在的集合合并</li>
 </ol>
-]]></content>
-  </entry>
-  <entry>
-    <title>归并分治</title>
-    <url>/czyyy_nlw/2026/11/25/%E5%BD%92%E5%B9%B6%E5%88%86%E6%B2%BB/</url>
-    <content><![CDATA[<h1 id="原理"><a href="#原理" class="headerlink" title="原理"></a>原理</h1><p>1. </p>
-]]></content>
+<h1 id="代码实现"><a href="#代码实现" class="headerlink" title="代码实现"></a>代码实现</h1><figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line">vector&lt;<span class="type">int</span>&gt; father;</span><br><span class="line">vector&lt;<span class="type">int</span>&gt; size;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">build</span><span class="params">()</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">find</span><span class="params">(<span class="type">int</span> i)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">if</span> (i != father[i]) &#123;   </span><br><span class="line">        father[i] = <span class="built_in">find</span>(father[i]);    <span class="comment">//递归 + 扁平化</span></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> father[i];</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">bool</span> <span class="title">isSameSet</span><span class="params">(<span class="type">int</span> x, <span class="type">int</span> y)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">find</span>(x) == <span class="built_in">find</span>(y);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">union</span><span class="params">(<span class="type">int</span> x, <span class="type">int</span> y)</span> </span>&#123;</span><br><span class="line">    <span class="type">int</span> fx = <span class="built_in">find</span>(x);</span><br><span class="line">    <span class="type">int</span> fy = <span class="built_in">find</span>(y);</span><br><span class="line">    <span class="keyword">if</span> (fx != fy) &#123; <span class="comment">//小挂大优化</span></span><br><span class="line">        <span class="keyword">if</span> (size[fx] &gt;= size[fy]) &#123;</span><br><span class="line">            father[fy] = fx;</span><br><span class="line">            size[fx] += size[fy];</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">else</span> &#123;</span><br><span class="line">            father[fx] = fy;</span><br><span class="line">            size[fy] += size[fx];</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>]]></content>
   </entry>
   <entry>
     <title>日常</title>
@@ -1742,6 +1794,35 @@
 </ol>
 <hr>
 ]]></content>
+  </entry>
+  <entry>
+    <title>爱有万分之一甜</title>
+    <url>/czyyy_nlw/2026/10/21/%E7%88%B1%E6%9C%89%E4%B8%87%E5%88%86%E4%B9%8B%E4%B8%80%E7%94%9C/</url>
+    <content><![CDATA[<div class="hbe hbe-container" id="hexo-blog-encrypt"
+     data-hbe-format="4"
+     data-wpm="密码错误，请重新输入。"
+     data-whm="抱歉，这篇内容无法通过验证。"
+     data-salt="496777fdf953fdd461dfae475df8ddc2079ac57546d15b1a0a9ccd2c165f2596"
+     data-nonce="55d5c766b9f8bbc665fdf821"
+     data-kdf-iterations="250000"
+     data-auto-save="false">
+  <script id="hbeData" type="hbeData">
+    46c89f59ea30f22b9f1774f25b193fe783c8831afb0c1db19ac47bebdfc31f5b8bd895685d5b6a44da20bd9a3d465be7894430dc6757e3f5cd44f9cd00879faba97fcc36720ed76ece08016f1aa17868aba44dacd27192d05a0f2fa3934f9ac0926b677999d19ba401dde9e9a530bd365fe6ed6384e97df7d26d53676dc8a56d832da327af6b3be8c2fce483cb75a1ebccefeb34cf2f8b05d0b92442df0441c197d47b230f1558e8acf603420a9ed093e10707820e1c3130dc93a3856ad44c422cff98f26039f74fd329f0b4d84d6dee7e2418ec4914960f81fd6eac27e7f5bddc23b7292fac143390368ce0ce391acf0194f62ea11d96eec17d27c6d91870a6de25f27786c252da4c0f2b5b9668910ec782cbd0624bf9f0973d9d15063203103684ef29cb37befcb3c81e7ae2c193297cd14737fe97ceebd6fa91f80c828d5434422f8ca222ee9cb1df1ada5dead411a8a455261185b67298c8a4efc83c1fb9e107c66c0abdb8b7dbf4f2702011f20caa90b4fca5ef18637b42406d501f5cc6801d2f153afc3806359d8b6880aab7bc5ea689aa7dd088d3fd9eb64d1217249773a0eb59485c8c86e933e429e534da99a166a9c785a15d3364058522011e2eb25592586349fc16840b423a25b9b692eefe843c3c843f2d8f318758fff1c926f80cbeb75ec2bb4b1d505a006c37465f41b4ef9649aa473fd1b719badaf1207e67f10bfc9d81d8cafc03499412612b195aef5694b846536bee6ba50da3101de08afef0ea2fb06c9452808bd2814fd6d0b496301dc925807bf76e05e94dad99b7787654f180ce02b9734362b398be596073a604d15af6f53dd12a42d12e50487a4e9686e64a68b24154c16eae193a808bc7d5cfca258a1466dc02d42f04d4676e740d3794d478168130b54d09f9d91cd8b1c626be2e00c094d45c6cb4ab31b42d697428c8983db6cf8977cacace7077001d7eeb0168b569cbcb7a73973760ae6cac4dd5108a58842185a1e7d20d849c3d7d7479242c2b392fd572d0443b6111112eb211e90493e14347cb847abe7739b70f82c5725d47717dfec9a389927b1272cf1df736084bb43680f43b0fc73ab23a51cfa0543bacf5efc6677d7e65f59ffa9a1c5bdb2923a9372cbda051fcb79284a863fa24a0cea983d8a3946e4c7fcd46f3216d3c443b7783c1871d32861df81552b7236d1aab4ab40d5316dccb6c8f3275e2d0049b3dda26297b0f8a00b84fd76edf81b1ab3555a2cb6ccad3dc8645e0a539663473aa0e8893ddac116a944f876f122ad27fecc6b87984793d9b3115e8981b2f432cc3331f542fa7621fad6488de7832465c0e2f5ec79d7cdcc78ba702ed2951506ba402be01e07a05695d8620916b1847137b8192c165a47f4089c49c1e6b2ccf0fb065cd5b604f30f756166129bd0ebd762c451b50042ecd996d481c49665cd3390198b86282146e1cad73f9264956bf1ff4f1c48130fbc452cafab7fb9eacc63b4c353bb679f36600c792f7d32349ad5dac8e6f4428542d9c92bca764746c35860e9d1abe8879eb99587fc77fb07880bfad59552cc064e000a50dbafa6d65ed098e88ac030770c1537d3f9f230a121231f478eb5e35b743081014418b539756239eb08c1543caff3085b326680f65fe8f7c39abed3436ad8406d59114fdc856157f1762c0d6825df047f96b92ddca29a794ce21740f5b24e9f98dca53101387cbcd83e2a53b82637a6d9f984d1a759452cd5e8f8978c325b70204c019cccc30ff470e955fa6edf81feca3599006fc8570f210767588a22597af35006f5a1c73749545c97ab2252c4e2ec8ceabd711cc997517a46d6c9dd0124d9adcd0a72c650580e22bd35d6c2dbbf7fc6259229658a391640bfcbbaee7de77b3c3c61d3a9f1656635468971313253f4dd0a1cfd29f1dcd926224ecc15e3fe2e4ec88d63ffcec920d189f75042baf81a2293de6d5a761248417a5da03ff7e2f38c47f73b3257fc94a61ae1880274c19bf252c98b1be3fce97859dd410151346a7be73aaac77d18bdfe28158e11fc9cb282700a3fa6825db3e643e2d925746bca95f973cd4a117020a9b8ef2bfc55743fd3a80f936ead8cff4467765da4bcb7d16775da63a44d90ccc8f21e4b2b26a747d8094f8e97cd3836f8db6785b6834c13a642e36b06864b0d6ff7f4fd05cfdb4fca924845c5e3a8127812316b9d69cc5e6f9dce2149195c40ecffe9f929bc4bae7fa3992c483e6089e1c9d4aef7113fc2fef8a46b1ca9d8b47afc02d89a316a6689c393403deef220fa0f7c2572a47f8308c5e46921bce477b97895563457038ab325b1bd4ed299fc8147e4548f238017391218e723ab8747fd099a823bba63d140b85c953e9b66bb3c4e74e3152c0107c024ee229eed4a221c86b4ac94aa2c3d5a43948080c55ae35b35b7026f3b1ace6cfd9f0c167dd8366dfb22364ee99d437c6793649a31c4728b46a6b7d045b298fa1830deed3573c0edbbe69771685f4a52ff9e93698aba2a8d053c7c526cfa62250263b125e8925ac66e803eec26b78e5b0f57807167d6f75c619d948474866adfe4796ab2a906a0a72011dbbf510079562b441b011690dcc154934e7a3b7865e5fe3dd9aaa1cead0d5d4a851627ed70f8420fe0d22a10d1a6f314d4499045c26389d4c016e46815381cacfc5a8b1dece6ec0718e693118de96c00a6d757538624d427a139fe2610709d8f8e1de62d6ebe48d316bf63298d3cd52d733d6299871d2b7089e18a8c85ca6fe80a355964ab3aba8b50521432543031eb968bd39a44a645544922804118c7933a1803dbc2091376791f9ca7eebe6d4728828ce1690435f276618c979f537b12225bdbc55ea1496c3623630052e35f890b38dce1f82d13d92183d41bf8f79b43630c77fa1afa9f7b6151a97f936f698a786862898c8c42162e36580398cefdd029906011fa5a3c85427b15be937ff3864a197b9dc4d5f226e2f3c4fd297bc83644eace56d3b1ed5cd406e13
+  </script>
+  <div class="hbe hbe-content">
+    <form id="hbeForm" class="hbe hbe-form">
+      <div class="hbe hbe-input hbe-input-default">
+      <input class="hbe hbe-input-field hbe-input-field-default" type="password" id="hbePass">
+      <label class="hbe hbe-input-label hbe-input-label-default" for="hbePass">
+        <span class="hbe hbe-input-label-content hbe-input-label-content-default">请输入访问密码</span>
+      </label>
+    </div>
+      <button class="hbe hbe-button" type="submit">解密</button>
+      <div class="hbe hbe-error" role="alert" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+<script data-pjax src="/czyyy_nlw/lib/hbe.a3b9f59caa.js"></script><link href="/czyyy_nlw/css/hbe.style.css" rel="stylesheet" type="text/css">]]></content>
   </entry>
   <entry>
     <title>爱有万分之一甜</title>
